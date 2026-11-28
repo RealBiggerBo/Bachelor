@@ -54,6 +54,36 @@ proof(intro allI impI)
     using assms(1,2) by force
 qed
 
+lemma kme_kme_msg_sent_helper_qkd:
+  assumes "s = (apps, kmes, bridges, qkd, net)"
+    and "t = (apps, kmes, bridges, qkd', net')"
+    and net_old: "\<And>s1 r1 encKeyID keyID keyVal'.
+          network_has_msg t s1 r1 (KMKeyResponse encKeyID keyID keyVal') \<Longrightarrow>
+          network_has_msg s s1 r1 (KMKeyResponse encKeyID keyID keyVal')"
+    and qkd_mono: "\<And>k v. qkd_has_key s k v \<Longrightarrow> qkd_has_key t k v"
+    and qkd_back: "\<And>s1 r1 encKeyID keyID keyVal' encKeyVal.
+          network_has_msg t s1 r1 (KMKeyResponse encKeyID keyID keyVal') \<Longrightarrow>
+          qkd_has_key t encKeyID encKeyVal \<Longrightarrow>
+          qkd_has_key s encKeyID encKeyVal"
+    and inv: "kme_kme_msg_sent nodes kmeID dec s"
+  shows "kme_kme_msg_sent nodes kmeID dec t"
+  unfolding kme_kme_msg_sent_def
+proof(intro allI impI)
+  fix s1 r1 encKeyID keyID keyVal' encKeyVal
+  assume assm: "s1 \<in> kmeID ` nodes \<and>
+          r1 \<in> kmeID ` nodes \<and>
+          network_has_msg t s1 r1 (KMKeyResponse encKeyID keyID keyVal') \<and>
+          qkd_has_key t encKeyID encKeyVal"
+  have msg_s: "network_has_msg s s1 r1 (KMKeyResponse encKeyID keyID keyVal')"
+    using net_old assm by blast
+  have key_s: "qkd_has_key s encKeyID encKeyVal"
+    using qkd_back assm by blast
+  have "qkd_has_key s keyID (dec keyVal' encKeyVal)"
+    using inv assm msg_s key_s unfolding kme_kme_msg_sent_def by meson
+  then show "qkd_has_key t keyID (dec keyVal' encKeyVal)"
+    using qkd_mono by blast
+qed
+
 lemma inv_kme_kme_msg_sent:
   shows "invariant System.ioa (kme_kme_msg_sent nodes kmeID dec)"
 proof (induction rule: invariantI)
@@ -149,8 +179,19 @@ next
       using 2(2) Bridge_Send by (auto simp: kme_kme_msg_sent_helper_send)
   next
     case (Qkd_GetKey_Gen apps kmes bridges qkd net qkd' net' pid gen sent sender target keyID keyVal)
-    then show ?case
-      using 2(2) sorry
+    have "\<And>s1 r1 encKeyID keyID keyVal'.
+      network_has_msg t s1 r1 (KMKeyResponse encKeyID keyID keyVal') \<Longrightarrow>
+      network_has_msg s s1 r1 (KMKeyResponse encKeyID keyID keyVal')"
+      using Qkd_GetKey_Gen(2,3,8,9) apply (auto split: if_splits)
+      using image_eqI list.set_sel(2) by meson
+    moreover have "\<And>k v. qkd_has_key s k v \<Longrightarrow> qkd_has_key t k v"
+      using Qkd_GetKey_Gen(2,3,10,11) by auto
+    moreover have "\<And>s1 r1 encKeyID keyID keyVal' encKeyVal.
+      network_has_msg t s1 r1 (KMKeyResponse encKeyID keyID keyVal') \<Longrightarrow>
+      qkd_has_key t encKeyID encKeyVal \<Longrightarrow> qkd_has_key s encKeyID encKeyVal"
+      sorry
+    ultimately show ?case
+      using kme_kme_msg_sent_helper_qkd[OF Qkd_GetKey_Gen(2,3)] 2(2) by blast
   next
     case (Qkd_GetKeyWithID_Reserve apps kmes bridges qkd net qkd' net' pid gen sent sender target keyID keyVal)
     then show ?case

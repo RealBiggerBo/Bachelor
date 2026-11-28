@@ -104,6 +104,23 @@ definition kme_kme_msg_sent where
       qkd_has_key s encKeyID encKeyVal
       \<longrightarrow> qkd_has_key s keyID (dec keyVal' encKeyVal))\<close>
 
+definition kme_msg_KMKeyResponse_field_valid where
+  \<open>kme_msg_KMKeyResponse_field_valid nodes kmeID s \<longleftrightarrow>
+    (\<forall>s1 r1 encKeyID keyID keyVal'.
+      s1 \<in> kmeID ` nodes \<and>
+      r1 \<in> kmeID ` nodes \<and>
+      network_has_msg s s1 r1 (KMKeyResponse encKeyID keyID keyVal')
+      \<longrightarrow> (\<exists>encKeyVal. qkd_has_key s encKeyID  encKeyVal))\<close>
+
+(*need implementing next*)
+definition kme_buffer_msg_KMKeyResponse_field_valid where
+  \<open>kme_buffer_msg_KMKeyResponse_field_valid nodes kmeID s \<longleftrightarrow>
+    (\<forall>n rcpt state msgs encKeyID keyID keyVal'.
+      n \<in> nodes \<and>
+      kme s n = IoaState state msgs \<and>
+      (kmeID n, rcpt, KMKeyResponse encKeyID keyID keyVal') \<in> msgs
+      \<longrightarrow> (\<exists>encKeyVal. qkd_has_key s encKeyID  encKeyVal))\<close>
+
 definition kme_kme_buffer_sent where
   \<open>kme_kme_buffer_sent nodes kmeID dec s \<longleftrightarrow>
     (\<forall>n1 n2 state msgs encKeyID keyID keyVal' encKeyVal.
