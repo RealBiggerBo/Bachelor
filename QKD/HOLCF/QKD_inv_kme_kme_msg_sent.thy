@@ -1,13 +1,15 @@
 theory QKD_inv_kme_kme_msg_sent
   imports QKD_inv_def QKD_System_Def QKD_System_Helpers
+          QKD_inv_kme_msg_KMKeyResponse_field_valid
+          QKD_inv_kme_kme_buffer_sent
 begin
 
 context QKD_Network
 begin
 
-lemma kme_kme_msg_sent_helper_receive:
+(*lemma kme_kme_msg_sent_helper_receive:
   assumes "s = (apps, kmes, bridges, qkd, net)"
-    and "t = (apps', kmes, bridges', qkd, net')"
+    and "t = (apps', kmes', bridges', qkd, net')"
     and "net' = rmv_msg net sender rcpt msg"
     and "can_send net sender rcpt msg"
     and "kme_kme_msg_sent nodes kmeID dec s"
@@ -54,16 +56,23 @@ proof(intro allI impI)
     using assms(1,2) by force
 qed
 
+lemma network_has_msg_add_msg:
+  "network_has_msg (apps, kmes', bridges, qkd, add_msg net a b m) s1 r1 m1 \<Longrightarrow>
+   network_has_msg (apps, kmes, bridges, qkd, net) s1 r1 m1 \<or> (s1 = a \<and> r1 = b \<and> m1 = m)"
+  by (auto split: if_splits)
+
 lemma kme_kme_msg_sent_helper_qkd:
   assumes "s = (apps, kmes, bridges, qkd, net)"
     and "t = (apps, kmes, bridges, qkd', net')"
-    and net_old: "\<And>s1 r1 encKeyID keyID keyVal'.
-          network_has_msg t s1 r1 (KMKeyResponse encKeyID keyID keyVal') \<Longrightarrow>
+    and net_old: "\<And>s1 r1 encKeyID keyID keyVal'. 
+          \<lbrakk>s1 \<in> kmeID ` nodes; r1 \<in> kmeID ` nodes;
+          network_has_msg t s1 r1 (KMKeyResponse encKeyID keyID keyVal')\<rbrakk> \<Longrightarrow>
           network_has_msg s s1 r1 (KMKeyResponse encKeyID keyID keyVal')"
     and qkd_mono: "\<And>k v. qkd_has_key s k v \<Longrightarrow> qkd_has_key t k v"
     and qkd_back: "\<And>s1 r1 encKeyID keyID keyVal' encKeyVal.
-          network_has_msg t s1 r1 (KMKeyResponse encKeyID keyID keyVal') \<Longrightarrow>
-          qkd_has_key t encKeyID encKeyVal \<Longrightarrow>
+          \<lbrakk>s1 \<in> kmeID ` nodes; r1 \<in> kmeID ` nodes;
+          network_has_msg t s1 r1 (KMKeyResponse encKeyID keyID keyVal');
+          qkd_has_key t encKeyID encKeyVal\<rbrakk> \<Longrightarrow>
           qkd_has_key s encKeyID encKeyVal"
     and inv: "kme_kme_msg_sent nodes kmeID dec s"
   shows "kme_kme_msg_sent nodes kmeID dec t"
@@ -108,65 +117,42 @@ next
     then show ?case
       using 2(2) App_Send by (auto simp: kme_kme_msg_sent_helper_send)
   next
-    case (Kme_KMPost_NewKeyVal apps kmes bridges qkd net kmes' net' n sender otherKme keyID keyVal store route saeToKme bridgeIDs kmeIDs msgs)
-    then show ?case
-      using 2(2) sorry
-  next
-    case (Kme_KMPut_Confirm apps kmes bridges qkd net kmes' net' n sender otherKme keyID store route saeToKme bridgeIDs kmeIDs msgs)
-    then show ?case
-      using 2(2) sorry
-  next
-    case (Kme_GetKey apps kmes bridges qkd net kmes' net' n sender host slaveSae store route saeToKme bridgeIDs kmeIDs msgs keyID val)
-    then show ?case
-      using 2(2) sorry
-  next
-    case (Kme_KMPut_Reserve apps kmes bridges qkd net kmes' net' n sender otherKme slaveSae store route saeToKme bridgeIDs kmeIDs msgs keyID)
-    then show ?case
-      using 2(2) sorry
-  next
-    case (Kme_GetKey_Reserved apps kmes bridges qkd net kmes' net' n sender store keyID val conf res saeID route saeToKme bridgeIDs kmeIDs msgs)
-    then show ?case
-      using 2(2) sorry
-  next
-    case (Kme_GetKeyWithID_IDFound apps kmes bridges qkd net kmes' net' n sender host store keyID val saeToKme bridgeIDs kmeIDs masterSae route msgs)
-    then show ?case
-      using 2(2) sorry
-  next
-    case (Kme_GetKeyWithID_IDNotFound apps kmes bridges qkd net kmes' net' n sender host masterSae keyID store route nextKme keyID2 val2 saeToKme bridgeIDs kmeIDs msgs)
-    then show ?case
-      using 2(2) sorry
-  next
-    case (Kme_GetKeyWithID_IDNotFound_Reserved apps kmes bridges qkd net kmes' net' n nextKme masterSae slaveSae keyID keyID2 store route saeToKme bridgeIDs kmeIDs msgs)
-    then show ?case
-      using 2(2) sorry
-  next
-    case (Kme_KMGetKeyWithID_IDFound apps kmes bridges qkd net kmes' net' n masterSae keyID keyID2 slaveSae store route saeToKme bridgeIDs kmeIDs msgs sender val val2)
-    then show ?case
-      using 2(2) sorry
-  next
-    case (Kme_KMGetKeyWithID_IDNotFound apps kmes bridges qkd net kmes' net' n nextKme masterSae keyID keyID2 slaveSae store val2 sender route keyID3 val3 saeToKme bridgeIDs kmeIDs msgs)
-    then show ?case
-      using 2(2) sorry
-  next
-    case (Kme_KMGetKeyWithID_IDNotFound_Reserved apps kmes bridges qkd net kmes' net' n nextKme prevKme masterSae keyID keyID2 slaveSae store route keyID3 saeToKme bridgeIDs kmeIDs msgs)
-    then show ?case
-      using 2(2) sorry
-  next
-    case (Kme_KMGetKeyWithID_IDNotFound_Return apps kmes bridges qkd net kmes' net' n nextKme prevKme keyID keyVal' store keyID2 val2 keyID3 val3 masterSae route saeToKme bridgeIDs kmeIDs msgs slaveSae)
-    then show ?case
-      using 2(2) sorry
-  next
-    case (Kme_GetKeyWithID_IDNotFound_Return apps kmes bridges qkd net kmes' net' n nextKme keyID keyVal' store keyID2 val2 masterSae sender route saeToKme bridgeIDs kmeIDs msgs)
-    then show ?case
-      using 2(2) sorry
-  next
-    case (Kme_ReceiveStutter apps kmes bridges qkd net net' n sender msg)
-    then show ?case
-      using 2(2) sorry
-  next
     case (Kme_Send apps kmes bridges qkd net kmes' net' n msgs rcpt msg appState)
-    then show ?case
-      using 2(2) sorry
+    have buf: "kme_kme_buffer_sent nodes kmeID dec s"
+      sorry
+    have tt: "t = (apps, kmes', bridges, qkd, add_msg net (kmeID n) rcpt msg)"
+      using Kme_Send by simp
+    have qk: "\<And>k v. qkd_has_key t k v \<longleftrightarrow> qkd_has_key s k v"
+      using Kme_Send by simp
+    show ?case
+      unfolding kme_kme_msg_sent_def
+    proof (intro allI impI)
+      fix s1 r1 encKeyID keyID keyVal' encKeyVal
+      assume asm: "s1 \<in> kmeID ` nodes \<and> r1 \<in> kmeID ` nodes \<and>
+        network_has_msg t s1 r1 (KMKeyResponse encKeyID keyID keyVal') \<and>
+        qkd_has_key t encKeyID encKeyVal"
+      then have old_or_new:
+        "network_has_msg s s1 r1 (KMKeyResponse encKeyID keyID keyVal') \<or>
+         (s1 = kmeID n \<and> r1 = rcpt \<and> KMKeyResponse encKeyID keyID keyVal' = msg)"
+        using network_has_msg_add_msg tt Kme_Send by meson
+      from asm qk have key_s: "qkd_has_key s encKeyID encKeyVal" by simp
+      from old_or_new show "qkd_has_key t keyID (dec keyVal' encKeyVal)"
+      proof
+        (* message was already in the network: old invariant *)
+        assume old: "network_has_msg s s1 r1 (KMKeyResponse encKeyID keyID keyVal')"
+        then have "qkd_has_key s keyID (dec keyVal' encKeyVal)"
+          using 2(2) asm key_s unfolding kme_kme_msg_sent_def by meson
+        then show ?thesis using qk by simp
+      next
+        (* message is the one we just sent: it came from our buffer *)
+        assume new: "s1 = kmeID n \<and> r1 = rcpt \<and> KMKeyResponse encKeyID keyID keyVal' = msg"
+        from asm obtain n2 where n2: "n2 \<in> nodes" "r1 = kmeID n2" by auto
+        have "qkd_has_key s keyID (dec keyVal' encKeyVal)"
+          using buf Kme_Send new n2 key_s
+          unfolding kme_kme_buffer_sent_def by force
+        then show ?thesis using qk by simp
+      qed
+    qed
   next
     case (Bridge_Tick_GetKey apps kmes bridges qkds net bridges' net' n b slaveBridge otherKme qkd kme msgs)
     then show ?case
@@ -180,37 +166,76 @@ next
   next
     case (Qkd_GetKey_Gen apps kmes bridges qkd net qkd' net' pid gen sent sender target keyID keyVal)
     have "\<And>s1 r1 encKeyID keyID keyVal'.
-      network_has_msg t s1 r1 (KMKeyResponse encKeyID keyID keyVal') \<Longrightarrow>
+      \<lbrakk>s1 \<in> kmeID ` nodes; r1 \<in> kmeID ` nodes;
+      network_has_msg t s1 r1 (KMKeyResponse encKeyID keyID keyVal')\<rbrakk> \<Longrightarrow>
       network_has_msg s s1 r1 (KMKeyResponse encKeyID keyID keyVal')"
       using Qkd_GetKey_Gen(2,3,8,9) apply (auto split: if_splits)
       using image_eqI list.set_sel(2) by meson
     moreover have "\<And>k v. qkd_has_key s k v \<Longrightarrow> qkd_has_key t k v"
       using Qkd_GetKey_Gen(2,3,10,11) by auto
-    moreover have "\<And>s1 r1 encKeyID keyID keyVal' encKeyVal.
-      network_has_msg t s1 r1 (KMKeyResponse encKeyID keyID keyVal') \<Longrightarrow>
-      qkd_has_key t encKeyID encKeyVal \<Longrightarrow> qkd_has_key s encKeyID encKeyVal"
-      sorry
+    moreover have fv: "kme_msg_KMKeyResponse_field_valid nodes kmeID s"
+      using inv_kme_msg_KMKeyResponse_field_valid 2(1) unfolding invariant_def by fast
+    then have "\<And>s1 r1 encKeyID keyID' keyVal' encKeyVal.
+      \<lbrakk>s1 \<in> kmeID ` nodes; r1 \<in> kmeID ` nodes;
+      network_has_msg t s1 r1 (KMKeyResponse encKeyID keyID' keyVal');
+      qkd_has_key t encKeyID encKeyVal\<rbrakk> \<Longrightarrow> qkd_has_key s encKeyID encKeyVal"
+    proof -
+      fix s1 r1 encKeyID keyID' keyVal' encKeyVal
+      assume a: "s1 \<in> kmeID ` nodes" "r1 \<in> kmeID ` nodes"
+        "network_has_msg t s1 r1 (KMKeyResponse encKeyID keyID' keyVal')"
+        "qkd_has_key t encKeyID encKeyVal"
+      then obtain v where v: "qkd_has_key s encKeyID v"
+        using calculation(1) fv
+        unfolding kme_msg_KMKeyResponse_field_valid_def by meson
+      moreover have "\<And>keyVal. \<not>qkd_has_key s keyID keyVal"
+        using Qkd_GetKey_Gen(2,7,10) by force
+      ultimately have "encKeyID \<noteq> keyID"
+        by meson
+      then show "qkd_has_key s encKeyID encKeyVal"
+        using a(4) Qkd_GetKey_Gen by simp
+    qed
     ultimately show ?case
       using kme_kme_msg_sent_helper_qkd[OF Qkd_GetKey_Gen(2,3)] 2(2) by blast
   next
     case (Qkd_GetKeyWithID_Reserve apps kmes bridges qkd net qkd' net' pid gen sent sender target keyID keyVal)
-    then show ?case
-      using 2(2) sorry
-  next
-    case (Qkd_ReceiveStutter apps kmes bridges qkd net qkd' net' pid sender msg)
-    then show ?case
-      using 2(2) sorry
+    have "\<And>s1 r1 encKeyID keyID keyVal'.
+      \<lbrakk>s1 \<in> kmeID ` nodes; r1 \<in> kmeID ` nodes;
+      network_has_msg t s1 r1 (KMKeyResponse encKeyID keyID keyVal')\<rbrakk> \<Longrightarrow>
+      network_has_msg s s1 r1 (KMKeyResponse encKeyID keyID keyVal')"
+      using Qkd_GetKeyWithID_Reserve(2,3,8,9) apply (auto split: if_splits)
+      using image_eqI list.set_sel(2) by meson
+    moreover have "\<And>k v. qkd_has_key s k v \<Longrightarrow> qkd_has_key t k v"
+      using Qkd_GetKeyWithID_Reserve(2,3,10,11) by auto
+    moreover have "\<And>s1 r1 encKeyID keyID' keyVal' encKeyVal.
+      \<lbrakk>s1 \<in> kmeID ` nodes; r1 \<in> kmeID ` nodes;
+      network_has_msg t s1 r1 (KMKeyResponse encKeyID keyID' keyVal');
+      qkd_has_key t encKeyID encKeyVal\<rbrakk> \<Longrightarrow> qkd_has_key s encKeyID encKeyVal"
+      using Qkd_GetKeyWithID_Reserve(2,3,7,8,9,10,11) by auto
+    ultimately show ?case
+      using kme_kme_msg_sent_helper_qkd[OF Qkd_GetKeyWithID_Reserve(2,3)] 2(2) by blast
   next
     case (Qkd_Send apps kmes bridges qkd net qkd' net' pid gen sent rcpt keyID keyVal)
-    then show ?case
-      using 2(2) sorry
+    have "\<And>s1 r1 encKeyID keyID keyVal'.
+      \<lbrakk>s1 \<in> kmeID ` nodes; r1 \<in> kmeID ` nodes;
+      network_has_msg t s1 r1 (KMKeyResponse encKeyID keyID keyVal')\<rbrakk> \<Longrightarrow>
+      network_has_msg s s1 r1 (KMKeyResponse encKeyID keyID keyVal')"
+      using Qkd_Send(2,3,8) by (auto split: if_splits)
+    moreover have "\<And>k v. qkd_has_key s k v \<Longrightarrow> qkd_has_key t k v"
+      using Qkd_Send(2,3,7,9,10) by force
+    moreover have "\<And>s1 r1 encKeyID keyID' keyVal' encKeyVal.
+      \<lbrakk>s1 \<in> kmeID ` nodes; r1 \<in> kmeID ` nodes;
+      network_has_msg t s1 r1 (KMKeyResponse encKeyID keyID' keyVal');
+      qkd_has_key t encKeyID encKeyVal\<rbrakk> \<Longrightarrow> qkd_has_key s encKeyID encKeyVal"
+      using Qkd_Send(2,3,7,9,10) by force
+    ultimately show ?case
+      using kme_kme_msg_sent_helper_qkd[OF Qkd_Send(2,3)] 2(2) by blast
   next
     case (Network_Ext_Send apps kmes bridges qkd net net' sender rcpt msg all)
     then show ?case
       using 2(2) by (auto simp: kme_kme_msg_sent_def)
   qed
     (use 2(2) in \<open>auto simp: kme_kme_msg_sent_helper_receive\<close>)
-qed
+qed*)
 
 end
 

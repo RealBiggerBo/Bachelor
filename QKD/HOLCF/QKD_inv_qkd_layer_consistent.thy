@@ -19,11 +19,17 @@ next
   case (2 s t a)
   then show ?case
   proof (induction rule: System_step_induct)
-    case (Qkd_GetKey_Gen apps kmes bridges qkd net qkd' pid gen sent sender target keyID keyVal)
-    then show ?case
-      using 2(2) unfolding qkd_layer_consistent_def
-      by (smt (verit, best) Un_empty_right Un_iff Un_insert_right image_insert insertCI insertE
-          insert_image qkd_layer_state.inject split_pairs)
+    case (Qkd_GetKey_Gen apps kmes bridges qkd net qkd' net' pid gen sent sender target keyID keyVal)
+    then have "\<And>keyID' keyVal1 keyVal2. keyID' \<noteq> keyID \<and> qkd_has_key t keyID' keyVal1 \<and> qkd_has_key t keyID' keyVal2 \<Longrightarrow> keyVal1 = keyVal2"
+      using 2(2)
+      by (smt (verit) Un_commute Un_empty_right Un_insert_right bot_set_def image_insert insert_iff qkd_layer_consistent_def
+          qkd_layer_state.inject split_pairs)
+    moreover have "\<And>keyVal1 keyVal2. qkd_has_key t keyID keyVal1 \<and> qkd_has_key t keyID keyVal2 \<Longrightarrow> keyVal1 = keyVal2"
+      using 2(2) Qkd_GetKey_Gen
+      by (smt (verit) Un_empty_right Un_insert_left Un_insert_right fst_eqD image_insert insert_iff insert_image
+          qkd_layer_state.inject snd_eqD)
+    ultimately show ?case
+      unfolding qkd_layer_consistent_def by metis
   next
     case (Qkd_GetKeyWithID_Reserve apps kmes bridges qkd net qkd' pid gen sent sender target keyID keyVal)
     then show ?case

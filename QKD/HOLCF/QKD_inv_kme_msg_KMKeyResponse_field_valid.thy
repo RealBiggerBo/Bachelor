@@ -1,5 +1,6 @@
 theory QKD_inv_kme_msg_KMKeyResponse_field_valid
   imports QKD_inv_def QKD_System_Def QKD_System_Helpers
+          QKD_inv_kme_buffer_msg_KMKeyResponse_field_valid
 begin
 
 context QKD_Network
@@ -27,60 +28,6 @@ proof(intro allI impI)
     using assms(1,2) by force
 qed
 
-lemma kme_kme_msg_sent_helper_send:
-  assumes "s = (apps, kmes, bridges, qkd, net)"
-    and "t = (apps', kmes', bridges', qkd, net')"
-    and "net' = add_msg net sender rcpt msg"
-    and "sender \<notin> kmeID ` nodes"
-    and "kme_kme_msg_sent nodes kmeID dec s"
-  shows "kme_kme_msg_sent nodes kmeID dec t"
-  unfolding kme_kme_msg_sent_def
-proof(intro allI impI)
-  fix s1 r1 encKeyID keyID keyVal' encKeyVal
-  assume assm:"s1 \<in> kmeID ` nodes \<and>
-          r1 \<in> kmeID ` nodes \<and>
-          network_has_msg t s1 r1 (KMKeyResponse encKeyID keyID keyVal') \<and> 
-          qkd_has_key t encKeyID encKeyVal"
-  then have "network_has_msg s s1 r1 (KMKeyResponse encKeyID keyID keyVal')"
-    using assms(1-4) by(auto split: if_splits)
-  moreover have "qkd_has_key s encKeyID encKeyVal"
-    using assms(1,2) assm by simp
-  ultimately have "qkd_has_key s keyID (dec keyVal' encKeyVal)"
-    using assm assms(5) unfolding kme_kme_msg_sent_def by meson
-  then show "qkd_has_key t keyID (dec keyVal' encKeyVal)"
-    using assms(1,2) by force
-qed
-
-lemma kme_kme_msg_sent_helper_qkd:
-  assumes "s = (apps, kmes, bridges, qkd, net)"
-    and "t = (apps, kmes, bridges, qkd', net')"
-    and net_old: "\<And>s1 r1 encKeyID keyID keyVal'.
-          network_has_msg t s1 r1 (KMKeyResponse encKeyID keyID keyVal') \<Longrightarrow>
-          network_has_msg s s1 r1 (KMKeyResponse encKeyID keyID keyVal')"
-    and qkd_mono: "\<And>k v. qkd_has_key s k v \<Longrightarrow> qkd_has_key t k v"
-    and qkd_back: "\<And>s1 r1 encKeyID keyID keyVal' encKeyVal.
-          network_has_msg t s1 r1 (KMKeyResponse encKeyID keyID keyVal') \<Longrightarrow>
-          qkd_has_key t encKeyID encKeyVal \<Longrightarrow>
-          qkd_has_key s encKeyID encKeyVal"
-    and inv: "kme_kme_msg_sent nodes kmeID dec s"
-  shows "kme_kme_msg_sent nodes kmeID dec t"
-  unfolding kme_kme_msg_sent_def
-proof(intro allI impI)
-  fix s1 r1 encKeyID keyID keyVal' encKeyVal
-  assume assm: "s1 \<in> kmeID ` nodes \<and>
-          r1 \<in> kmeID ` nodes \<and>
-          network_has_msg t s1 r1 (KMKeyResponse encKeyID keyID keyVal') \<and>
-          qkd_has_key t encKeyID encKeyVal"
-  have msg_s: "network_has_msg s s1 r1 (KMKeyResponse encKeyID keyID keyVal')"
-    using net_old assm by blast
-  have key_s: "qkd_has_key s encKeyID encKeyVal"
-    using qkd_back assm by blast
-  have "qkd_has_key s keyID (dec keyVal' encKeyVal)"
-    using inv assm msg_s key_s unfolding kme_kme_msg_sent_def by meson
-  then show "qkd_has_key t keyID (dec keyVal' encKeyVal)"
-    using qkd_mono by blast
-qed
-
 lemma inv_kme_msg_KMKeyResponse_field_valid:
   shows "invariant System.ioa (kme_msg_KMKeyResponse_field_valid nodes kmeID)"
 proof (induction rule: invariantI)
@@ -106,8 +53,37 @@ next
       using 2(2) App_Send by (auto simp: kme_msg_KMKeyResponse_field_valid_def)
   next
     case (Kme_Send apps kmes bridges qkd net kmes' net' n msgs rcpt msg appState)
-    then show ?case
-      using 2(2) sorry
+    have "kme_buffer_msg_KMKeyResponse_field_valid nodes kmeID s"
+      using inv_kme_buffer_msg_KMKeyResponse_field_valid 2(1) unfolding invariant_def by fast
+    then have kme_inv: "\<And>s1 r1 encKeyID keyID keyVal'.
+         (kmeID n, rcpt, KMKeyResponse encKeyID keyID keyVal') \<in> msgs \<Longrightarrow> 
+         \<exists>encKeyVal. qkd_has_key s encKeyID encKeyVal"
+      using Kme_Send(2,4,8,9) unfolding kme_buffer_msg_KMKeyResponse_field_valid_def apply auto by fast
+    have net_inv: "\<And>s1 r1 encKeyID keyID keyVal'. 
+     s1 \<in> kmeID ` nodes \<Longrightarrow> r1 \<in> kmeID ` nodes \<Longrightarrow>
+     network_has_msg s s1 r1 (KMKeyResponse encKeyID keyID keyVal') \<Longrightarrow>
+     \<exists>encKeyVal. qkd_has_key s encKeyID encKeyVal"
+      using 2(2) unfolding kme_msg_KMKeyResponse_field_valid_def by blast
+    show ?case
+      unfolding kme_msg_KMKeyResponse_field_valid_def
+    proof (intro allI impI, elim conjE)
+      fix s1 r1 encKeyID keyID keyVal'
+      assume s1: "s1 \<in> kmeID ` nodes" and r1: "r1 \<in> kmeID ` nodes"
+        and new: "network_has_msg t s1 r1 (KMKeyResponse encKeyID keyID keyVal')"
+      have "network_has_msg s s1 r1 (KMKeyResponse encKeyID keyID keyVal')
+          \<or> (s1 = kmeID n \<and> r1 = rcpt \<and> msg = KMKeyResponse encKeyID keyID keyVal')"
+        using new Kme_Send(2,3,4,7-) by (auto split: if_splits)
+      then show "\<exists>encKeyVal. qkd_has_key t encKeyID encKeyVal"
+      proof
+        assume "network_has_msg s s1 r1 (KMKeyResponse encKeyID keyID keyVal')"
+        then show ?thesis using net_inv[OF s1 r1] Kme_Send
+          by force
+      next
+        assume "s1 = kmeID n \<and> r1 = rcpt \<and> msg = KMKeyResponse encKeyID keyID keyVal'"
+        then show ?thesis 
+          using kme_inv Kme_Send by auto
+  qed
+qed
   next
     case (Bridge_Tick_GetKey apps kmes bridges qkds net bridges' net' n b slaveBridge otherKme qkd kme msgs)
     then show ?case

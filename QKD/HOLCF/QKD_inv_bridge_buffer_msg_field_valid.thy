@@ -25,6 +25,7 @@ next
       using inv_bridge_otherKme_field_valid 2(1) unfolding invariant_def bridge_otherKme_field_valid_def by fastforce
     then show ?case 
       using 2(2) Bridge_Master_KeyResponse(2,3,10,11) unfolding bridge_buffer_msg_field_valid_def
+      apply auto
       by (smt (verit, best) Un_insert_right boolean_algebra.disj_zero_right fstI fun_upd_other fun_upd_same insertE
           ioa_state.inject msg.distinct(43) msg.inject(5) sndI)
   next
