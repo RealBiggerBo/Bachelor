@@ -2,7 +2,7 @@ theory QKD_Channel_Definitions_IOA
   imports QKD_Channel_IOA
 begin
 
-section Fifo_Channels
+section \<open>Fifo\_Channels\<close>
 
 abbreviation add_msg where
   \<open>add_msg s sender rcpt m \<equiv> s((sender, rcpt) := s((sender, rcpt)) @ [m])\<close>
@@ -22,8 +22,6 @@ sublocale Channel
   "\<lambda>s sender rcpt m. rmv_msg s sender rcpt m"
   "\<lambda>s sender rcpt m. can_send s sender rcpt m"
   .
-
-
 
 end
 

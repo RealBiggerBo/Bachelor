@@ -2,7 +2,7 @@ theory Automata_Par_Helpers
   imports Automata
 begin
 
-section Par_Commute
+section \<open>Par\_Commute\<close>
 
 lemma Par_Asig_Commute:
   shows "asig_of (a \<parallel> b) = asig_of (b \<parallel> a)"
@@ -30,7 +30,7 @@ lemma Par_Sfair_Commute:
   by (simp add: Un_commute sfair_of_def par_def)
 
 
-section Par_Assoc
+section \<open>Par\_Assoc\<close>
 
 lemma Par_Asig_Assoc:
   shows "asig_of ((a \<parallel> b) \<parallel> c) = asig_of (a \<parallel> (b \<parallel> c))"

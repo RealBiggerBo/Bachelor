@@ -1,0 +1,153 @@
+%
+\begin{isabellebody}%
+\setisabellecontext{QKD{\isacharunderscore}{\kern0pt}ETSI{\isacharunderscore}{\kern0pt}Bridge}%
+%
+\isadelimtheory
+%
+\endisadelimtheory
+%
+\isatagtheory
+\isakeywordONE{theory}\isamarkupfalse%
+\ QKD{\isacharunderscore}{\kern0pt}ETSI{\isacharunderscore}{\kern0pt}Bridge\isanewline
+\ \ \isakeywordTWO{imports}\ QKD{\isacharunderscore}{\kern0pt}Network{\isacharunderscore}{\kern0pt}IOA\isanewline
+\isakeywordTWO{begin}%
+\endisatagtheory
+{\isafoldtheory}%
+%
+\isadelimtheory
+\isanewline
+%
+\endisadelimtheory
+\isanewline
+\isakeywordONE{inductive}\isamarkupfalse%
+\ bridge{\isacharunderscore}{\kern0pt}step\ {\isacharcolon}{\kern0pt}{\isacharcolon}{\kern0pt}\ {\isachardoublequoteopen}{\isacharprime}{\kern0pt}proc\ bridge{\isacharunderscore}{\kern0pt}state\ {\isasymRightarrow}\ {\isacharparenleft}{\kern0pt}{\isacharprime}{\kern0pt}proc{\isacharcomma}{\kern0pt}\ {\isacharparenleft}{\kern0pt}{\isacharprime}{\kern0pt}keyID{\isacharcomma}{\kern0pt}\ {\isacharprime}{\kern0pt}keyVal{\isacharcomma}{\kern0pt}\ {\isacharprime}{\kern0pt}proc{\isacharparenright}{\kern0pt}\ msg{\isacharparenright}{\kern0pt}\ action\ {\isasymRightarrow}\ {\isacharprime}{\kern0pt}proc\ bridge{\isacharunderscore}{\kern0pt}state\ {\isasymRightarrow}\ {\isacharparenleft}{\kern0pt}{\isacharprime}{\kern0pt}proc\ {\isasymtimes}\ {\isacharparenleft}{\kern0pt}{\isacharprime}{\kern0pt}keyID{\isacharcomma}{\kern0pt}\ {\isacharprime}{\kern0pt}keyVal{\isacharcomma}{\kern0pt}\ {\isacharprime}{\kern0pt}proc{\isacharparenright}{\kern0pt}\ msg{\isacharparenright}{\kern0pt}\ set\ {\isasymRightarrow}\ bool{\isachardoublequoteclose}\ \isakeywordTWO{where}\isanewline
+\ \ Tick{\isacharunderscore}{\kern0pt}GetKey{\isacharcolon}{\kern0pt}\isanewline
+\ \ {\isacartoucheopen}bridge{\isacharunderscore}{\kern0pt}step\ {\isacharparenleft}{\kern0pt}Bridge\ True\ bridge\ otherKme\ qkd\ kme{\isacharparenright}{\kern0pt}\ \isanewline
+\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ {\isacharparenleft}{\kern0pt}TimerTick\ pid{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ {\isacharparenleft}{\kern0pt}Bridge\ True\ bridge\ otherKme\ qkd\ kme{\isacharparenright}{\kern0pt}\ \isanewline
+\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ {\isacharbraceleft}{\kern0pt}{\isacharparenleft}{\kern0pt}qkd{\isacharcomma}{\kern0pt}\ GetKey\ qkd\ otherKme{\isacharparenright}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacartoucheclose}\ {\isacharbar}{\kern0pt}\isanewline
+\ \ Master{\isacharunderscore}{\kern0pt}KeyResponse{\isacharcolon}{\kern0pt}\isanewline
+\ \ {\isacartoucheopen}bridge{\isacharunderscore}{\kern0pt}step\ {\isacharparenleft}{\kern0pt}Bridge\ True\ bridge\ otherKme\ qkd\ kme{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ {\isacharparenleft}{\kern0pt}Receive\ qkd\ rcpt\ {\isacharparenleft}{\kern0pt}KeyResponse\ keyID\ keyVal{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ {\isacharparenleft}{\kern0pt}Bridge\ True\ bridge\ otherKme\ qkd\ kme{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ {\isacharbraceleft}{\kern0pt}{\isacharparenleft}{\kern0pt}kme{\isacharcomma}{\kern0pt}\ KMPost\ otherKme\ keyID\ keyVal{\isacharparenright}{\kern0pt}{\isacharcomma}{\kern0pt}\ {\isacharparenleft}{\kern0pt}bridge{\isacharcomma}{\kern0pt}\ BridgeIDRelay\ keyID{\isacharparenright}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacartoucheclose}\ {\isacharbar}{\kern0pt}\isanewline
+\ \ Slave{\isacharunderscore}{\kern0pt}GetKeyWithID{\isacharcolon}{\kern0pt}\isanewline
+\ \ {\isacartoucheopen}bridge{\isacharunderscore}{\kern0pt}step\ {\isacharparenleft}{\kern0pt}Bridge\ False\ bridge\ otherKme\ qkd\ kme{\isacharparenright}{\kern0pt}\ \isanewline
+\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ {\isacharparenleft}{\kern0pt}Receive\ bridge\ rcpt\ {\isacharparenleft}{\kern0pt}BridgeIDRelay\ keyID{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ {\isacharparenleft}{\kern0pt}Bridge\ False\ bridge\ otherKme\ qkd\ kme{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ {\isacharbraceleft}{\kern0pt}{\isacharparenleft}{\kern0pt}qkd{\isacharcomma}{\kern0pt}\ GetKeyWithID\ qkd\ otherKme\ keyID{\isacharparenright}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacartoucheclose}\ {\isacharbar}{\kern0pt}\isanewline
+\ \ Slave{\isacharunderscore}{\kern0pt}KeyResponse{\isacharcolon}{\kern0pt}\isanewline
+\ \ {\isacartoucheopen}bridge{\isacharunderscore}{\kern0pt}step\ {\isacharparenleft}{\kern0pt}Bridge\ False\ bridge\ otherKme\ qkd\ kme{\isacharparenright}{\kern0pt}\ \isanewline
+\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ {\isacharparenleft}{\kern0pt}Receive\ qkd\ rcpt\ {\isacharparenleft}{\kern0pt}KeyResponse\ keyID\ keyVal{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ {\isacharparenleft}{\kern0pt}Bridge\ False\ bridge\ otherKme\ qkd\ kme{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ {\isacharbraceleft}{\kern0pt}{\isacharparenleft}{\kern0pt}kme{\isacharcomma}{\kern0pt}\ KMPost\ otherKme\ keyID\ keyVal{\isacharparenright}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacartoucheclose}\isanewline
+\isanewline
+\isakeywordONE{locale}\isamarkupfalse%
+\ ETSI{\isacharunderscore}{\kern0pt}Bridge{\isacharunderscore}{\kern0pt}locale\ {\isacharequal}{\kern0pt}\isanewline
+\ \ \isakeywordTWO{fixes}\ bridgeID\ {\isacharcolon}{\kern0pt}{\isacharcolon}{\kern0pt}\ {\isacharprime}{\kern0pt}proc\isanewline
+\ \ \ \ \isakeywordTWO{and}\ isMaster\ {\isacharcolon}{\kern0pt}{\isacharcolon}{\kern0pt}\ bool\isanewline
+\ \ \ \ \isakeywordTWO{and}\ bridge\ {\isacharcolon}{\kern0pt}{\isacharcolon}{\kern0pt}\ {\isacharprime}{\kern0pt}proc\isanewline
+\ \ \ \ \isakeywordTWO{and}\ otherKme\ {\isacharcolon}{\kern0pt}{\isacharcolon}{\kern0pt}\ {\isacharprime}{\kern0pt}proc\isanewline
+\ \ \ \ \isakeywordTWO{and}\ qkd\ {\isacharcolon}{\kern0pt}{\isacharcolon}{\kern0pt}\ {\isacharprime}{\kern0pt}proc\isanewline
+\ \ \ \ \isakeywordTWO{and}\ kme\ {\isacharcolon}{\kern0pt}{\isacharcolon}{\kern0pt}\ {\isacharprime}{\kern0pt}proc\isanewline
+\isakeywordTWO{begin}\isanewline
+\isanewline
+\isakeywordONE{sublocale}\isamarkupfalse%
+\ Network{\isacharunderscore}{\kern0pt}IOA\isanewline
+\ \ bridgeID\isanewline
+\ \ {\isachardoublequoteopen}if\ isMaster\ then\ {\isacharbraceleft}{\kern0pt}TimerTick\ bridgeID{\isacharbraceright}{\kern0pt}\ else\ {\isacharbraceleft}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\ \ {\isachardoublequoteopen}Bridge\ isMaster\ bridge\ otherKme\ qkd\ kme{\isachardoublequoteclose}\isanewline
+\ \ bridge{\isacharunderscore}{\kern0pt}step\isanewline
+%
+\isadelimproof
+%
+\endisadelimproof
+%
+\isatagproof
+\isakeywordONE{proof}\isamarkupfalse%
+\isanewline
+\ \ \isakeywordTHREE{show}\isamarkupfalse%
+\ {\isachardoublequoteopen}{\isasymforall}rcpt\ msg{\isachardot}{\kern0pt}\ Send\ bridgeID\ rcpt\ msg\ {\isasymnotin}\ {\isacharparenleft}{\kern0pt}if\ isMaster\ then\ {\isacharbraceleft}{\kern0pt}TimerTick\ bridgeID{\isacharbraceright}{\kern0pt}\ else\ {\isacharbraceleft}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordONE{by}\isamarkupfalse%
+\ auto\isanewline
+\isakeywordONE{qed}\isamarkupfalse%
+%
+\endisatagproof
+{\isafoldproof}%
+%
+\isadelimproof
+\isanewline
+%
+\endisadelimproof
+\isanewline
+\isakeywordTWO{end}\isamarkupfalse%
+\isanewline
+%
+\isadelimtheory
+\isanewline
+%
+\endisadelimtheory
+%
+\isatagtheory
+\isakeywordTWO{end}\isamarkupfalse%
+%
+\endisatagtheory
+{\isafoldtheory}%
+%
+\isadelimtheory
+%
+\endisadelimtheory
+%
+\end{isabellebody}%
+\endinput
+%:%file=~/source/repos/Bachelor/QKD/HOLCF/QKD_ETSI_Bridge.thy%:%
+%:%10=1%:%
+%:%11=1%:%
+%:%12=2%:%
+%:%13=3%:%
+%:%18=3%:%
+%:%21=4%:%
+%:%22=5%:%
+%:%23=5%:%
+%:%24=6%:%
+%:%25=7%:%
+%:%28=10%:%
+%:%29=11%:%
+%:%30=12%:%
+%:%33=15%:%
+%:%34=16%:%
+%:%35=17%:%
+%:%38=20%:%
+%:%39=21%:%
+%:%40=22%:%
+%:%43=25%:%
+%:%44=26%:%
+%:%45=27%:%
+%:%46=27%:%
+%:%47=28%:%
+%:%48=29%:%
+%:%49=30%:%
+%:%50=31%:%
+%:%51=32%:%
+%:%52=33%:%
+%:%53=34%:%
+%:%54=35%:%
+%:%55=36%:%
+%:%56=36%:%
+%:%57=37%:%
+%:%58=38%:%
+%:%59=39%:%
+%:%60=40%:%
+%:%67=41%:%
+%:%68=41%:%
+%:%69=42%:%
+%:%70=42%:%
+%:%71=43%:%
+%:%72=43%:%
+%:%73=44%:%
+%:%79=44%:%
+%:%82=45%:%
+%:%83=46%:%
+%:%84=46%:%
+%:%87=47%:%
+%:%92=48%:%

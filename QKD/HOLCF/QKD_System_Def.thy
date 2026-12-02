@@ -103,7 +103,7 @@ sublocale qkd_layer: QKD_Layer_locale "qkdID ` (\<Union>(bridgeIDs ` nodes))" .
 
 sublocale network: FifoChannel .
 
-section Set_Compositions
+section \<open>Set\_Compositions\<close>
 
 sublocale apps: Set_IOA
   "nodes"

@@ -61,7 +61,7 @@ end
 
 
 
-section Directed_Channel
+section \<open>Directed\_Channel\<close>
 
 locale Channel_IOA = 
   fixes pid_a:: 'proc

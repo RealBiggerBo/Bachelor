@@ -11,7 +11,7 @@ proof (induction rule: invariantI)
   case (1 s)
   then show ?case
   proof (cases rule: starts_of_System)
-    case (1 tn qkd net)
+    case (1 apps kmes bridges qkd net)
     then show ?thesis
       unfolding app_kme_field_valid_def by force
   qed

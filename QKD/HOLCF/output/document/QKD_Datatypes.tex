@@ -1,0 +1,130 @@
+%
+\begin{isabellebody}%
+\setisabellecontext{QKD{\isacharunderscore}{\kern0pt}Datatypes}%
+%
+\isadelimtheory
+%
+\endisadelimtheory
+%
+\isatagtheory
+\isakeywordONE{theory}\isamarkupfalse%
+\ QKD{\isacharunderscore}{\kern0pt}Datatypes\isanewline
+\ \ \isakeywordTWO{imports}\ Main\isanewline
+\isakeywordTWO{begin}%
+\endisatagtheory
+{\isafoldtheory}%
+%
+\isadelimtheory
+\isanewline
+%
+\endisadelimtheory
+\isanewline
+\isakeywordONE{datatype}\isamarkupfalse%
+\ {\isacharparenleft}{\kern0pt}{\isacharprime}{\kern0pt}state{\isacharcomma}{\kern0pt}\ {\isacharprime}{\kern0pt}msg{\isacharparenright}{\kern0pt}\ ioa{\isacharunderscore}{\kern0pt}state\ {\isacharequal}{\kern0pt}\ IoaState\ {\isacharparenleft}{\kern0pt}IoaState{\isacharunderscore}{\kern0pt}curState{\isacharcolon}{\kern0pt}\ {\isacharprime}{\kern0pt}state{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}IoaState{\isacharunderscore}{\kern0pt}msgBuffer{\isacharcolon}{\kern0pt}\ {\isachardoublequoteopen}{\isacharprime}{\kern0pt}msg\ set{\isachardoublequoteclose}{\isacharparenright}{\kern0pt}\isanewline
+\isanewline
+\isakeywordONE{datatype}\isamarkupfalse%
+\ {\isacharparenleft}{\kern0pt}{\isacharprime}{\kern0pt}keyID{\isacharcomma}{\kern0pt}\ {\isacharprime}{\kern0pt}keyVal{\isacharcomma}{\kern0pt}\ {\isacharprime}{\kern0pt}proc{\isacharparenright}{\kern0pt}\ msg\ {\isacharequal}{\kern0pt}\ \isanewline
+\ \ GetKey\ {\isacharparenleft}{\kern0pt}GetKey{\isacharunderscore}{\kern0pt}host{\isacharcolon}{\kern0pt}\ {\isacharprime}{\kern0pt}proc{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}GetKey{\isacharunderscore}{\kern0pt}slaveSaeID{\isacharcolon}{\kern0pt}\ {\isacharprime}{\kern0pt}proc{\isacharparenright}{\kern0pt}\ {\isacharbar}{\kern0pt}\isanewline
+\ \ GetKeyWithID\ {\isacharparenleft}{\kern0pt}GetKeyWithID{\isacharunderscore}{\kern0pt}host{\isacharcolon}{\kern0pt}\ {\isacharprime}{\kern0pt}proc{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}GetKeyWithID{\isacharunderscore}{\kern0pt}masterSaeID{\isacharcolon}{\kern0pt}\ {\isacharprime}{\kern0pt}proc{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}GetKeyWithID{\isacharunderscore}{\kern0pt}keyID{\isacharcolon}{\kern0pt}\ {\isacharprime}{\kern0pt}keyID{\isacharparenright}{\kern0pt}\ {\isacharbar}{\kern0pt}\isanewline
+\ \ KeyResponse\ {\isacharparenleft}{\kern0pt}KeyResponse{\isacharunderscore}{\kern0pt}keyID{\isacharcolon}{\kern0pt}\ {\isacharprime}{\kern0pt}keyID{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}Key{\isacharunderscore}{\kern0pt}Response{\isacharunderscore}{\kern0pt}keyVal{\isacharcolon}{\kern0pt}\ {\isacharprime}{\kern0pt}keyVal{\isacharparenright}{\kern0pt}\ {\isacharbar}{\kern0pt}\isanewline
+\ \ BridgeIDRelay\ {\isacharparenleft}{\kern0pt}BridgeIDRelay{\isacharunderscore}{\kern0pt}keyID{\isacharcolon}{\kern0pt}\ {\isacharprime}{\kern0pt}keyID{\isacharparenright}{\kern0pt}\ {\isacharbar}{\kern0pt}\isanewline
+\ \ KMPost\ {\isacharparenleft}{\kern0pt}KMPost{\isacharunderscore}{\kern0pt}kmePartner{\isacharcolon}{\kern0pt}\ {\isacharprime}{\kern0pt}proc{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}KMPost{\isacharunderscore}{\kern0pt}keyID{\isacharcolon}{\kern0pt}\ {\isacharprime}{\kern0pt}keyID{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}KMPost{\isacharunderscore}{\kern0pt}keyVal{\isacharcolon}{\kern0pt}\ {\isacharprime}{\kern0pt}keyVal{\isacharparenright}{\kern0pt}\ {\isacharbar}{\kern0pt}\isanewline
+\ \ KMPut\ {\isacharparenleft}{\kern0pt}KMPut{\isacharunderscore}{\kern0pt}ownKmeID{\isacharcolon}{\kern0pt}\ {\isacharprime}{\kern0pt}proc{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}KMPut{\isacharunderscore}{\kern0pt}keyID{\isacharcolon}{\kern0pt}\ {\isacharprime}{\kern0pt}keyID{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}KMPut{\isacharunderscore}{\kern0pt}reservedOption{\isacharcolon}{\kern0pt}\ {\isachardoublequoteopen}{\isacharprime}{\kern0pt}proc\ option{\isachardoublequoteclose}{\isacharparenright}{\kern0pt}\ {\isacharbar}{\kern0pt}\isanewline
+\ \ KMGet\ {\isacharparenleft}{\kern0pt}KMGet{\isacharunderscore}{\kern0pt}masterSaeID{\isacharcolon}{\kern0pt}\ {\isacharprime}{\kern0pt}proc{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}KMGet{\isacharunderscore}{\kern0pt}keyID{\isacharcolon}{\kern0pt}\ {\isacharprime}{\kern0pt}keyID{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}KMGet{\isacharunderscore}{\kern0pt}encryptionKeyID{\isacharcolon}{\kern0pt}\ {\isacharprime}{\kern0pt}keyID{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}KMGet{\isacharunderscore}{\kern0pt}slaveSaeID{\isacharcolon}{\kern0pt}\ {\isacharprime}{\kern0pt}proc{\isacharparenright}{\kern0pt}{\isacharbar}{\kern0pt}\isanewline
+\ \ KMKeyResponse\ {\isacharparenleft}{\kern0pt}KMKeyResponse{\isacharunderscore}{\kern0pt}encKeyID{\isacharcolon}{\kern0pt}\ {\isacharprime}{\kern0pt}keyID{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}KMKeyResponse{\isacharunderscore}{\kern0pt}keyID{\isacharcolon}{\kern0pt}\ {\isacharprime}{\kern0pt}keyID{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}KMKey{\isacharunderscore}{\kern0pt}Response{\isacharunderscore}{\kern0pt}keyVal{\isacharcolon}{\kern0pt}\ {\isacharprime}{\kern0pt}keyVal{\isacharparenright}{\kern0pt}\ {\isacharbar}{\kern0pt}\isanewline
+\ \ AppIDRelay\ {\isacharparenleft}{\kern0pt}AppIDRelay{\isacharunderscore}{\kern0pt}keyID{\isacharcolon}{\kern0pt}\ {\isacharprime}{\kern0pt}keyID{\isacharparenright}{\kern0pt}\ {\isacharbar}{\kern0pt}\isanewline
+\ \ OK\isanewline
+\isanewline
+\isakeywordONE{datatype}\isamarkupfalse%
+\ {\isacharparenleft}{\kern0pt}{\isacharprime}{\kern0pt}proc{\isacharcomma}{\kern0pt}\ {\isacharprime}{\kern0pt}msg{\isacharparenright}{\kern0pt}\ action\ {\isacharequal}{\kern0pt}\ \isanewline
+\ \ RequestKey\ {\isacharparenleft}{\kern0pt}RequestKey{\isacharunderscore}{\kern0pt}target{\isacharcolon}{\kern0pt}\ {\isacharprime}{\kern0pt}proc{\isacharparenright}{\kern0pt}\ {\isacharbar}{\kern0pt}\isanewline
+\ \ TimerTick\ {\isacharparenleft}{\kern0pt}TimerTick{\isacharunderscore}{\kern0pt}target{\isacharcolon}{\kern0pt}\ {\isacharprime}{\kern0pt}proc{\isacharparenright}{\kern0pt}\ {\isacharbar}{\kern0pt}\isanewline
+\ \ Send\ {\isacharparenleft}{\kern0pt}Send{\isacharunderscore}{\kern0pt}sender{\isacharcolon}{\kern0pt}\ {\isacharprime}{\kern0pt}proc{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}Send{\isacharunderscore}{\kern0pt}rcpt{\isacharcolon}{\kern0pt}\ {\isacharprime}{\kern0pt}proc{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}Send{\isacharunderscore}{\kern0pt}msg{\isacharcolon}{\kern0pt}\ {\isacharprime}{\kern0pt}msg{\isacharparenright}{\kern0pt}\ {\isacharbar}{\kern0pt}\ \isanewline
+\ \ Receive\ {\isacharparenleft}{\kern0pt}Receive{\isacharunderscore}{\kern0pt}sender{\isacharcolon}{\kern0pt}\ {\isacharprime}{\kern0pt}proc{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}Receive{\isacharunderscore}{\kern0pt}rcpt{\isacharcolon}{\kern0pt}\ {\isacharprime}{\kern0pt}proc{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}Receive{\isacharunderscore}{\kern0pt}msg{\isacharcolon}{\kern0pt}\ {\isacharprime}{\kern0pt}msg{\isacharparenright}{\kern0pt}\isanewline
+\isanewline
+\isakeywordONE{type{\isacharunderscore}{\kern0pt}synonym}\isamarkupfalse%
+\ {\isacharparenleft}{\kern0pt}{\isacharprime}{\kern0pt}keyID{\isacharcomma}{\kern0pt}\ {\isacharprime}{\kern0pt}keyVal{\isacharcomma}{\kern0pt}\ {\isacharprime}{\kern0pt}proc{\isacharparenright}{\kern0pt}\ key{\isacharunderscore}{\kern0pt}store\ {\isacharequal}{\kern0pt}\ {\isachardoublequoteopen}{\isacharprime}{\kern0pt}keyID\ {\isasymrightharpoonup}\ {\isacharparenleft}{\kern0pt}{\isacharprime}{\kern0pt}keyVal\ option\ {\isasymtimes}\ {\isacharprime}{\kern0pt}proc\ {\isasymtimes}\ bool\ {\isasymtimes}\ {\isacharprime}{\kern0pt}proc\ option{\isacharparenright}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\isanewline
+\isakeywordONE{datatype}\isamarkupfalse%
+\ {\isacharparenleft}{\kern0pt}{\isacharprime}{\kern0pt}keyID{\isacharcomma}{\kern0pt}\ {\isacharprime}{\kern0pt}keyVal{\isacharcomma}{\kern0pt}\ {\isacharprime}{\kern0pt}proc{\isacharparenright}{\kern0pt}\ app{\isacharunderscore}{\kern0pt}state\ {\isacharequal}{\kern0pt}\ \isanewline
+\ \ App\ {\isacharparenleft}{\kern0pt}App{\isacharunderscore}{\kern0pt}isMaster{\isacharcolon}{\kern0pt}\ bool{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}App{\isacharunderscore}{\kern0pt}otherSaeID{\isacharcolon}{\kern0pt}\ {\isacharprime}{\kern0pt}proc{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}App{\isacharunderscore}{\kern0pt}kmeID{\isacharcolon}{\kern0pt}\ {\isacharprime}{\kern0pt}proc{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}App{\isacharunderscore}{\kern0pt}keys{\isacharcolon}{\kern0pt}\ {\isachardoublequoteopen}{\isacharparenleft}{\kern0pt}{\isacharprime}{\kern0pt}keyID\ {\isasymtimes}\ {\isacharprime}{\kern0pt}keyVal{\isacharparenright}{\kern0pt}\ set{\isachardoublequoteclose}{\isacharparenright}{\kern0pt}\isanewline
+\isakeywordONE{datatype}\isamarkupfalse%
+\ {\isacharparenleft}{\kern0pt}{\isacharprime}{\kern0pt}keyID{\isacharcomma}{\kern0pt}\ {\isacharprime}{\kern0pt}keyVal{\isacharcomma}{\kern0pt}\ {\isacharprime}{\kern0pt}proc{\isacharparenright}{\kern0pt}\ kme{\isacharunderscore}{\kern0pt}state\ {\isacharequal}{\kern0pt}\ \isanewline
+\ \ Kme\ {\isacharparenleft}{\kern0pt}Kme{\isacharunderscore}{\kern0pt}keyStore{\isacharcolon}{\kern0pt}\ {\isachardoublequoteopen}{\isacharparenleft}{\kern0pt}{\isacharprime}{\kern0pt}keyID{\isacharcomma}{\kern0pt}\ {\isacharprime}{\kern0pt}keyVal{\isacharcomma}{\kern0pt}\ {\isacharprime}{\kern0pt}proc{\isacharparenright}{\kern0pt}\ key{\isacharunderscore}{\kern0pt}store{\isachardoublequoteclose}{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}Kme{\isacharunderscore}{\kern0pt}routeFunc{\isacharcolon}{\kern0pt}\ {\isachardoublequoteopen}{\isacharprime}{\kern0pt}proc\ {\isasymRightarrow}\ {\isacharprime}{\kern0pt}proc{\isachardoublequoteclose}{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}Kme{\isacharunderscore}{\kern0pt}saeToKme{\isacharcolon}{\kern0pt}\ {\isachardoublequoteopen}{\isacharprime}{\kern0pt}proc\ {\isasymRightarrow}\ {\isacharprime}{\kern0pt}proc{\isachardoublequoteclose}{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}Kme{\isacharunderscore}{\kern0pt}bridgeIDs{\isacharcolon}{\kern0pt}\ {\isachardoublequoteopen}{\isacharprime}{\kern0pt}proc\ set{\isachardoublequoteclose}{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}Kme{\isacharunderscore}{\kern0pt}kmeIDs{\isacharcolon}{\kern0pt}\ {\isachardoublequoteopen}{\isacharprime}{\kern0pt}proc\ set{\isachardoublequoteclose}{\isacharparenright}{\kern0pt}\ {\isacharbar}{\kern0pt}\isanewline
+\ \ KmeWaitReserve\ {\isacharparenleft}{\kern0pt}KmeWaitReseve{\isacharunderscore}{\kern0pt}keyID{\isacharcolon}{\kern0pt}\ {\isacharprime}{\kern0pt}keyID{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}KmeWaitReseve{\isacharunderscore}{\kern0pt}saeID{\isacharcolon}{\kern0pt}\ {\isacharprime}{\kern0pt}proc{\isacharparenright}{\kern0pt}\ \ {\isacharparenleft}{\kern0pt}KmeWaitReseve{\isacharunderscore}{\kern0pt}keyStore{\isacharcolon}{\kern0pt}\ {\isachardoublequoteopen}{\isacharparenleft}{\kern0pt}{\isacharprime}{\kern0pt}keyID{\isacharcomma}{\kern0pt}\ {\isacharprime}{\kern0pt}keyVal{\isacharcomma}{\kern0pt}\ {\isacharprime}{\kern0pt}proc{\isacharparenright}{\kern0pt}\ key{\isacharunderscore}{\kern0pt}store{\isachardoublequoteclose}{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}KmeWaitReseve{\isacharunderscore}{\kern0pt}routeFunc{\isacharcolon}{\kern0pt}\ {\isachardoublequoteopen}{\isacharprime}{\kern0pt}proc\ {\isasymRightarrow}\ {\isacharprime}{\kern0pt}proc{\isachardoublequoteclose}{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}KmeWaitReseve{\isacharunderscore}{\kern0pt}saeToKme{\isacharcolon}{\kern0pt}\ {\isachardoublequoteopen}{\isacharprime}{\kern0pt}proc\ {\isasymRightarrow}\ {\isacharprime}{\kern0pt}proc{\isachardoublequoteclose}{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}KmeWaitReserve{\isacharunderscore}{\kern0pt}bridgeIDs{\isacharcolon}{\kern0pt}\ {\isachardoublequoteopen}{\isacharprime}{\kern0pt}proc\ set{\isachardoublequoteclose}{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}KmeWaitReserve{\isacharunderscore}{\kern0pt}kmeIDs{\isacharcolon}{\kern0pt}\ {\isachardoublequoteopen}{\isacharprime}{\kern0pt}proc\ set{\isachardoublequoteclose}{\isacharparenright}{\kern0pt}\ {\isacharbar}{\kern0pt}\isanewline
+\ \ KmeWaitHop\ {\isacharparenleft}{\kern0pt}KmeWaitHop{\isacharunderscore}{\kern0pt}masterSae{\isacharcolon}{\kern0pt}\ {\isacharprime}{\kern0pt}proc{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}KmeWaitHop{\isacharunderscore}{\kern0pt}slaveSae{\isacharcolon}{\kern0pt}\ {\isacharprime}{\kern0pt}proc{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}KmeWaitHop{\isacharunderscore}{\kern0pt}nextKme{\isacharcolon}{\kern0pt}\ {\isacharprime}{\kern0pt}proc{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}KmeWaitHop{\isacharunderscore}{\kern0pt}keyID{\isacharcolon}{\kern0pt}\ {\isacharprime}{\kern0pt}keyID{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}KmeWaitHop{\isacharunderscore}{\kern0pt}encryptionKeyID{\isacharcolon}{\kern0pt}\ {\isacharprime}{\kern0pt}keyID{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}KmeWaitHop{\isacharunderscore}{\kern0pt}keyStore{\isacharcolon}{\kern0pt}\ {\isachardoublequoteopen}{\isacharparenleft}{\kern0pt}{\isacharprime}{\kern0pt}keyID{\isacharcomma}{\kern0pt}\ {\isacharprime}{\kern0pt}keyVal{\isacharcomma}{\kern0pt}\ {\isacharprime}{\kern0pt}proc{\isacharparenright}{\kern0pt}\ key{\isacharunderscore}{\kern0pt}store{\isachardoublequoteclose}{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}KmeWaitHop{\isacharunderscore}{\kern0pt}routeFunc{\isacharcolon}{\kern0pt}\ {\isachardoublequoteopen}{\isacharprime}{\kern0pt}proc\ {\isasymRightarrow}\ {\isacharprime}{\kern0pt}proc{\isachardoublequoteclose}{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}KmeWaitHop{\isacharunderscore}{\kern0pt}saeToKme{\isacharcolon}{\kern0pt}\ {\isachardoublequoteopen}{\isacharprime}{\kern0pt}proc\ {\isasymRightarrow}\ {\isacharprime}{\kern0pt}proc{\isachardoublequoteclose}{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}KmeWaitHop{\isacharunderscore}{\kern0pt}bridgeIDs{\isacharcolon}{\kern0pt}\ {\isachardoublequoteopen}{\isacharprime}{\kern0pt}proc\ set{\isachardoublequoteclose}{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}KmeWaitHop{\isacharunderscore}{\kern0pt}kmeIDs{\isacharcolon}{\kern0pt}\ {\isachardoublequoteopen}{\isacharprime}{\kern0pt}proc\ set{\isachardoublequoteclose}{\isacharparenright}{\kern0pt}\ {\isacharbar}{\kern0pt}\isanewline
+\ \ KmeWaitHopRec\ {\isacharparenleft}{\kern0pt}KmeWaitHopRec{\isacharunderscore}{\kern0pt}decryptionKeyID{\isacharcolon}{\kern0pt}\ {\isacharprime}{\kern0pt}keyID{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}KmeWaitHopRec{\isacharunderscore}{\kern0pt}masterSae{\isacharcolon}{\kern0pt}\ {\isacharprime}{\kern0pt}proc{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}KmeWaitHopRec{\isacharunderscore}{\kern0pt}slaveSae{\isacharcolon}{\kern0pt}\ {\isacharprime}{\kern0pt}proc{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}KmeWaitHopRec{\isacharunderscore}{\kern0pt}prevKme{\isacharcolon}{\kern0pt}\ {\isacharprime}{\kern0pt}proc{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}KmeWaitHopRec{\isacharunderscore}{\kern0pt}nextKme{\isacharcolon}{\kern0pt}\ {\isacharprime}{\kern0pt}proc{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}KmeWaitHopRec{\isacharunderscore}{\kern0pt}keyID{\isacharcolon}{\kern0pt}\ {\isacharprime}{\kern0pt}keyID{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}KmeWaitHopRec{\isacharunderscore}{\kern0pt}encryptionKeyID{\isacharcolon}{\kern0pt}\ {\isacharprime}{\kern0pt}keyID{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}KmeWaitHopRec{\isacharunderscore}{\kern0pt}keyStore{\isacharcolon}{\kern0pt}\ {\isachardoublequoteopen}{\isacharparenleft}{\kern0pt}{\isacharprime}{\kern0pt}keyID{\isacharcomma}{\kern0pt}\ {\isacharprime}{\kern0pt}keyVal{\isacharcomma}{\kern0pt}\ {\isacharprime}{\kern0pt}proc{\isacharparenright}{\kern0pt}\ key{\isacharunderscore}{\kern0pt}store{\isachardoublequoteclose}{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}KmeWaitHop{\isacharunderscore}{\kern0pt}routeFunc{\isacharcolon}{\kern0pt}\ {\isachardoublequoteopen}{\isacharprime}{\kern0pt}proc\ {\isasymRightarrow}\ {\isacharprime}{\kern0pt}proc{\isachardoublequoteclose}{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}KmeWaitHopRec{\isacharunderscore}{\kern0pt}saeToKme{\isacharcolon}{\kern0pt}\ {\isachardoublequoteopen}{\isacharprime}{\kern0pt}proc\ {\isasymRightarrow}\ {\isacharprime}{\kern0pt}proc{\isachardoublequoteclose}{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}KmeWaitHopRec{\isacharunderscore}{\kern0pt}bridgeIDs{\isacharcolon}{\kern0pt}\ {\isachardoublequoteopen}{\isacharprime}{\kern0pt}proc\ set{\isachardoublequoteclose}{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}KmeWaitHopRec{\isacharunderscore}{\kern0pt}kmeIDs{\isacharcolon}{\kern0pt}\ {\isachardoublequoteopen}{\isacharprime}{\kern0pt}proc\ set{\isachardoublequoteclose}{\isacharparenright}{\kern0pt}\isanewline
+\isakeywordONE{datatype}\isamarkupfalse%
+\ {\isacharprime}{\kern0pt}proc\ bridge{\isacharunderscore}{\kern0pt}state\ {\isacharequal}{\kern0pt}\ \isanewline
+\ \ Bridge\ {\isacharparenleft}{\kern0pt}Bridge{\isacharunderscore}{\kern0pt}isMaster{\isacharcolon}{\kern0pt}\ bool{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}Bridge{\isacharunderscore}{\kern0pt}otherBridgeID{\isacharcolon}{\kern0pt}\ {\isacharprime}{\kern0pt}proc{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}Bridge{\isacharunderscore}{\kern0pt}otherKmeID{\isacharcolon}{\kern0pt}\ {\isacharprime}{\kern0pt}proc{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}Bridge{\isacharunderscore}{\kern0pt}qkdID{\isacharcolon}{\kern0pt}\ {\isacharprime}{\kern0pt}proc{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}Bridge{\isacharunderscore}{\kern0pt}kmeID{\isacharcolon}{\kern0pt}\ {\isacharprime}{\kern0pt}proc{\isacharparenright}{\kern0pt}\isanewline
+\isakeywordONE{datatype}\isamarkupfalse%
+\ {\isacharparenleft}{\kern0pt}{\isacharprime}{\kern0pt}keyID{\isacharcomma}{\kern0pt}\ {\isacharprime}{\kern0pt}keyVal{\isacharcomma}{\kern0pt}\ {\isacharprime}{\kern0pt}proc{\isacharparenright}{\kern0pt}\ qkd{\isacharunderscore}{\kern0pt}layer{\isacharunderscore}{\kern0pt}state\ {\isacharequal}{\kern0pt}\ \isanewline
+\ \ QKD\ {\isacharparenleft}{\kern0pt}QKD{\isacharunderscore}{\kern0pt}generatedKeys{\isacharcolon}{\kern0pt}\ {\isachardoublequoteopen}{\isacharparenleft}{\kern0pt}{\isacharprime}{\kern0pt}proc\ {\isasymtimes}\ {\isacharprime}{\kern0pt}keyID\ {\isasymtimes}\ {\isacharprime}{\kern0pt}keyVal{\isacharparenright}{\kern0pt}\ set{\isachardoublequoteclose}{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}QKD{\isacharunderscore}{\kern0pt}sentKeys{\isacharcolon}{\kern0pt}\ {\isachardoublequoteopen}{\isacharparenleft}{\kern0pt}{\isacharprime}{\kern0pt}keyID\ {\isasymtimes}\ {\isacharprime}{\kern0pt}keyVal{\isacharparenright}{\kern0pt}\ set{\isachardoublequoteclose}{\isacharparenright}{\kern0pt}\isanewline
+%
+\isadelimtheory
+\isanewline
+%
+\endisadelimtheory
+%
+\isatagtheory
+\isakeywordTWO{end}\isamarkupfalse%
+%
+\endisatagtheory
+{\isafoldtheory}%
+%
+\isadelimtheory
+%
+\endisadelimtheory
+%
+\end{isabellebody}%
+\endinput
+%:%file=~/source/repos/Bachelor/QKD/HOLCF/QKD_Datatypes.thy%:%
+%:%10=1%:%
+%:%11=1%:%
+%:%12=2%:%
+%:%13=3%:%
+%:%18=3%:%
+%:%21=4%:%
+%:%22=5%:%
+%:%23=5%:%
+%:%24=6%:%
+%:%25=7%:%
+%:%26=7%:%
+%:%27=8%:%
+%:%28=9%:%
+%:%29=10%:%
+%:%30=11%:%
+%:%31=12%:%
+%:%32=13%:%
+%:%33=14%:%
+%:%34=15%:%
+%:%35=16%:%
+%:%36=17%:%
+%:%37=18%:%
+%:%38=19%:%
+%:%39=19%:%
+%:%40=20%:%
+%:%41=21%:%
+%:%42=22%:%
+%:%43=23%:%
+%:%44=24%:%
+%:%45=25%:%
+%:%46=25%:%
+%:%47=26%:%
+%:%48=27%:%
+%:%49=27%:%
+%:%50=28%:%
+%:%51=29%:%
+%:%52=29%:%
+%:%53=30%:%
+%:%54=31%:%
+%:%55=32%:%
+%:%56=33%:%
+%:%57=34%:%
+%:%58=34%:%
+%:%59=35%:%
+%:%60=36%:%
+%:%61=36%:%
+%:%62=37%:%
+%:%65=38%:%
+%:%70=39%:%

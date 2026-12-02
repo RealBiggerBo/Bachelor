@@ -1,0 +1,149 @@
+%
+\begin{isabellebody}%
+\setisabellecontext{QKD{\isacharunderscore}{\kern0pt}App}%
+%
+\isadelimtheory
+%
+\endisadelimtheory
+%
+\isatagtheory
+\isakeywordONE{theory}\isamarkupfalse%
+\ QKD{\isacharunderscore}{\kern0pt}App\isanewline
+\ \ \isakeywordTWO{imports}\ QKD{\isacharunderscore}{\kern0pt}Network{\isacharunderscore}{\kern0pt}IOA\isanewline
+\isakeywordTWO{begin}%
+\endisatagtheory
+{\isafoldtheory}%
+%
+\isadelimtheory
+\isanewline
+%
+\endisadelimtheory
+\isanewline
+\isakeywordONE{inductive}\isamarkupfalse%
+\ app{\isacharunderscore}{\kern0pt}step\ {\isacharcolon}{\kern0pt}{\isacharcolon}{\kern0pt}\ {\isachardoublequoteopen}{\isacharparenleft}{\kern0pt}{\isacharprime}{\kern0pt}keyID{\isacharcomma}{\kern0pt}\ {\isacharprime}{\kern0pt}keyVal{\isacharcomma}{\kern0pt}\ {\isacharprime}{\kern0pt}proc{\isacharparenright}{\kern0pt}\ app{\isacharunderscore}{\kern0pt}state\ {\isasymRightarrow}\ {\isacharparenleft}{\kern0pt}{\isacharprime}{\kern0pt}proc{\isacharcomma}{\kern0pt}\ {\isacharparenleft}{\kern0pt}{\isacharprime}{\kern0pt}keyID{\isacharcomma}{\kern0pt}\ {\isacharprime}{\kern0pt}keyVal{\isacharcomma}{\kern0pt}\ {\isacharprime}{\kern0pt}proc{\isacharparenright}{\kern0pt}\ msg{\isacharparenright}{\kern0pt}\ action\ {\isasymRightarrow}\ {\isacharparenleft}{\kern0pt}{\isacharprime}{\kern0pt}keyID{\isacharcomma}{\kern0pt}\ {\isacharprime}{\kern0pt}keyVal{\isacharcomma}{\kern0pt}\ {\isacharprime}{\kern0pt}proc{\isacharparenright}{\kern0pt}\ app{\isacharunderscore}{\kern0pt}state\ {\isasymRightarrow}\ {\isacharparenleft}{\kern0pt}{\isacharprime}{\kern0pt}proc\ {\isasymtimes}\ {\isacharparenleft}{\kern0pt}{\isacharprime}{\kern0pt}keyID{\isacharcomma}{\kern0pt}\ {\isacharprime}{\kern0pt}keyVal{\isacharcomma}{\kern0pt}\ {\isacharprime}{\kern0pt}proc{\isacharparenright}{\kern0pt}\ msg{\isacharparenright}{\kern0pt}\ set\ {\isasymRightarrow}\ bool{\isachardoublequoteclose}\ \isakeywordTWO{where}\isanewline
+\ \ Master{\isacharunderscore}{\kern0pt}GetKey{\isacharcolon}{\kern0pt}\isanewline
+\ \ {\isacartoucheopen}app{\isacharunderscore}{\kern0pt}step\ {\isacharparenleft}{\kern0pt}App\ True\ sae\ kme\ keys{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ \ \ {\isacharparenleft}{\kern0pt}RequestKey\ pid{\isacharparenright}{\kern0pt}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \isanewline
+\ \ \ \ \ \ \ \ \ \ \ \ {\isacharparenleft}{\kern0pt}App\ True\ sae\ kme\ keys{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ \ \ {\isacharbraceleft}{\kern0pt}{\isacharparenleft}{\kern0pt}kme{\isacharcomma}{\kern0pt}\ GetKey\ kme\ sae{\isacharparenright}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacartoucheclose}\ {\isacharbar}{\kern0pt}\isanewline
+\ \ Master{\isacharunderscore}{\kern0pt}KeyResponse{\isacharcolon}{\kern0pt}\isanewline
+\ \ {\isacartoucheopen}app{\isacharunderscore}{\kern0pt}step\ {\isacharparenleft}{\kern0pt}App\ True\ sae\ kme\ keys{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ \ \ {\isacharparenleft}{\kern0pt}Receive\ kme\ rcpt\ {\isacharparenleft}{\kern0pt}KeyResponse\ keyID\ keyVal{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ \ \ {\isacharparenleft}{\kern0pt}App\ True\ sae\ kme\ {\isacharparenleft}{\kern0pt}keys\ {\isasymunion}\ {\isacharbraceleft}{\kern0pt}{\isacharparenleft}{\kern0pt}keyID{\isacharcomma}{\kern0pt}\ keyVal{\isacharparenright}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ \ \ {\isacharbraceleft}{\kern0pt}{\isacharparenleft}{\kern0pt}sae{\isacharcomma}{\kern0pt}\ AppIDRelay\ keyID{\isacharparenright}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacartoucheclose}\ {\isacharbar}{\kern0pt}\isanewline
+\ \ Slave{\isacharunderscore}{\kern0pt}GetKey{\isacharcolon}{\kern0pt}\isanewline
+\ \ {\isacartoucheopen}app{\isacharunderscore}{\kern0pt}step\ {\isacharparenleft}{\kern0pt}App\ False\ sae\ kme\ keys{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ \ \ {\isacharparenleft}{\kern0pt}Receive\ sender\ rcpt\ {\isacharparenleft}{\kern0pt}AppIDRelay\ keyID{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ \ \ {\isacharparenleft}{\kern0pt}App\ False\ sae\ kme\ keys{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ \ \ {\isacharbraceleft}{\kern0pt}{\isacharparenleft}{\kern0pt}kme{\isacharcomma}{\kern0pt}\ GetKeyWithID\ kme\ sae\ keyID{\isacharparenright}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacartoucheclose}\ {\isacharbar}{\kern0pt}\isanewline
+\ \ Slave{\isacharunderscore}{\kern0pt}KeyResponse{\isacharcolon}{\kern0pt}\isanewline
+\ \ {\isacartoucheopen}app{\isacharunderscore}{\kern0pt}step\ {\isacharparenleft}{\kern0pt}App\ False\ sae\ kme\ keys{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ \ \ {\isacharparenleft}{\kern0pt}Receive\ kme\ rcpt\ {\isacharparenleft}{\kern0pt}KeyResponse\ keyID\ keyVal{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ \ \ {\isacharparenleft}{\kern0pt}App\ False\ sae\ kme\ {\isacharparenleft}{\kern0pt}keys\ {\isasymunion}\ {\isacharbraceleft}{\kern0pt}{\isacharparenleft}{\kern0pt}keyID{\isacharcomma}{\kern0pt}\ keyVal{\isacharparenright}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ \ \ {\isacharbraceleft}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacartoucheclose}\isanewline
+\isanewline
+\isakeywordONE{locale}\isamarkupfalse%
+\ App{\isacharunderscore}{\kern0pt}locale\ {\isacharequal}{\kern0pt}\isanewline
+\ \ \isakeywordTWO{fixes}\ appID\ {\isacharcolon}{\kern0pt}{\isacharcolon}{\kern0pt}\ {\isacharprime}{\kern0pt}proc\isanewline
+\ \ \ \ \isakeywordTWO{and}\ isMaster\ {\isacharcolon}{\kern0pt}{\isacharcolon}{\kern0pt}\ bool\isanewline
+\ \ \ \ \isakeywordTWO{and}\ otherSae\ {\isacharcolon}{\kern0pt}{\isacharcolon}{\kern0pt}\ {\isacharprime}{\kern0pt}proc\isanewline
+\ \ \ \ \isakeywordTWO{and}\ kme\ {\isacharcolon}{\kern0pt}{\isacharcolon}{\kern0pt}\ {\isacharprime}{\kern0pt}proc\isanewline
+\isakeywordTWO{begin}\isanewline
+\isanewline
+\isakeywordONE{sublocale}\isamarkupfalse%
+\ Network{\isacharunderscore}{\kern0pt}IOA\isanewline
+\ \ appID\isanewline
+\ \ {\isachardoublequoteopen}if\ isMaster\ then\ {\isacharbraceleft}{\kern0pt}RequestKey\ appID{\isacharbraceright}{\kern0pt}\ else\ {\isacharbraceleft}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\ \ {\isachardoublequoteopen}App\ isMaster\ otherSae\ kme\ {\isacharbraceleft}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\ \ app{\isacharunderscore}{\kern0pt}step\isanewline
+%
+\isadelimproof
+%
+\endisadelimproof
+%
+\isatagproof
+\isakeywordONE{proof}\isamarkupfalse%
+\isanewline
+\ \ \isakeywordTHREE{show}\isamarkupfalse%
+\ {\isachardoublequoteopen}{\isasymforall}rcpt\ msg{\isachardot}{\kern0pt}\ Send\ appID\ rcpt\ msg\ {\isasymnotin}\ {\isacharparenleft}{\kern0pt}if\ isMaster\ then\ {\isacharbraceleft}{\kern0pt}RequestKey\ appID{\isacharbraceright}{\kern0pt}\ else\ {\isacharbraceleft}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordONE{by}\isamarkupfalse%
+\ auto\isanewline
+\isakeywordONE{qed}\isamarkupfalse%
+%
+\endisatagproof
+{\isafoldproof}%
+%
+\isadelimproof
+\isanewline
+%
+\endisadelimproof
+\isanewline
+\isakeywordTWO{end}\isamarkupfalse%
+\isanewline
+%
+\isadelimtheory
+\isanewline
+%
+\endisadelimtheory
+%
+\isatagtheory
+\isakeywordTWO{end}\isamarkupfalse%
+%
+\endisatagtheory
+{\isafoldtheory}%
+%
+\isadelimtheory
+%
+\endisadelimtheory
+%
+\end{isabellebody}%
+\endinput
+%:%file=~/source/repos/Bachelor/QKD/HOLCF/QKD_App.thy%:%
+%:%10=1%:%
+%:%11=1%:%
+%:%12=2%:%
+%:%13=3%:%
+%:%18=3%:%
+%:%21=4%:%
+%:%22=5%:%
+%:%23=5%:%
+%:%24=6%:%
+%:%25=7%:%
+%:%28=10%:%
+%:%29=11%:%
+%:%30=12%:%
+%:%33=15%:%
+%:%34=16%:%
+%:%35=17%:%
+%:%38=20%:%
+%:%39=21%:%
+%:%40=22%:%
+%:%43=25%:%
+%:%44=26%:%
+%:%45=27%:%
+%:%46=27%:%
+%:%47=28%:%
+%:%48=29%:%
+%:%49=30%:%
+%:%50=31%:%
+%:%51=32%:%
+%:%52=33%:%
+%:%53=34%:%
+%:%54=34%:%
+%:%55=35%:%
+%:%56=36%:%
+%:%57=37%:%
+%:%58=38%:%
+%:%65=39%:%
+%:%66=39%:%
+%:%67=40%:%
+%:%68=40%:%
+%:%69=41%:%
+%:%70=41%:%
+%:%71=42%:%
+%:%77=42%:%
+%:%80=43%:%
+%:%81=44%:%
+%:%82=44%:%
+%:%85=45%:%
+%:%90=46%:%

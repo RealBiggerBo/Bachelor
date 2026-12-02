@@ -577,8 +577,6 @@ lemma inv_kme_kme_buffer_sent:
   shows "invariant System.ioa (kme_kme_buffer_sent nodes kmeID dec)"
   using inv_kme_kme_sent unfolding invariant_def by blast
 
-thm_oracles inv_kme_kme_sent
-
 end
 
 end

@@ -1,0 +1,1588 @@
+%
+\begin{isabellebody}%
+\setisabellecontext{QKD{\isacharunderscore}{\kern0pt}System{\isacharunderscore}{\kern0pt}Helpers}%
+%
+\isadelimtheory
+%
+\endisadelimtheory
+%
+\isatagtheory
+\isakeywordONE{theory}\isamarkupfalse%
+\ QKD{\isacharunderscore}{\kern0pt}System{\isacharunderscore}{\kern0pt}Helpers\isanewline
+\ \ \isakeywordTWO{imports}\ QKD{\isacharunderscore}{\kern0pt}System{\isacharunderscore}{\kern0pt}Helpers{\isacharunderscore}{\kern0pt}App{\isacharunderscore}{\kern0pt}Trans{\isacharunderscore}{\kern0pt}Elim\isanewline
+\ \ \ \ \ \ \ \ \ \ QKD{\isacharunderscore}{\kern0pt}System{\isacharunderscore}{\kern0pt}Helpers{\isacharunderscore}{\kern0pt}Kme{\isacharunderscore}{\kern0pt}Trans{\isacharunderscore}{\kern0pt}Elim\isanewline
+\ \ \ \ \ \ \ \ \ \ QKD{\isacharunderscore}{\kern0pt}System{\isacharunderscore}{\kern0pt}Helpers{\isacharunderscore}{\kern0pt}Bridge{\isacharunderscore}{\kern0pt}Trans{\isacharunderscore}{\kern0pt}Elim\isanewline
+\ \ \ \ \ \ \ \ \ \ QKD{\isacharunderscore}{\kern0pt}System{\isacharunderscore}{\kern0pt}Helpers{\isacharunderscore}{\kern0pt}QKD{\isacharunderscore}{\kern0pt}Trans{\isacharunderscore}{\kern0pt}Elim\isanewline
+\ \ \ \ \ \ \ \ \ \ QKD{\isacharunderscore}{\kern0pt}System{\isacharunderscore}{\kern0pt}Helpers{\isacharunderscore}{\kern0pt}Network{\isacharunderscore}{\kern0pt}Trans{\isacharunderscore}{\kern0pt}Elim\isanewline
+\isakeywordTWO{begin}%
+\endisatagtheory
+{\isafoldtheory}%
+%
+\isadelimtheory
+\isanewline
+%
+\endisadelimtheory
+\isanewline
+\isakeywordONE{context}\isamarkupfalse%
+\ QKD{\isacharunderscore}{\kern0pt}Network\isanewline
+\isakeywordTWO{begin}\isanewline
+\isanewline
+\isakeywordONE{lemma}\isamarkupfalse%
+\ starts{\isacharunderscore}{\kern0pt}of{\isacharunderscore}{\kern0pt}System\ {\isacharbrackleft}{\kern0pt}elim{\isacharbrackright}{\kern0pt}{\isacharcolon}{\kern0pt}\isanewline
+\ \ \isakeywordTWO{assumes}\ {\isachardoublequoteopen}s\ {\isasymin}\ starts{\isacharunderscore}{\kern0pt}of\ System{\isachardot}{\kern0pt}ioa{\isachardoublequoteclose}\isanewline
+\ \ \isakeywordTWO{obtains}\ apps\ kmes\ bridges\ qkd\ net\ \isakeywordTWO{where}\isanewline
+\ \ \ \ {\isachardoublequoteopen}s\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkd{\isacharcomma}{\kern0pt}\ net{\isacharparenright}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\ \ \ \ {\isachardoublequoteopen}{\isasymAnd}n{\isachardot}{\kern0pt}\ n\ {\isasymin}\ nodes\ {\isasymLongrightarrow}\ apps\ n\ {\isacharequal}{\kern0pt}\ IoaState\ {\isacharparenleft}{\kern0pt}App\ {\isacharparenleft}{\kern0pt}isMaster\ {\isacharparenleft}{\kern0pt}appID\ n{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}appOtherSae\ n{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}kmeID\ n{\isacharparenright}{\kern0pt}\ {\isacharbraceleft}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacharparenright}{\kern0pt}\ {\isacharbraceleft}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\ \ \ \ {\isachardoublequoteopen}{\isasymAnd}n{\isachardot}{\kern0pt}\ n\ {\isasymin}\ nodes\ {\isasymLongrightarrow}\ kmes\ n\ {\isacharequal}{\kern0pt}\ IoaState\ {\isacharparenleft}{\kern0pt}Kme\ {\isacharparenleft}{\kern0pt}{\isasymlambda}id{\isachardot}{\kern0pt}\ None{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}route\ n{\isacharparenright}{\kern0pt}\ saeToKme\ {\isacharparenleft}{\kern0pt}bridgeIDs\ n{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}kmeID\ {\isacharbackquote}{\kern0pt}\ nodes{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}\ {\isacharbraceleft}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\ \ \ \ {\isachardoublequoteopen}{\isasymAnd}n\ i{\isachardot}{\kern0pt}\ {\isacharparenleft}{\kern0pt}n{\isacharcomma}{\kern0pt}\ i{\isacharparenright}{\kern0pt}\ {\isasymin}\ Sigma\ nodes\ bridgeIDs\ {\isasymLongrightarrow}\ bridges\ {\isacharparenleft}{\kern0pt}n{\isacharcomma}{\kern0pt}i{\isacharparenright}{\kern0pt}\ {\isacharequal}{\kern0pt}\ IoaState\ {\isacharparenleft}{\kern0pt}Bridge\ {\isacharparenleft}{\kern0pt}isMaster\ i{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}bridgeOtherBridge\ i{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}bridgeOtherKme\ i{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}qkdID\ i{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}kmeID\ n{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}\ {\isacharbraceleft}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\ \ \ \ {\isachardoublequoteopen}qkd\ {\isacharequal}{\kern0pt}\ QKD\ {\isacharbraceleft}{\kern0pt}{\isacharbraceright}{\kern0pt}\ {\isacharbraceleft}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\ \ \ \ {\isachardoublequoteopen}net\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}{\isasymlambda}set{\isachardot}{\kern0pt}\ {\isacharbrackleft}{\kern0pt}{\isacharbrackright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isachardoublequoteclose}\isanewline
+%
+\isadelimproof
+%
+\endisadelimproof
+%
+\isatagproof
+\isakeywordONE{proof}\isamarkupfalse%
+\ {\isacharminus}{\kern0pt}\isanewline
+\ \ \isakeywordTHREE{obtain}\isamarkupfalse%
+\ apps\ kmes\ bridges\ qkd\ net\ \isakeywordTWO{where}\ split{\isacharcolon}{\kern0pt}{\isachardoublequoteopen}s\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkd{\isacharcomma}{\kern0pt}\ net{\isacharparenright}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ prod{\isacharunderscore}{\kern0pt}cases{\isadigit{5}}\ \isakeywordONE{by}\isamarkupfalse%
+\ blast\isanewline
+\ \ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}apps\ {\isasymin}\ starts{\isacharunderscore}{\kern0pt}of\ apps{\isachardot}{\kern0pt}ioa{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ assms\ split\ \isakeywordONE{unfolding}\isamarkupfalse%
+\ starts{\isacharunderscore}{\kern0pt}of{\isacharunderscore}{\kern0pt}par\ \isakeywordONE{by}\isamarkupfalse%
+\ fastforce\isanewline
+\ \ \isakeywordONE{then}\isamarkupfalse%
+\ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}{\isasymAnd}n{\isachardot}{\kern0pt}\ n\ {\isasymin}\ nodes\ {\isasymLongrightarrow}\ apps\ n\ {\isacharequal}{\kern0pt}\ IoaState\ {\isacharparenleft}{\kern0pt}App\ {\isacharparenleft}{\kern0pt}isMaster\ {\isacharparenleft}{\kern0pt}appID\ n{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}appOtherSae\ n{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}kmeID\ n{\isacharparenright}{\kern0pt}\ {\isacharbraceleft}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacharparenright}{\kern0pt}\ {\isacharbraceleft}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordONE{unfolding}\isamarkupfalse%
+\ starts{\isacharunderscore}{\kern0pt}of{\isacharunderscore}{\kern0pt}set{\isacharunderscore}{\kern0pt}ioa\isanewline
+\ \ \ \ \isakeywordONE{unfolding}\isamarkupfalse%
+\ starts{\isacharunderscore}{\kern0pt}of{\isacharunderscore}{\kern0pt}def\ \isakeywordONE{by}\isamarkupfalse%
+\ simp\isanewline
+\ \ \isakeywordONE{moreover}\isamarkupfalse%
+\ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}kmes\ {\isasymin}\ starts{\isacharunderscore}{\kern0pt}of\ kmes{\isachardot}{\kern0pt}ioa{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ assms\ split\ \isakeywordONE{unfolding}\isamarkupfalse%
+\ starts{\isacharunderscore}{\kern0pt}of{\isacharunderscore}{\kern0pt}par\ \isakeywordONE{by}\isamarkupfalse%
+\ fastforce\isanewline
+\ \ \isakeywordONE{then}\isamarkupfalse%
+\ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}{\isasymAnd}n{\isachardot}{\kern0pt}\ n\ {\isasymin}\ nodes\ {\isasymLongrightarrow}\ kmes\ n\ {\isacharequal}{\kern0pt}\ IoaState\ {\isacharparenleft}{\kern0pt}Kme\ {\isacharparenleft}{\kern0pt}{\isasymlambda}id{\isachardot}{\kern0pt}\ None{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}route\ n{\isacharparenright}{\kern0pt}\ saeToKme\ {\isacharparenleft}{\kern0pt}bridgeIDs\ n{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}kmeID\ {\isacharbackquote}{\kern0pt}\ nodes{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}\ {\isacharbraceleft}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordONE{unfolding}\isamarkupfalse%
+\ starts{\isacharunderscore}{\kern0pt}of{\isacharunderscore}{\kern0pt}set{\isacharunderscore}{\kern0pt}ioa\isanewline
+\ \ \ \ \isakeywordONE{unfolding}\isamarkupfalse%
+\ starts{\isacharunderscore}{\kern0pt}of{\isacharunderscore}{\kern0pt}def\ \isakeywordONE{by}\isamarkupfalse%
+\ simp\isanewline
+\ \ \isakeywordONE{moreover}\isamarkupfalse%
+\ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}bridges\ {\isasymin}\ starts{\isacharunderscore}{\kern0pt}of\ bridges{\isachardot}{\kern0pt}ioa{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ assms\ split\ \isakeywordONE{unfolding}\isamarkupfalse%
+\ starts{\isacharunderscore}{\kern0pt}of{\isacharunderscore}{\kern0pt}par\ \isakeywordONE{by}\isamarkupfalse%
+\ fastforce\isanewline
+\ \ \isakeywordONE{then}\isamarkupfalse%
+\ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}{\isasymAnd}n\ i{\isachardot}{\kern0pt}\ {\isacharparenleft}{\kern0pt}n{\isacharcomma}{\kern0pt}\ i{\isacharparenright}{\kern0pt}\ {\isasymin}\ Sigma\ nodes\ bridgeIDs\ {\isasymLongrightarrow}\ bridges\ {\isacharparenleft}{\kern0pt}n{\isacharcomma}{\kern0pt}i{\isacharparenright}{\kern0pt}\ {\isacharequal}{\kern0pt}\ IoaState\ {\isacharparenleft}{\kern0pt}Bridge\ {\isacharparenleft}{\kern0pt}isMaster\ i{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}bridgeOtherBridge\ i{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}bridgeOtherKme\ i{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}qkdID\ i{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}kmeID\ n{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}\ {\isacharbraceleft}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordONE{unfolding}\isamarkupfalse%
+\ starts{\isacharunderscore}{\kern0pt}of{\isacharunderscore}{\kern0pt}set{\isacharunderscore}{\kern0pt}ioa\isanewline
+\ \ \ \ \isakeywordONE{unfolding}\isamarkupfalse%
+\ starts{\isacharunderscore}{\kern0pt}of{\isacharunderscore}{\kern0pt}def\ \isakeywordONE{by}\isamarkupfalse%
+\ simp\isanewline
+\ \ \isakeywordONE{moreover}\isamarkupfalse%
+\ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}qkd\ {\isasymin}\ starts{\isacharunderscore}{\kern0pt}of\ qkd{\isacharunderscore}{\kern0pt}layer{\isachardot}{\kern0pt}ioa{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ assms\ split\ \isakeywordONE{unfolding}\isamarkupfalse%
+\ starts{\isacharunderscore}{\kern0pt}of{\isacharunderscore}{\kern0pt}par\ \isakeywordONE{by}\isamarkupfalse%
+\ fastforce\isanewline
+\ \ \isakeywordONE{then}\isamarkupfalse%
+\ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}qkd\ {\isacharequal}{\kern0pt}\ QKD\ {\isacharbraceleft}{\kern0pt}{\isacharbraceright}{\kern0pt}\ {\isacharbraceleft}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordONE{unfolding}\isamarkupfalse%
+\ starts{\isacharunderscore}{\kern0pt}of{\isacharunderscore}{\kern0pt}set{\isacharunderscore}{\kern0pt}ioa\isanewline
+\ \ \ \ \isakeywordONE{unfolding}\isamarkupfalse%
+\ starts{\isacharunderscore}{\kern0pt}of{\isacharunderscore}{\kern0pt}def\ \isakeywordONE{by}\isamarkupfalse%
+\ simp\isanewline
+\ \ \isakeywordONE{moreover}\isamarkupfalse%
+\ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}net\ {\isasymin}\ starts{\isacharunderscore}{\kern0pt}of\ network{\isachardot}{\kern0pt}ioa{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ assms\ split\ \isakeywordONE{unfolding}\isamarkupfalse%
+\ starts{\isacharunderscore}{\kern0pt}of{\isacharunderscore}{\kern0pt}par\ \isakeywordONE{by}\isamarkupfalse%
+\ fastforce\isanewline
+\ \ \isakeywordONE{then}\isamarkupfalse%
+\ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}net\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}{\isasymlambda}set{\isachardot}{\kern0pt}\ {\isacharbrackleft}{\kern0pt}{\isacharbrackright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordONE{unfolding}\isamarkupfalse%
+\ starts{\isacharunderscore}{\kern0pt}of{\isacharunderscore}{\kern0pt}set{\isacharunderscore}{\kern0pt}ioa\isanewline
+\ \ \ \ \isakeywordONE{unfolding}\isamarkupfalse%
+\ starts{\isacharunderscore}{\kern0pt}of{\isacharunderscore}{\kern0pt}def\ \isakeywordONE{by}\isamarkupfalse%
+\ simp\isanewline
+\ \ \isakeywordONE{ultimately}\isamarkupfalse%
+\ \isakeywordTHREE{show}\isamarkupfalse%
+\ {\isachardoublequoteopen}thesis{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordONE{by}\isamarkupfalse%
+\ {\isacharparenleft}{\kern0pt}rule\ that{\isacharbrackleft}{\kern0pt}OF\ split{\isacharbrackright}{\kern0pt}{\isacharparenright}{\kern0pt}\isanewline
+\isakeywordONE{qed}\isamarkupfalse%
+%
+\endisatagproof
+{\isafoldproof}%
+%
+\isadelimproof
+\isanewline
+%
+\endisadelimproof
+\isanewline
+\isakeywordONE{lemma}\isamarkupfalse%
+\ System{\isacharunderscore}{\kern0pt}step{\isacharunderscore}{\kern0pt}induct{\isacharbrackleft}{\kern0pt}consumes\ {\isadigit{2}}{\isacharcomma}{\kern0pt}\ case{\isacharunderscore}{\kern0pt}names\isanewline
+\ \ \ \ \isanewline
+\ \ \ \ App{\isacharunderscore}{\kern0pt}Master{\isacharunderscore}{\kern0pt}RequestKey\isanewline
+\ \ \ \ App{\isacharunderscore}{\kern0pt}Master{\isacharunderscore}{\kern0pt}KeyResponse\isanewline
+\ \ \ \ App{\isacharunderscore}{\kern0pt}Slave{\isacharunderscore}{\kern0pt}AppIDRelay\isanewline
+\ \ \ \ App{\isacharunderscore}{\kern0pt}Slave{\isacharunderscore}{\kern0pt}KeyResponse\isanewline
+\ \ \ \ App{\isacharunderscore}{\kern0pt}ReceiveStutter\isanewline
+\ \ \ \ App{\isacharunderscore}{\kern0pt}Send\isanewline
+\ \ \ \ \isanewline
+\ \ \ \ Kme{\isacharunderscore}{\kern0pt}KMPost{\isacharunderscore}{\kern0pt}NewKeyVal\isanewline
+\ \ \ \ Kme{\isacharunderscore}{\kern0pt}KMPut{\isacharunderscore}{\kern0pt}Confirm\isanewline
+\ \ \ \ Kme{\isacharunderscore}{\kern0pt}GetKey\isanewline
+\ \ \ \ Kme{\isacharunderscore}{\kern0pt}KMPut{\isacharunderscore}{\kern0pt}Reserve\isanewline
+\ \ \ \ Kme{\isacharunderscore}{\kern0pt}GetKey{\isacharunderscore}{\kern0pt}Reserved\isanewline
+\ \ \ \ Kme{\isacharunderscore}{\kern0pt}GetKeyWithID{\isacharunderscore}{\kern0pt}IDFound\isanewline
+\ \ \ \ Kme{\isacharunderscore}{\kern0pt}GetKeyWithID{\isacharunderscore}{\kern0pt}IDNotFound\isanewline
+\ \ \ \ Kme{\isacharunderscore}{\kern0pt}GetKeyWithID{\isacharunderscore}{\kern0pt}IDNotFound{\isacharunderscore}{\kern0pt}Reserved\isanewline
+\ \ \ \ Kme{\isacharunderscore}{\kern0pt}KMGetKeyWithID{\isacharunderscore}{\kern0pt}IDFound\isanewline
+\ \ \ \ Kme{\isacharunderscore}{\kern0pt}KMGetKeyWithID{\isacharunderscore}{\kern0pt}IDNotFound\isanewline
+\ \ \ \ Kme{\isacharunderscore}{\kern0pt}KMGetKeyWithID{\isacharunderscore}{\kern0pt}IDNotFound{\isacharunderscore}{\kern0pt}Reserved\isanewline
+\ \ \ \ Kme{\isacharunderscore}{\kern0pt}KMGetKeyWithID{\isacharunderscore}{\kern0pt}IDNotFound{\isacharunderscore}{\kern0pt}Return\isanewline
+\ \ \ \ Kme{\isacharunderscore}{\kern0pt}GetKeyWithID{\isacharunderscore}{\kern0pt}IDNotFound{\isacharunderscore}{\kern0pt}Return\isanewline
+\ \ \ \ Kme{\isacharunderscore}{\kern0pt}ReceiveStutter\isanewline
+\ \ \ \ Kme{\isacharunderscore}{\kern0pt}Send\isanewline
+\ \ \ \ \isanewline
+\ \ \ \ Bridge{\isacharunderscore}{\kern0pt}Tick{\isacharunderscore}{\kern0pt}GetKey\isanewline
+\ \ \ \ Bridge{\isacharunderscore}{\kern0pt}Master{\isacharunderscore}{\kern0pt}KeyResponse\isanewline
+\ \ \ \ Bridge{\isacharunderscore}{\kern0pt}Slave{\isacharunderscore}{\kern0pt}GetKeyWithID\isanewline
+\ \ \ \ Bridge{\isacharunderscore}{\kern0pt}Slave{\isacharunderscore}{\kern0pt}KeyResponse\isanewline
+\ \ \ \ Bridge{\isacharunderscore}{\kern0pt}ReceiveStutter\isanewline
+\ \ \ \ Bridge{\isacharunderscore}{\kern0pt}Send\isanewline
+\ \ \ \ \isanewline
+\ \ \ \ Qkd{\isacharunderscore}{\kern0pt}GetKey{\isacharunderscore}{\kern0pt}Gen\isanewline
+\ \ \ \ Qkd{\isacharunderscore}{\kern0pt}GetKeyWithID{\isacharunderscore}{\kern0pt}Reserve\isanewline
+\ \ \ \ Qkd{\isacharunderscore}{\kern0pt}ReceiveStutter\isanewline
+\ \ \ \ Qkd{\isacharunderscore}{\kern0pt}Send\isanewline
+\ \ \ \ \isanewline
+\ \ \ \ Network{\isacharunderscore}{\kern0pt}Ext{\isacharunderscore}{\kern0pt}Receive\isanewline
+\ \ \ \ Network{\isacharunderscore}{\kern0pt}Ext{\isacharunderscore}{\kern0pt}Send\isanewline
+{\isacharbrackright}{\kern0pt}{\isacharcolon}{\kern0pt}\isanewline
+\isakeywordTWO{assumes}\ {\isachardoublequoteopen}reachable\ System{\isachardot}{\kern0pt}ioa\ s{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordTWO{and}\ {\isachardoublequoteopen}P\ s{\isachardoublequoteclose}\isanewline
+%
+\isamarkupcmt{================ APP CASES ================%
+}\isanewline
+\ \ \ \ \isakeywordTWO{and}\ {\isachardoublequoteopen}{\isasymAnd}apps\ kmes\ bridges\ qkd\ net\ apps{\isacharprime}{\kern0pt}\ net{\isacharprime}{\kern0pt}\ n\ sae\ kme\ keys\ msgs{\isachardot}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ {\isasymlbrakk}s\ {\isasymmidarrow}a{\isasymmidarrow}System{\isachardot}{\kern0pt}ioa{\isasymrightarrow}\ t{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ s\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkd{\isacharcomma}{\kern0pt}\ net{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\ t\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharprime}{\kern0pt}{\isacharcomma}{\kern0pt}\ kmes{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkd{\isacharcomma}{\kern0pt}\ net{\isacharprime}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\ \isanewline
+\ \ \ \ \ \ \ \ \ \ n\ {\isasymin}\ nodes{\isacharsemicolon}{\kern0pt}\ a\ {\isasymin}\ act\ {\isacharparenleft}{\kern0pt}app{\isachardot}{\kern0pt}ioa\ n{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ a\ {\isacharequal}{\kern0pt}\ RequestKey\ {\isacharparenleft}{\kern0pt}appID\ n{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\ net{\isacharprime}{\kern0pt}\ {\isacharequal}{\kern0pt}\ net{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ apps\ n\ {\isacharequal}{\kern0pt}\ IoaState\ {\isacharparenleft}{\kern0pt}App\ True\ sae\ kme\ keys{\isacharparenright}{\kern0pt}\ msgs{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ apps{\isacharprime}{\kern0pt}\ {\isacharequal}{\kern0pt}\ apps{\isacharparenleft}{\kern0pt}n\ {\isacharcolon}{\kern0pt}{\isacharequal}{\kern0pt}\ IoaState\ {\isacharparenleft}{\kern0pt}App\ True\ sae\ kme\ keys{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}msgs\ {\isasymunion}\ {\isacharbraceleft}{\kern0pt}{\isacharparenleft}{\kern0pt}appID\ n{\isacharcomma}{\kern0pt}\ kme{\isacharcomma}{\kern0pt}\ GetKey\ kme\ sae{\isacharparenright}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isasymrbrakk}\ {\isasymLongrightarrow}\ P\ t{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordTWO{and}\ {\isachardoublequoteopen}{\isasymAnd}apps\ kmes\ bridges\ qkd\ net\ apps{\isacharprime}{\kern0pt}\ net{\isacharprime}{\kern0pt}\ n\ sae\ kme\ keys\ msgs\ keyID\ keyVal{\isachardot}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ {\isasymlbrakk}s\ {\isasymmidarrow}a{\isasymmidarrow}System{\isachardot}{\kern0pt}ioa{\isasymrightarrow}\ t{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ s\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkd{\isacharcomma}{\kern0pt}\ net{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\ t\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharprime}{\kern0pt}{\isacharcomma}{\kern0pt}\ kmes{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkd{\isacharcomma}{\kern0pt}\ net{\isacharprime}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\ \isanewline
+\ \ \ \ \ \ \ \ \ \ n\ {\isasymin}\ nodes{\isacharsemicolon}{\kern0pt}\ a\ {\isasymin}\ act\ {\isacharparenleft}{\kern0pt}app{\isachardot}{\kern0pt}ioa\ n{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ a\ {\isacharequal}{\kern0pt}\ Receive\ kme\ {\isacharparenleft}{\kern0pt}appID\ n{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}KeyResponse\ keyID\ keyVal{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ net{\isacharprime}{\kern0pt}\ {\isacharequal}{\kern0pt}\ rmv{\isacharunderscore}{\kern0pt}msg\ net\ kme\ {\isacharparenleft}{\kern0pt}appID\ n{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}KeyResponse\ keyID\ keyVal{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ can{\isacharunderscore}{\kern0pt}send\ net\ kme\ {\isacharparenleft}{\kern0pt}appID\ n{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}KeyResponse\ keyID\ keyVal{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ apps\ n\ {\isacharequal}{\kern0pt}\ IoaState\ {\isacharparenleft}{\kern0pt}App\ True\ sae\ kme\ keys{\isacharparenright}{\kern0pt}\ msgs{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ apps{\isacharprime}{\kern0pt}\ {\isacharequal}{\kern0pt}\ apps{\isacharparenleft}{\kern0pt}n\ {\isacharcolon}{\kern0pt}{\isacharequal}{\kern0pt}\ IoaState\ {\isacharparenleft}{\kern0pt}App\ True\ sae\ kme\ {\isacharparenleft}{\kern0pt}keys\ {\isasymunion}\ {\isacharbraceleft}{\kern0pt}{\isacharparenleft}{\kern0pt}keyID{\isacharcomma}{\kern0pt}\ keyVal{\isacharparenright}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}msgs\ {\isasymunion}\ {\isacharbraceleft}{\kern0pt}{\isacharparenleft}{\kern0pt}appID\ n{\isacharcomma}{\kern0pt}\ sae{\isacharcomma}{\kern0pt}\ AppIDRelay\ keyID{\isacharparenright}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isasymrbrakk}\ {\isasymLongrightarrow}\ P\ t{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordTWO{and}\ {\isachardoublequoteopen}{\isasymAnd}apps\ kmes\ bridges\ qkd\ net\ apps{\isacharprime}{\kern0pt}\ net{\isacharprime}{\kern0pt}\ n\ sae\ kme\ keys\ msgs\ sender\ keyID{\isachardot}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ {\isasymlbrakk}s\ {\isasymmidarrow}a{\isasymmidarrow}System{\isachardot}{\kern0pt}ioa{\isasymrightarrow}\ t{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ s\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkd{\isacharcomma}{\kern0pt}\ net{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\ t\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharprime}{\kern0pt}{\isacharcomma}{\kern0pt}\ kmes{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkd{\isacharcomma}{\kern0pt}\ net{\isacharprime}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\ \isanewline
+\ \ \ \ \ \ \ \ \ \ n\ {\isasymin}\ nodes{\isacharsemicolon}{\kern0pt}\ a\ {\isasymin}\ act\ {\isacharparenleft}{\kern0pt}app{\isachardot}{\kern0pt}ioa\ n{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ a\ {\isacharequal}{\kern0pt}\ Receive\ sender\ {\isacharparenleft}{\kern0pt}appID\ n{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}AppIDRelay\ keyID{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ net{\isacharprime}{\kern0pt}\ {\isacharequal}{\kern0pt}\ rmv{\isacharunderscore}{\kern0pt}msg\ net\ sender\ {\isacharparenleft}{\kern0pt}appID\ n{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}AppIDRelay\ keyID{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ can{\isacharunderscore}{\kern0pt}send\ net\ sender\ {\isacharparenleft}{\kern0pt}appID\ n{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}AppIDRelay\ keyID{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ apps\ n\ {\isacharequal}{\kern0pt}\ IoaState\ {\isacharparenleft}{\kern0pt}App\ False\ sae\ kme\ keys{\isacharparenright}{\kern0pt}\ msgs{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ apps{\isacharprime}{\kern0pt}\ {\isacharequal}{\kern0pt}\ apps{\isacharparenleft}{\kern0pt}n\ {\isacharcolon}{\kern0pt}{\isacharequal}{\kern0pt}\ IoaState\ {\isacharparenleft}{\kern0pt}App\ False\ sae\ kme\ keys{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}msgs\ {\isasymunion}\ {\isacharbraceleft}{\kern0pt}{\isacharparenleft}{\kern0pt}appID\ n{\isacharcomma}{\kern0pt}\ kme{\isacharcomma}{\kern0pt}\ GetKeyWithID\ kme\ sae\ keyID{\isacharparenright}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isasymrbrakk}\ {\isasymLongrightarrow}\ P\ t{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordTWO{and}\ {\isachardoublequoteopen}{\isasymAnd}apps\ kmes\ bridges\ qkd\ net\ apps{\isacharprime}{\kern0pt}\ net{\isacharprime}{\kern0pt}\ n\ sae\ kme\ keys\ msgs\ keyID\ keyVal{\isachardot}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ {\isasymlbrakk}s\ {\isasymmidarrow}a{\isasymmidarrow}System{\isachardot}{\kern0pt}ioa{\isasymrightarrow}\ t{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ s\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkd{\isacharcomma}{\kern0pt}\ net{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\ t\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharprime}{\kern0pt}{\isacharcomma}{\kern0pt}\ kmes{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkd{\isacharcomma}{\kern0pt}\ net{\isacharprime}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\ \isanewline
+\ \ \ \ \ \ \ \ \ \ n\ {\isasymin}\ nodes{\isacharsemicolon}{\kern0pt}\ a\ {\isasymin}\ act\ {\isacharparenleft}{\kern0pt}app{\isachardot}{\kern0pt}ioa\ n{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ a\ {\isacharequal}{\kern0pt}\ Receive\ kme\ {\isacharparenleft}{\kern0pt}appID\ n{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}KeyResponse\ keyID\ keyVal{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ net{\isacharprime}{\kern0pt}\ {\isacharequal}{\kern0pt}\ rmv{\isacharunderscore}{\kern0pt}msg\ net\ kme\ {\isacharparenleft}{\kern0pt}appID\ n{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}KeyResponse\ keyID\ keyVal{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ can{\isacharunderscore}{\kern0pt}send\ net\ kme\ {\isacharparenleft}{\kern0pt}appID\ n{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}KeyResponse\ keyID\ keyVal{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ apps\ n\ {\isacharequal}{\kern0pt}\ IoaState\ {\isacharparenleft}{\kern0pt}App\ False\ sae\ kme\ keys{\isacharparenright}{\kern0pt}\ msgs{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ apps{\isacharprime}{\kern0pt}\ {\isacharequal}{\kern0pt}\ apps{\isacharparenleft}{\kern0pt}n\ {\isacharcolon}{\kern0pt}{\isacharequal}{\kern0pt}\ IoaState\ {\isacharparenleft}{\kern0pt}App\ False\ sae\ kme\ {\isacharparenleft}{\kern0pt}keys\ {\isasymunion}\ {\isacharbraceleft}{\kern0pt}{\isacharparenleft}{\kern0pt}keyID{\isacharcomma}{\kern0pt}\ keyVal{\isacharparenright}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}\ msgs{\isacharparenright}{\kern0pt}{\isasymrbrakk}\ {\isasymLongrightarrow}\ P\ t{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordTWO{and}\ {\isachardoublequoteopen}{\isasymAnd}apps\ kmes\ bridges\ qkd\ net\ net{\isacharprime}{\kern0pt}\ n\ sender\ msg{\isachardot}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ {\isasymlbrakk}s\ {\isasymmidarrow}a{\isasymmidarrow}System{\isachardot}{\kern0pt}ioa{\isasymrightarrow}\ t{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ s\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkd{\isacharcomma}{\kern0pt}\ net{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\ t\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkd{\isacharcomma}{\kern0pt}\ net{\isacharprime}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\ \isanewline
+\ \ \ \ \ \ \ \ \ \ n\ {\isasymin}\ nodes{\isacharsemicolon}{\kern0pt}\ a\ {\isasymin}\ act\ {\isacharparenleft}{\kern0pt}app{\isachardot}{\kern0pt}ioa\ n{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ a\ {\isacharequal}{\kern0pt}\ Receive\ sender\ {\isacharparenleft}{\kern0pt}appID\ n{\isacharparenright}{\kern0pt}\ msg{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ net{\isacharprime}{\kern0pt}\ {\isacharequal}{\kern0pt}\ rmv{\isacharunderscore}{\kern0pt}msg\ net\ sender\ {\isacharparenleft}{\kern0pt}appID\ n{\isacharparenright}{\kern0pt}\ msg{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ can{\isacharunderscore}{\kern0pt}send\ net\ sender\ {\isacharparenleft}{\kern0pt}appID\ n{\isacharparenright}{\kern0pt}\ msg{\isasymrbrakk}\ {\isasymLongrightarrow}\ P\ t{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordTWO{and}\ {\isachardoublequoteopen}{\isasymAnd}apps\ kmes\ bridges\ qkd\ net\ apps{\isacharprime}{\kern0pt}\ net{\isacharprime}{\kern0pt}\ n\ msgs\ rcpt\ msg\ appState{\isachardot}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ {\isasymlbrakk}s\ {\isasymmidarrow}a{\isasymmidarrow}System{\isachardot}{\kern0pt}ioa{\isasymrightarrow}\ t{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ s\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkd{\isacharcomma}{\kern0pt}\ net{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\ t\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharprime}{\kern0pt}{\isacharcomma}{\kern0pt}\ kmes{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkd{\isacharcomma}{\kern0pt}\ net{\isacharprime}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\ \isanewline
+\ \ \ \ \ \ \ \ \ \ n\ {\isasymin}\ nodes{\isacharsemicolon}{\kern0pt}\ a\ {\isasymin}\ act\ {\isacharparenleft}{\kern0pt}app{\isachardot}{\kern0pt}ioa\ n{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ a\ {\isacharequal}{\kern0pt}\ Send\ {\isacharparenleft}{\kern0pt}appID\ n{\isacharparenright}{\kern0pt}\ rcpt\ msg{\isacharsemicolon}{\kern0pt}\ net{\isacharprime}{\kern0pt}\ {\isacharequal}{\kern0pt}\ add{\isacharunderscore}{\kern0pt}msg\ net\ {\isacharparenleft}{\kern0pt}appID\ n{\isacharparenright}{\kern0pt}\ rcpt\ msg{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ {\isacharparenleft}{\kern0pt}appID\ n{\isacharcomma}{\kern0pt}\ rcpt{\isacharcomma}{\kern0pt}\ msg{\isacharparenright}{\kern0pt}\ {\isasymin}\ msgs{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ apps\ n\ {\isacharequal}{\kern0pt}\ IoaState\ appState\ msgs{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ apps{\isacharprime}{\kern0pt}\ {\isacharequal}{\kern0pt}\ apps{\isacharparenleft}{\kern0pt}n\ {\isacharcolon}{\kern0pt}{\isacharequal}{\kern0pt}\ IoaState\ appState\ {\isacharparenleft}{\kern0pt}msgs\ {\isacharminus}{\kern0pt}\ {\isacharbraceleft}{\kern0pt}{\isacharparenleft}{\kern0pt}appID\ n{\isacharcomma}{\kern0pt}\ rcpt{\isacharcomma}{\kern0pt}\ msg{\isacharparenright}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isasymrbrakk}\ {\isasymLongrightarrow}\ P\ t{\isachardoublequoteclose}\isanewline
+%
+\isamarkupcmt{================ KME CASES ================%
+}\isanewline
+\ \ \ \ \isakeywordTWO{and}\ {\isachardoublequoteopen}{\isasymAnd}apps\ kmes\ bridges\ qkd\ net\ kmes{\isacharprime}{\kern0pt}\ net{\isacharprime}{\kern0pt}\ n\ sender\ otherKme\ keyID\ keyVal\ store\ route\ saeToKme\ bridgeIDs\ kmeIDs\ msgs{\isachardot}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ {\isasymlbrakk}s\ {\isasymmidarrow}a{\isasymmidarrow}System{\isachardot}{\kern0pt}ioa{\isasymrightarrow}\ t{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ s\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkd{\isacharcomma}{\kern0pt}\ net{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\ t\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharprime}{\kern0pt}{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkd{\isacharcomma}{\kern0pt}\ net{\isacharprime}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ n\ {\isasymin}\ nodes{\isacharsemicolon}{\kern0pt}\ a\ {\isasymin}\ act\ {\isacharparenleft}{\kern0pt}kme{\isachardot}{\kern0pt}ioa\ n{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ a\ {\isacharequal}{\kern0pt}\ Receive\ sender\ {\isacharparenleft}{\kern0pt}kmeID\ n{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}KMPost\ otherKme\ keyID\ keyVal{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ net{\isacharprime}{\kern0pt}\ {\isacharequal}{\kern0pt}\ rmv{\isacharunderscore}{\kern0pt}msg\ net\ sender\ {\isacharparenleft}{\kern0pt}kmeID\ n{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}KMPost\ otherKme\ keyID\ keyVal{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ can{\isacharunderscore}{\kern0pt}send\ net\ sender\ {\isacharparenleft}{\kern0pt}kmeID\ n{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}KMPost\ otherKme\ keyID\ keyVal{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ sender\ {\isasymin}\ bridgeIDs{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ kmes\ n\ {\isacharequal}{\kern0pt}\ IoaState\ {\isacharparenleft}{\kern0pt}Kme\ store\ route\ saeToKme\ bridgeIDs\ kmeIDs{\isacharparenright}{\kern0pt}\ msgs{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ kmes{\isacharprime}{\kern0pt}\ {\isacharequal}{\kern0pt}\ kmes{\isacharparenleft}{\kern0pt}n\ {\isacharcolon}{\kern0pt}{\isacharequal}{\kern0pt}\ IoaState\ {\isacharparenleft}{\kern0pt}Kme\ {\isacharparenleft}{\kern0pt}keyStore{\isacharunderscore}{\kern0pt}add\ store\ keyID\ {\isacharparenleft}{\kern0pt}Some\ keyVal{\isacharparenright}{\kern0pt}\ otherKme{\isacharparenright}{\kern0pt}\ route\ saeToKme\ bridgeIDs\ kmeIDs{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ {\isacharparenleft}{\kern0pt}msgs\ {\isasymunion}\ {\isacharbraceleft}{\kern0pt}{\isacharparenleft}{\kern0pt}kmeID\ n{\isacharcomma}{\kern0pt}\ sender{\isacharcomma}{\kern0pt}\ OK{\isacharparenright}{\kern0pt}{\isacharcomma}{\kern0pt}\ {\isacharparenleft}{\kern0pt}kmeID\ n{\isacharcomma}{\kern0pt}\ otherKme{\isacharcomma}{\kern0pt}\ KMPut\ {\isacharparenleft}{\kern0pt}kmeID\ n{\isacharparenright}{\kern0pt}\ keyID\ None{\isacharparenright}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isasymrbrakk}\ {\isasymLongrightarrow}\ P\ t{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordTWO{and}\ {\isachardoublequoteopen}{\isasymAnd}apps\ kmes\ bridges\ qkd\ net\ kmes{\isacharprime}{\kern0pt}\ net{\isacharprime}{\kern0pt}\ n\ sender\ otherKme\ keyID\ store\ route\ saeToKme\ bridgeIDs\ kmeIDs\ msgs{\isachardot}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ {\isasymlbrakk}s\ {\isasymmidarrow}a{\isasymmidarrow}System{\isachardot}{\kern0pt}ioa{\isasymrightarrow}\ t{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ s\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkd{\isacharcomma}{\kern0pt}\ net{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\ t\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharprime}{\kern0pt}{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkd{\isacharcomma}{\kern0pt}\ net{\isacharprime}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ n\ {\isasymin}\ nodes{\isacharsemicolon}{\kern0pt}\ a\ {\isasymin}\ act\ {\isacharparenleft}{\kern0pt}kme{\isachardot}{\kern0pt}ioa\ n{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ a\ {\isacharequal}{\kern0pt}\ Receive\ sender\ {\isacharparenleft}{\kern0pt}kmeID\ n{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}KMPut\ otherKme\ keyID\ None{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ net{\isacharprime}{\kern0pt}\ {\isacharequal}{\kern0pt}\ rmv{\isacharunderscore}{\kern0pt}msg\ net\ sender\ {\isacharparenleft}{\kern0pt}kmeID\ n{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}KMPut\ otherKme\ keyID\ None{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ can{\isacharunderscore}{\kern0pt}send\ net\ sender\ {\isacharparenleft}{\kern0pt}kmeID\ n{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}KMPut\ otherKme\ keyID\ None{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ sender\ {\isasymin}\ kmeIDs{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ kmes\ n\ {\isacharequal}{\kern0pt}\ IoaState\ {\isacharparenleft}{\kern0pt}Kme\ store\ route\ saeToKme\ bridgeIDs\ kmeIDs{\isacharparenright}{\kern0pt}\ msgs{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ kmes{\isacharprime}{\kern0pt}\ {\isacharequal}{\kern0pt}\ kmes{\isacharparenleft}{\kern0pt}n\ {\isacharcolon}{\kern0pt}{\isacharequal}{\kern0pt}\ IoaState\ {\isacharparenleft}{\kern0pt}Kme\ {\isacharparenleft}{\kern0pt}keyStore{\isacharunderscore}{\kern0pt}confirm\ store\ keyID\ otherKme{\isacharparenright}{\kern0pt}\ route\ saeToKme\ bridgeIDs\ kmeIDs{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ {\isacharparenleft}{\kern0pt}msgs{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isasymrbrakk}\ {\isasymLongrightarrow}\ P\ t{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordTWO{and}\ {\isachardoublequoteopen}{\isasymAnd}apps\ kmes\ bridges\ qkd\ net\ kmes{\isacharprime}{\kern0pt}\ net{\isacharprime}{\kern0pt}\ n\ sender\ host\ slaveSae\ store\ route\ saeToKme\ bridgeIDs\ kmeIDs\ msgs\ keyID\ val{\isachardot}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ {\isasymlbrakk}s\ {\isasymmidarrow}a{\isasymmidarrow}System{\isachardot}{\kern0pt}ioa{\isasymrightarrow}\ t{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ s\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkd{\isacharcomma}{\kern0pt}\ net{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\ t\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharprime}{\kern0pt}{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkd{\isacharcomma}{\kern0pt}\ net{\isacharprime}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ n\ {\isasymin}\ nodes{\isacharsemicolon}{\kern0pt}\ a\ {\isasymin}\ act\ {\isacharparenleft}{\kern0pt}kme{\isachardot}{\kern0pt}ioa\ n{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ a\ {\isacharequal}{\kern0pt}\ Receive\ sender\ {\isacharparenleft}{\kern0pt}kmeID\ n{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}GetKey\ host\ slaveSae{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ net{\isacharprime}{\kern0pt}\ {\isacharequal}{\kern0pt}\ rmv{\isacharunderscore}{\kern0pt}msg\ net\ sender\ {\isacharparenleft}{\kern0pt}kmeID\ n{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}GetKey\ host\ slaveSae{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ can{\isacharunderscore}{\kern0pt}send\ net\ sender\ {\isacharparenleft}{\kern0pt}kmeID\ n{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}GetKey\ host\ slaveSae{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ store\ keyID\ {\isacharequal}{\kern0pt}\ Some\ {\isacharparenleft}{\kern0pt}Some\ val{\isacharcomma}{\kern0pt}\ route\ slaveSae{\isacharcomma}{\kern0pt}\ True{\isacharcomma}{\kern0pt}\ None{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ kmes\ n\ {\isacharequal}{\kern0pt}\ IoaState\ {\isacharparenleft}{\kern0pt}Kme\ store\ route\ saeToKme\ bridgeIDs\ kmeIDs{\isacharparenright}{\kern0pt}\ msgs{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ kmes{\isacharprime}{\kern0pt}\ {\isacharequal}{\kern0pt}\ kmes{\isacharparenleft}{\kern0pt}n\ {\isacharcolon}{\kern0pt}{\isacharequal}{\kern0pt}\ IoaState\ {\isacharparenleft}{\kern0pt}KmeWaitReserve\ keyID\ sender\ store\ route\ saeToKme\ bridgeIDs\ kmeIDs{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ {\isacharparenleft}{\kern0pt}msgs\ {\isasymunion}\ {\isacharbraceleft}{\kern0pt}{\isacharparenleft}{\kern0pt}kmeID\ n{\isacharcomma}{\kern0pt}\ route\ slaveSae{\isacharcomma}{\kern0pt}\ KMPut\ {\isacharparenleft}{\kern0pt}kmeID\ n{\isacharparenright}{\kern0pt}\ keyID\ {\isacharparenleft}{\kern0pt}Some\ slaveSae{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isasymrbrakk}\ {\isasymLongrightarrow}\ P\ t{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordTWO{and}\ {\isachardoublequoteopen}{\isasymAnd}apps\ kmes\ bridges\ qkd\ net\ kmes{\isacharprime}{\kern0pt}\ net{\isacharprime}{\kern0pt}\ n\ sender\ otherKme\ slaveSae\ store\ route\ saeToKme\ bridgeIDs\ kmeIDs\ msgs\ keyID{\isachardot}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ {\isasymlbrakk}s\ {\isasymmidarrow}a{\isasymmidarrow}System{\isachardot}{\kern0pt}ioa{\isasymrightarrow}\ t{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ s\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkd{\isacharcomma}{\kern0pt}\ net{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\ t\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharprime}{\kern0pt}{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkd{\isacharcomma}{\kern0pt}\ net{\isacharprime}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ n\ {\isasymin}\ nodes{\isacharsemicolon}{\kern0pt}\ a\ {\isasymin}\ act\ {\isacharparenleft}{\kern0pt}kme{\isachardot}{\kern0pt}ioa\ n{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ a\ {\isacharequal}{\kern0pt}\ Receive\ sender\ {\isacharparenleft}{\kern0pt}kmeID\ n{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}KMPut\ otherKme\ keyID\ {\isacharparenleft}{\kern0pt}Some\ slaveSae{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ net{\isacharprime}{\kern0pt}\ {\isacharequal}{\kern0pt}\ rmv{\isacharunderscore}{\kern0pt}msg\ net\ sender\ {\isacharparenleft}{\kern0pt}kmeID\ n{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}KMPut\ otherKme\ keyID\ {\isacharparenleft}{\kern0pt}Some\ slaveSae{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ can{\isacharunderscore}{\kern0pt}send\ net\ sender\ {\isacharparenleft}{\kern0pt}kmeID\ n{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}KMPut\ otherKme\ keyID\ {\isacharparenleft}{\kern0pt}Some\ slaveSae{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ sender\ {\isasymin}\ kmeIDs{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ kmes\ n\ {\isacharequal}{\kern0pt}\ IoaState\ {\isacharparenleft}{\kern0pt}Kme\ store\ route\ saeToKme\ bridgeIDs\ kmeIDs{\isacharparenright}{\kern0pt}\ msgs{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ kmes{\isacharprime}{\kern0pt}\ {\isacharequal}{\kern0pt}\ kmes{\isacharparenleft}{\kern0pt}n\ {\isacharcolon}{\kern0pt}{\isacharequal}{\kern0pt}\ IoaState\ {\isacharparenleft}{\kern0pt}Kme\ {\isacharparenleft}{\kern0pt}keyStore{\isacharunderscore}{\kern0pt}reserve\ store\ keyID\ slaveSae{\isacharparenright}{\kern0pt}\ route\ saeToKme\ bridgeIDs\ kmeIDs{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ {\isacharparenleft}{\kern0pt}msgs\ {\isasymunion}\ {\isacharbraceleft}{\kern0pt}{\isacharparenleft}{\kern0pt}kmeID\ n{\isacharcomma}{\kern0pt}\ otherKme{\isacharcomma}{\kern0pt}\ OK{\isacharparenright}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isasymrbrakk}\ {\isasymLongrightarrow}\ P\ t{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordTWO{and}\ {\isachardoublequoteopen}{\isasymAnd}apps\ kmes\ bridges\ qkd\ net\ kmes{\isacharprime}{\kern0pt}\ net{\isacharprime}{\kern0pt}\ n\ sender\ store\ keyID\ val\ conf\ res\ saeID\ route\ saeToKme\ bridgeIDs\ kmeIDs\ msgs{\isachardot}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ {\isasymlbrakk}s\ {\isasymmidarrow}a{\isasymmidarrow}System{\isachardot}{\kern0pt}ioa{\isasymrightarrow}\ t{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ s\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkd{\isacharcomma}{\kern0pt}\ net{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\ t\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharprime}{\kern0pt}{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkd{\isacharcomma}{\kern0pt}\ net{\isacharprime}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ n\ {\isasymin}\ nodes{\isacharsemicolon}{\kern0pt}\ a\ {\isasymin}\ act\ {\isacharparenleft}{\kern0pt}kme{\isachardot}{\kern0pt}ioa\ n{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ a\ {\isacharequal}{\kern0pt}\ Receive\ sender\ {\isacharparenleft}{\kern0pt}kmeID\ n{\isacharparenright}{\kern0pt}\ OK{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ net{\isacharprime}{\kern0pt}\ {\isacharequal}{\kern0pt}\ rmv{\isacharunderscore}{\kern0pt}msg\ net\ sender\ {\isacharparenleft}{\kern0pt}kmeID\ n{\isacharparenright}{\kern0pt}\ OK{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ can{\isacharunderscore}{\kern0pt}send\ net\ sender\ {\isacharparenleft}{\kern0pt}kmeID\ n{\isacharparenright}{\kern0pt}\ OK{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ store\ keyID\ {\isacharequal}{\kern0pt}\ Some\ {\isacharparenleft}{\kern0pt}Some\ val{\isacharcomma}{\kern0pt}\ sender{\isacharcomma}{\kern0pt}\ conf{\isacharcomma}{\kern0pt}\ res{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ kmes\ n\ {\isacharequal}{\kern0pt}\ IoaState\ {\isacharparenleft}{\kern0pt}KmeWaitReserve\ keyID\ saeID\ store\ route\ saeToKme\ bridgeIDs\ kmeIDs{\isacharparenright}{\kern0pt}\ msgs{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ kmes{\isacharprime}{\kern0pt}\ {\isacharequal}{\kern0pt}\ kmes{\isacharparenleft}{\kern0pt}n\ {\isacharcolon}{\kern0pt}{\isacharequal}{\kern0pt}\ IoaState\ {\isacharparenleft}{\kern0pt}Kme\ {\isacharparenleft}{\kern0pt}keyStore{\isacharunderscore}{\kern0pt}remove\ store\ keyID{\isacharparenright}{\kern0pt}\ route\ saeToKme\ bridgeIDs\ kmeIDs{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ {\isacharparenleft}{\kern0pt}msgs\ {\isasymunion}\ {\isacharbraceleft}{\kern0pt}{\isacharparenleft}{\kern0pt}kmeID\ n{\isacharcomma}{\kern0pt}\ saeID{\isacharcomma}{\kern0pt}\ KeyResponse\ keyID\ val{\isacharparenright}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isasymrbrakk}\ {\isasymLongrightarrow}\ P\ t{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordTWO{and}\ {\isachardoublequoteopen}{\isasymAnd}apps\ kmes\ bridges\ qkd\ net\ kmes{\isacharprime}{\kern0pt}\ net{\isacharprime}{\kern0pt}\ n\ sender\ host\ store\ keyID\ val\ saeToKme\ bridgeIDs\ kmeIDs\ masterSae\ route\ msgs{\isachardot}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ {\isasymlbrakk}s\ {\isasymmidarrow}a{\isasymmidarrow}System{\isachardot}{\kern0pt}ioa{\isasymrightarrow}\ t{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ s\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkd{\isacharcomma}{\kern0pt}\ net{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\ t\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharprime}{\kern0pt}{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkd{\isacharcomma}{\kern0pt}\ net{\isacharprime}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ n\ {\isasymin}\ nodes{\isacharsemicolon}{\kern0pt}\ a\ {\isasymin}\ act\ {\isacharparenleft}{\kern0pt}kme{\isachardot}{\kern0pt}ioa\ n{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ a\ {\isacharequal}{\kern0pt}\ Receive\ sender\ {\isacharparenleft}{\kern0pt}kmeID\ n{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}GetKeyWithID\ host\ masterSae\ keyID{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ net{\isacharprime}{\kern0pt}\ {\isacharequal}{\kern0pt}\ rmv{\isacharunderscore}{\kern0pt}msg\ net\ sender\ {\isacharparenleft}{\kern0pt}kmeID\ n{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}GetKeyWithID\ host\ masterSae\ keyID{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ can{\isacharunderscore}{\kern0pt}send\ net\ sender\ {\isacharparenleft}{\kern0pt}kmeID\ n{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}GetKeyWithID\ host\ masterSae\ keyID{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ store\ keyID\ {\isacharequal}{\kern0pt}\ Some\ {\isacharparenleft}{\kern0pt}Some\ val{\isacharcomma}{\kern0pt}\ saeToKme\ masterSae{\isacharcomma}{\kern0pt}\ True{\isacharcomma}{\kern0pt}\ Some\ sender{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ kmes\ n\ {\isacharequal}{\kern0pt}\ IoaState\ {\isacharparenleft}{\kern0pt}Kme\ store\ route\ saeToKme\ bridgeIDs\ kmeIDs{\isacharparenright}{\kern0pt}\ msgs{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ kmes{\isacharprime}{\kern0pt}\ {\isacharequal}{\kern0pt}\ kmes{\isacharparenleft}{\kern0pt}n\ {\isacharcolon}{\kern0pt}{\isacharequal}{\kern0pt}\ IoaState\ {\isacharparenleft}{\kern0pt}Kme\ {\isacharparenleft}{\kern0pt}keyStore{\isacharunderscore}{\kern0pt}remove\ store\ keyID{\isacharparenright}{\kern0pt}\ route\ saeToKme\ bridgeIDs\ kmeIDs{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ {\isacharparenleft}{\kern0pt}msgs\ {\isasymunion}\ {\isacharbraceleft}{\kern0pt}{\isacharparenleft}{\kern0pt}kmeID\ n{\isacharcomma}{\kern0pt}\ sender{\isacharcomma}{\kern0pt}\ KeyResponse\ keyID\ val{\isacharparenright}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isasymrbrakk}\ {\isasymLongrightarrow}\ P\ t{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordTWO{and}\ {\isachardoublequoteopen}{\isasymAnd}apps\ kmes\ bridges\ qkd\ net\ kmes{\isacharprime}{\kern0pt}\ net{\isacharprime}{\kern0pt}\ n\ sender\ host\ masterSae\ keyID\ store\ route\ nextKme\ keyID{\isadigit{2}}\ val{\isadigit{2}}\ saeToKme\ bridgeIDs\ kmeIDs\ msgs{\isachardot}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ {\isasymlbrakk}s\ {\isasymmidarrow}a{\isasymmidarrow}System{\isachardot}{\kern0pt}ioa{\isasymrightarrow}\ t{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ s\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkd{\isacharcomma}{\kern0pt}\ net{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\ t\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharprime}{\kern0pt}{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkd{\isacharcomma}{\kern0pt}\ net{\isacharprime}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\ \isanewline
+\ \ \ \ \ \ \ \ \ \ n\ {\isasymin}\ nodes{\isacharsemicolon}{\kern0pt}\ a\ {\isasymin}\ act\ {\isacharparenleft}{\kern0pt}kme{\isachardot}{\kern0pt}ioa\ n{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ a\ {\isacharequal}{\kern0pt}\ Receive\ sender\ {\isacharparenleft}{\kern0pt}kmeID\ n{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}GetKeyWithID\ host\ masterSae\ keyID{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ net{\isacharprime}{\kern0pt}\ {\isacharequal}{\kern0pt}\ rmv{\isacharunderscore}{\kern0pt}msg\ net\ sender\ {\isacharparenleft}{\kern0pt}kmeID\ n{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}GetKeyWithID\ host\ masterSae\ keyID{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ can{\isacharunderscore}{\kern0pt}send\ net\ sender\ {\isacharparenleft}{\kern0pt}kmeID\ n{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}GetKeyWithID\ host\ masterSae\ keyID{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ store\ keyID\ {\isacharequal}{\kern0pt}\ None{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ route\ masterSae\ {\isacharequal}{\kern0pt}\ nextKme{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ store\ keyID{\isadigit{2}}\ {\isacharequal}{\kern0pt}\ Some\ {\isacharparenleft}{\kern0pt}Some\ val{\isadigit{2}}{\isacharcomma}{\kern0pt}\ nextKme{\isacharcomma}{\kern0pt}\ True{\isacharcomma}{\kern0pt}\ None{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ kmes\ n\ {\isacharequal}{\kern0pt}\ IoaState\ {\isacharparenleft}{\kern0pt}Kme\ store\ route\ saeToKme\ bridgeIDs\ kmeIDs{\isacharparenright}{\kern0pt}\ msgs{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ kmes{\isacharprime}{\kern0pt}\ {\isacharequal}{\kern0pt}\ kmes{\isacharparenleft}{\kern0pt}n\ {\isacharcolon}{\kern0pt}{\isacharequal}{\kern0pt}\ IoaState\ {\isacharparenleft}{\kern0pt}KmeWaitHop\ masterSae\ sender\ nextKme\ keyID\ keyID{\isadigit{2}}\ store\ route\ saeToKme\ bridgeIDs\ kmeIDs{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ {\isacharparenleft}{\kern0pt}msgs\ {\isasymunion}\ {\isacharbraceleft}{\kern0pt}{\isacharparenleft}{\kern0pt}kmeID\ n{\isacharcomma}{\kern0pt}\ nextKme{\isacharcomma}{\kern0pt}\ KMPut\ {\isacharparenleft}{\kern0pt}kmeID\ n{\isacharparenright}{\kern0pt}\ keyID{\isadigit{2}}\ {\isacharparenleft}{\kern0pt}Some\ {\isacharparenleft}{\kern0pt}kmeID\ n{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isasymrbrakk}\ {\isasymLongrightarrow}\ P\ t{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordTWO{and}\ {\isachardoublequoteopen}{\isasymAnd}apps\ kmes\ bridges\ qkd\ net\ kmes{\isacharprime}{\kern0pt}\ net{\isacharprime}{\kern0pt}\ n\ nextKme\ masterSae\ slaveSae\ keyID\ keyID{\isadigit{2}}\ store\ route\ saeToKme\ bridgeIDs\ kmeIDs\ msgs{\isachardot}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ {\isasymlbrakk}s\ {\isasymmidarrow}a{\isasymmidarrow}System{\isachardot}{\kern0pt}ioa{\isasymrightarrow}\ t{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ s\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkd{\isacharcomma}{\kern0pt}\ net{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\ t\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharprime}{\kern0pt}{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkd{\isacharcomma}{\kern0pt}\ net{\isacharprime}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ n\ {\isasymin}\ nodes{\isacharsemicolon}{\kern0pt}\ a\ {\isasymin}\ act\ {\isacharparenleft}{\kern0pt}kme{\isachardot}{\kern0pt}ioa\ n{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ a\ {\isacharequal}{\kern0pt}\ Receive\ nextKme\ {\isacharparenleft}{\kern0pt}kmeID\ n{\isacharparenright}{\kern0pt}\ OK{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ net{\isacharprime}{\kern0pt}\ {\isacharequal}{\kern0pt}\ rmv{\isacharunderscore}{\kern0pt}msg\ net\ nextKme\ {\isacharparenleft}{\kern0pt}kmeID\ n{\isacharparenright}{\kern0pt}\ OK{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ can{\isacharunderscore}{\kern0pt}send\ net\ nextKme\ {\isacharparenleft}{\kern0pt}kmeID\ n{\isacharparenright}{\kern0pt}\ OK{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ kmes\ n\ {\isacharequal}{\kern0pt}\ IoaState\ {\isacharparenleft}{\kern0pt}KmeWaitHop\ masterSae\ slaveSae\ nextKme\ keyID\ keyID{\isadigit{2}}\ store\ route\ saeToKme\ bridgeIDs\ kmeIDs{\isacharparenright}{\kern0pt}\ msgs{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ kmes{\isacharprime}{\kern0pt}\ {\isacharequal}{\kern0pt}\ kmes{\isacharparenleft}{\kern0pt}n\ {\isacharcolon}{\kern0pt}{\isacharequal}{\kern0pt}\ IoaState\ {\isacharparenleft}{\kern0pt}KmeWaitHop\ masterSae\ slaveSae\ nextKme\ keyID\ keyID{\isadigit{2}}\ store\ route\ saeToKme\ bridgeIDs\ kmeIDs{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ {\isacharparenleft}{\kern0pt}msgs\ {\isasymunion}\ {\isacharbraceleft}{\kern0pt}{\isacharparenleft}{\kern0pt}kmeID\ n{\isacharcomma}{\kern0pt}\ nextKme{\isacharcomma}{\kern0pt}\ KMGet\ masterSae\ keyID\ keyID{\isadigit{2}}\ slaveSae{\isacharparenright}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isasymrbrakk}\ {\isasymLongrightarrow}\ P\ t{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordTWO{and}\ {\isachardoublequoteopen}{\isasymAnd}apps\ kmes\ bridges\ qkd\ net\ kmes{\isacharprime}{\kern0pt}\ net{\isacharprime}{\kern0pt}\ n\ masterSae\ keyID\ keyID{\isadigit{2}}\ slaveSae\ store\ route\ saeToKme\ bridgeIDs\ kmeIDs\ msgs\ sender\ val\ val{\isadigit{2}}{\isachardot}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ {\isasymlbrakk}s\ {\isasymmidarrow}a{\isasymmidarrow}System{\isachardot}{\kern0pt}ioa{\isasymrightarrow}\ t{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ s\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkd{\isacharcomma}{\kern0pt}\ net{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\ t\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharprime}{\kern0pt}{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkd{\isacharcomma}{\kern0pt}\ net{\isacharprime}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ n\ {\isasymin}\ nodes{\isacharsemicolon}{\kern0pt}\ a\ {\isasymin}\ act\ {\isacharparenleft}{\kern0pt}kme{\isachardot}{\kern0pt}ioa\ n{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ a\ {\isacharequal}{\kern0pt}\ Receive\ sender\ {\isacharparenleft}{\kern0pt}kmeID\ n{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}KMGet\ masterSae\ keyID\ keyID{\isadigit{2}}\ slaveSae{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ net{\isacharprime}{\kern0pt}\ {\isacharequal}{\kern0pt}\ rmv{\isacharunderscore}{\kern0pt}msg\ net\ sender\ {\isacharparenleft}{\kern0pt}kmeID\ n{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}KMGet\ masterSae\ keyID\ keyID{\isadigit{2}}\ slaveSae{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ can{\isacharunderscore}{\kern0pt}send\ net\ sender\ {\isacharparenleft}{\kern0pt}kmeID\ n{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}KMGet\ masterSae\ keyID\ keyID{\isadigit{2}}\ slaveSae{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ store\ keyID\ {\isacharequal}{\kern0pt}\ Some\ {\isacharparenleft}{\kern0pt}Some\ val{\isacharcomma}{\kern0pt}\ saeToKme\ masterSae{\isacharcomma}{\kern0pt}\ True{\isacharcomma}{\kern0pt}\ Some\ slaveSae{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ store\ keyID{\isadigit{2}}\ {\isacharequal}{\kern0pt}\ Some\ {\isacharparenleft}{\kern0pt}Some\ val{\isadigit{2}}{\isacharcomma}{\kern0pt}\ sender{\isacharcomma}{\kern0pt}\ True{\isacharcomma}{\kern0pt}\ Some\ sender{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ kmes\ n\ {\isacharequal}{\kern0pt}\ IoaState\ {\isacharparenleft}{\kern0pt}Kme\ store\ route\ saeToKme\ bridgeIDs\ kmeIDs{\isacharparenright}{\kern0pt}\ msgs{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ kmes{\isacharprime}{\kern0pt}\ {\isacharequal}{\kern0pt}\ kmes{\isacharparenleft}{\kern0pt}n\ {\isacharcolon}{\kern0pt}{\isacharequal}{\kern0pt}\ IoaState\ {\isacharparenleft}{\kern0pt}Kme\ {\isacharparenleft}{\kern0pt}keyStore{\isacharunderscore}{\kern0pt}remove\ {\isacharparenleft}{\kern0pt}keyStore{\isacharunderscore}{\kern0pt}remove\ store\ keyID{\isacharparenright}{\kern0pt}\ keyID{\isadigit{2}}{\isacharparenright}{\kern0pt}\ route\ saeToKme\ bridgeIDs\ kmeIDs{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ {\isacharparenleft}{\kern0pt}msgs\ {\isasymunion}\ {\isacharbraceleft}{\kern0pt}{\isacharparenleft}{\kern0pt}kmeID\ n{\isacharcomma}{\kern0pt}\ sender{\isacharcomma}{\kern0pt}\ KMKeyResponse\ keyID{\isadigit{2}}\ keyID\ {\isacharparenleft}{\kern0pt}enc\ val\ val{\isadigit{2}}{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isasymrbrakk}\ {\isasymLongrightarrow}\ P\ t{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordTWO{and}\ {\isachardoublequoteopen}{\isasymAnd}apps\ kmes\ bridges\ qkd\ net\ kmes{\isacharprime}{\kern0pt}\ net{\isacharprime}{\kern0pt}\ n\ nextKme\ masterSae\ keyID\ keyID{\isadigit{2}}\ slaveSae\ store\ val{\isadigit{2}}\ sender\ route\ keyID{\isadigit{3}}\ val{\isadigit{3}}\ saeToKme\ bridgeIDs\ kmeIDs\ msgs{\isachardot}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ {\isasymlbrakk}s\ {\isasymmidarrow}a{\isasymmidarrow}System{\isachardot}{\kern0pt}ioa{\isasymrightarrow}\ t{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ s\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkd{\isacharcomma}{\kern0pt}\ net{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\ t\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharprime}{\kern0pt}{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkd{\isacharcomma}{\kern0pt}\ net{\isacharprime}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ n\ {\isasymin}\ nodes{\isacharsemicolon}{\kern0pt}\ a\ {\isasymin}\ act\ {\isacharparenleft}{\kern0pt}kme{\isachardot}{\kern0pt}ioa\ n{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ a\ {\isacharequal}{\kern0pt}\ Receive\ sender\ {\isacharparenleft}{\kern0pt}kmeID\ n{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}KMGet\ masterSae\ keyID\ keyID{\isadigit{2}}\ slaveSae{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ net{\isacharprime}{\kern0pt}\ {\isacharequal}{\kern0pt}\ rmv{\isacharunderscore}{\kern0pt}msg\ net\ sender\ {\isacharparenleft}{\kern0pt}kmeID\ n{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}KMGet\ masterSae\ keyID\ keyID{\isadigit{2}}\ slaveSae{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ can{\isacharunderscore}{\kern0pt}send\ net\ sender\ {\isacharparenleft}{\kern0pt}kmeID\ n{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}KMGet\ masterSae\ keyID\ keyID{\isadigit{2}}\ slaveSae{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ store\ keyID\ {\isacharequal}{\kern0pt}\ None{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ store\ keyID{\isadigit{2}}\ {\isacharequal}{\kern0pt}\ Some\ {\isacharparenleft}{\kern0pt}Some\ val{\isadigit{2}}{\isacharcomma}{\kern0pt}\ sender{\isacharcomma}{\kern0pt}\ True{\isacharcomma}{\kern0pt}\ Some\ sender{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ route\ masterSae\ {\isacharequal}{\kern0pt}\ nextKme{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ store\ keyID{\isadigit{3}}\ {\isacharequal}{\kern0pt}\ Some\ {\isacharparenleft}{\kern0pt}Some\ val{\isadigit{3}}{\isacharcomma}{\kern0pt}\ nextKme{\isacharcomma}{\kern0pt}\ True{\isacharcomma}{\kern0pt}\ None{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ kmes\ n\ {\isacharequal}{\kern0pt}\ IoaState\ {\isacharparenleft}{\kern0pt}Kme\ store\ route\ saeToKme\ bridgeIDs\ kmeIDs{\isacharparenright}{\kern0pt}\ msgs{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ kmes{\isacharprime}{\kern0pt}\ {\isacharequal}{\kern0pt}\ kmes{\isacharparenleft}{\kern0pt}n\ {\isacharcolon}{\kern0pt}{\isacharequal}{\kern0pt}\ IoaState\ {\isacharparenleft}{\kern0pt}KmeWaitHopRec\ keyID{\isadigit{3}}\ masterSae\ slaveSae\ sender\ nextKme\ keyID\ keyID{\isadigit{2}}\ store\ route\ saeToKme\ bridgeIDs\ kmeIDs{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ {\isacharparenleft}{\kern0pt}msgs\ {\isasymunion}\ {\isacharbraceleft}{\kern0pt}{\isacharparenleft}{\kern0pt}kmeID\ n{\isacharcomma}{\kern0pt}\ nextKme{\isacharcomma}{\kern0pt}\ KMPut\ {\isacharparenleft}{\kern0pt}kmeID\ n{\isacharparenright}{\kern0pt}\ keyID{\isadigit{3}}\ {\isacharparenleft}{\kern0pt}Some\ {\isacharparenleft}{\kern0pt}kmeID\ n{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isasymrbrakk}\ {\isasymLongrightarrow}\ P\ t{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordTWO{and}\ {\isachardoublequoteopen}{\isasymAnd}apps\ kmes\ bridges\ qkd\ net\ kmes{\isacharprime}{\kern0pt}\ net{\isacharprime}{\kern0pt}\ n\ nextKme\ prevKme\ masterSae\ keyID\ keyID{\isadigit{2}}\ slaveSae\ store\ route\ keyID{\isadigit{3}}\ saeToKme\ bridgeIDs\ kmeIDs\ msgs{\isachardot}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ {\isasymlbrakk}s\ {\isasymmidarrow}a{\isasymmidarrow}System{\isachardot}{\kern0pt}ioa{\isasymrightarrow}\ t{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ s\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkd{\isacharcomma}{\kern0pt}\ net{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\ t\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharprime}{\kern0pt}{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkd{\isacharcomma}{\kern0pt}\ net{\isacharprime}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ n\ {\isasymin}\ nodes{\isacharsemicolon}{\kern0pt}\ a\ {\isasymin}\ act\ {\isacharparenleft}{\kern0pt}kme{\isachardot}{\kern0pt}ioa\ n{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ a\ {\isacharequal}{\kern0pt}\ Receive\ nextKme\ {\isacharparenleft}{\kern0pt}kmeID\ n{\isacharparenright}{\kern0pt}\ OK{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ net{\isacharprime}{\kern0pt}\ {\isacharequal}{\kern0pt}\ rmv{\isacharunderscore}{\kern0pt}msg\ net\ nextKme\ {\isacharparenleft}{\kern0pt}kmeID\ n{\isacharparenright}{\kern0pt}\ OK{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ can{\isacharunderscore}{\kern0pt}send\ net\ nextKme\ {\isacharparenleft}{\kern0pt}kmeID\ n{\isacharparenright}{\kern0pt}\ OK{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ kmes\ n\ {\isacharequal}{\kern0pt}\ IoaState\ {\isacharparenleft}{\kern0pt}KmeWaitHopRec\ keyID{\isadigit{3}}\ masterSae\ slaveSae\ prevKme\ nextKme\ keyID\ keyID{\isadigit{2}}\ store\ route\ saeToKme\ bridgeIDs\ kmeIDs{\isacharparenright}{\kern0pt}\ msgs{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ kmes{\isacharprime}{\kern0pt}\ {\isacharequal}{\kern0pt}\ kmes{\isacharparenleft}{\kern0pt}n\ {\isacharcolon}{\kern0pt}{\isacharequal}{\kern0pt}\ IoaState\ {\isacharparenleft}{\kern0pt}KmeWaitHopRec\ keyID{\isadigit{3}}\ masterSae\ slaveSae\ prevKme\ nextKme\ keyID\ keyID{\isadigit{2}}\ store\ route\ saeToKme\ bridgeIDs\ kmeIDs{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ {\isacharparenleft}{\kern0pt}msgs\ {\isasymunion}\ {\isacharbraceleft}{\kern0pt}{\isacharparenleft}{\kern0pt}kmeID\ n{\isacharcomma}{\kern0pt}\ nextKme{\isacharcomma}{\kern0pt}\ KMGet\ masterSae\ keyID\ keyID{\isadigit{3}}\ slaveSae{\isacharparenright}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isasymrbrakk}\ {\isasymLongrightarrow}\ P\ t{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordTWO{and}\ {\isachardoublequoteopen}{\isasymAnd}apps\ kmes\ bridges\ qkd\ net\ kmes{\isacharprime}{\kern0pt}\ net{\isacharprime}{\kern0pt}\ n\ nextKme\ prevKme\ keyID\ keyVal{\isacharprime}{\kern0pt}\ store\ keyID{\isadigit{2}}\ val{\isadigit{2}}\ keyID{\isadigit{3}}\ val{\isadigit{3}}\ masterSae\ route\ saeToKme\ bridgeIDs\ kmeIDs\ msgs\ slaveSae{\isachardot}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ {\isasymlbrakk}s\ {\isasymmidarrow}a{\isasymmidarrow}System{\isachardot}{\kern0pt}ioa{\isasymrightarrow}\ t{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ s\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkd{\isacharcomma}{\kern0pt}\ net{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\ t\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharprime}{\kern0pt}{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkd{\isacharcomma}{\kern0pt}\ net{\isacharprime}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ n\ {\isasymin}\ nodes{\isacharsemicolon}{\kern0pt}\ a\ {\isasymin}\ act\ {\isacharparenleft}{\kern0pt}kme{\isachardot}{\kern0pt}ioa\ n{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ a\ {\isacharequal}{\kern0pt}\ Receive\ nextKme\ {\isacharparenleft}{\kern0pt}kmeID\ n{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}KMKeyResponse\ keyID{\isadigit{3}}\ keyID\ keyVal{\isacharprime}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ net{\isacharprime}{\kern0pt}\ {\isacharequal}{\kern0pt}\ rmv{\isacharunderscore}{\kern0pt}msg\ net\ nextKme\ {\isacharparenleft}{\kern0pt}kmeID\ n{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}KMKeyResponse\ keyID{\isadigit{3}}\ keyID\ keyVal{\isacharprime}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ can{\isacharunderscore}{\kern0pt}send\ net\ nextKme\ {\isacharparenleft}{\kern0pt}kmeID\ n{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}KMKeyResponse\ keyID{\isadigit{3}}\ keyID\ keyVal{\isacharprime}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ store\ keyID{\isadigit{2}}\ {\isacharequal}{\kern0pt}\ Some\ {\isacharparenleft}{\kern0pt}Some\ val{\isadigit{2}}{\isacharcomma}{\kern0pt}\ prevKme{\isacharcomma}{\kern0pt}\ True{\isacharcomma}{\kern0pt}\ Some\ prevKme{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ store\ keyID{\isadigit{3}}\ {\isacharequal}{\kern0pt}\ Some\ {\isacharparenleft}{\kern0pt}Some\ val{\isadigit{3}}{\isacharcomma}{\kern0pt}\ nextKme{\isacharcomma}{\kern0pt}\ True{\isacharcomma}{\kern0pt}\ None{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ kmes\ n\ {\isacharequal}{\kern0pt}\ IoaState\ {\isacharparenleft}{\kern0pt}KmeWaitHopRec\ keyID{\isadigit{3}}\ masterSae\ slaveSae\ prevKme\ nextKme\ keyID\ keyID{\isadigit{2}}\ store\ route\ saeToKme\ bridgeIDs\ kmeIDs{\isacharparenright}{\kern0pt}\ msgs{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ kmes{\isacharprime}{\kern0pt}\ {\isacharequal}{\kern0pt}\ kmes{\isacharparenleft}{\kern0pt}n\ {\isacharcolon}{\kern0pt}{\isacharequal}{\kern0pt}\ IoaState\ {\isacharparenleft}{\kern0pt}Kme\ {\isacharparenleft}{\kern0pt}keyStore{\isacharunderscore}{\kern0pt}remove\ {\isacharparenleft}{\kern0pt}keyStore{\isacharunderscore}{\kern0pt}remove\ store\ keyID{\isadigit{2}}{\isacharparenright}{\kern0pt}\ keyID{\isadigit{3}}{\isacharparenright}{\kern0pt}\ route\ saeToKme\ bridgeIDs\ kmeIDs{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ {\isacharparenleft}{\kern0pt}msgs\ {\isasymunion}\ {\isacharbraceleft}{\kern0pt}{\isacharparenleft}{\kern0pt}kmeID\ n{\isacharcomma}{\kern0pt}\ prevKme{\isacharcomma}{\kern0pt}\ KMKeyResponse\ keyID{\isadigit{2}}\ keyID\ {\isacharparenleft}{\kern0pt}enc\ {\isacharparenleft}{\kern0pt}dec\ keyVal{\isacharprime}{\kern0pt}\ val{\isadigit{3}}{\isacharparenright}{\kern0pt}\ val{\isadigit{2}}{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isasymrbrakk}\ {\isasymLongrightarrow}\ P\ t{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordTWO{and}\ {\isachardoublequoteopen}{\isasymAnd}apps\ kmes\ bridges\ qkd\ net\ kmes{\isacharprime}{\kern0pt}\ net{\isacharprime}{\kern0pt}\ n\ nextKme\ keyID\ keyVal{\isacharprime}{\kern0pt}\ store\ keyID{\isadigit{2}}\ val{\isadigit{2}}\ masterSae\ sender\ route\ saeToKme\ bridgeIDs\ kmeIDs\ msgs{\isachardot}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ {\isasymlbrakk}s\ {\isasymmidarrow}a{\isasymmidarrow}System{\isachardot}{\kern0pt}ioa{\isasymrightarrow}\ t{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ s\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkd{\isacharcomma}{\kern0pt}\ net{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\ t\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharprime}{\kern0pt}{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkd{\isacharcomma}{\kern0pt}\ net{\isacharprime}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ n\ {\isasymin}\ nodes{\isacharsemicolon}{\kern0pt}\ a\ {\isasymin}\ act\ {\isacharparenleft}{\kern0pt}kme{\isachardot}{\kern0pt}ioa\ n{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ a\ {\isacharequal}{\kern0pt}\ Receive\ nextKme\ {\isacharparenleft}{\kern0pt}kmeID\ n{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}KMKeyResponse\ keyID{\isadigit{2}}\ keyID\ keyVal{\isacharprime}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ net{\isacharprime}{\kern0pt}\ {\isacharequal}{\kern0pt}\ rmv{\isacharunderscore}{\kern0pt}msg\ net\ nextKme\ {\isacharparenleft}{\kern0pt}kmeID\ n{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}KeyResponse\ keyID\ keyVal{\isacharprime}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ can{\isacharunderscore}{\kern0pt}send\ net\ nextKme\ {\isacharparenleft}{\kern0pt}kmeID\ n{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}KMKeyResponse\ keyID{\isadigit{2}}\ keyID\ keyVal{\isacharprime}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ store\ keyID{\isadigit{2}}\ {\isacharequal}{\kern0pt}\ Some\ {\isacharparenleft}{\kern0pt}Some\ val{\isadigit{2}}{\isacharcomma}{\kern0pt}\ nextKme{\isacharcomma}{\kern0pt}\ True{\isacharcomma}{\kern0pt}\ None{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ kmes\ n\ {\isacharequal}{\kern0pt}\ IoaState\ {\isacharparenleft}{\kern0pt}KmeWaitHop\ masterSae\ sender\ nextKme\ keyID\ keyID{\isadigit{2}}\ store\ route\ saeToKme\ bridgeIDs\ kmeIDs{\isacharparenright}{\kern0pt}\ msgs{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ kmes{\isacharprime}{\kern0pt}\ {\isacharequal}{\kern0pt}\ kmes{\isacharparenleft}{\kern0pt}n\ {\isacharcolon}{\kern0pt}{\isacharequal}{\kern0pt}\ IoaState\ {\isacharparenleft}{\kern0pt}Kme\ {\isacharparenleft}{\kern0pt}keyStore{\isacharunderscore}{\kern0pt}remove\ store\ keyID{\isadigit{2}}{\isacharparenright}{\kern0pt}\ route\ saeToKme\ bridgeIDs\ kmeIDs{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ {\isacharparenleft}{\kern0pt}msgs\ {\isasymunion}\ {\isacharbraceleft}{\kern0pt}{\isacharparenleft}{\kern0pt}kmeID\ n{\isacharcomma}{\kern0pt}\ sender{\isacharcomma}{\kern0pt}\ KeyResponse\ keyID\ {\isacharparenleft}{\kern0pt}dec\ keyVal{\isacharprime}{\kern0pt}\ val{\isadigit{2}}{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isasymrbrakk}\ {\isasymLongrightarrow}\ P\ t{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordTWO{and}\ {\isachardoublequoteopen}{\isasymAnd}apps\ kmes\ bridges\ qkd\ net\ net{\isacharprime}{\kern0pt}\ n\ sender\ msg{\isachardot}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ {\isasymlbrakk}s\ {\isasymmidarrow}a{\isasymmidarrow}System{\isachardot}{\kern0pt}ioa{\isasymrightarrow}\ t{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ s\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkd{\isacharcomma}{\kern0pt}\ net{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\ t\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkd{\isacharcomma}{\kern0pt}\ net{\isacharprime}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\ \isanewline
+\ \ \ \ \ \ \ \ \ \ n\ {\isasymin}\ nodes{\isacharsemicolon}{\kern0pt}\ a\ {\isasymin}\ act\ {\isacharparenleft}{\kern0pt}kme{\isachardot}{\kern0pt}ioa\ n{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ a\ {\isacharequal}{\kern0pt}\ Receive\ sender\ {\isacharparenleft}{\kern0pt}kmeID\ n{\isacharparenright}{\kern0pt}\ msg{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ net{\isacharprime}{\kern0pt}\ {\isacharequal}{\kern0pt}\ rmv{\isacharunderscore}{\kern0pt}msg\ net\ sender\ {\isacharparenleft}{\kern0pt}kmeID\ n{\isacharparenright}{\kern0pt}\ msg{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ can{\isacharunderscore}{\kern0pt}send\ net\ sender\ {\isacharparenleft}{\kern0pt}kmeID\ n{\isacharparenright}{\kern0pt}\ msg{\isasymrbrakk}\ {\isasymLongrightarrow}\ P\ t{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordTWO{and}\ {\isachardoublequoteopen}{\isasymAnd}apps\ kmes\ bridges\ qkd\ net\ kmes{\isacharprime}{\kern0pt}\ net{\isacharprime}{\kern0pt}\ n\ msgs\ rcpt\ msg\ appState{\isachardot}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ {\isasymlbrakk}s\ {\isasymmidarrow}a{\isasymmidarrow}System{\isachardot}{\kern0pt}ioa{\isasymrightarrow}\ t{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ s\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkd{\isacharcomma}{\kern0pt}\ net{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\ t\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharprime}{\kern0pt}{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkd{\isacharcomma}{\kern0pt}\ net{\isacharprime}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\ \isanewline
+\ \ \ \ \ \ \ \ \ \ n\ {\isasymin}\ nodes{\isacharsemicolon}{\kern0pt}\ a\ {\isasymin}\ act\ {\isacharparenleft}{\kern0pt}kme{\isachardot}{\kern0pt}ioa\ n{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ a\ {\isacharequal}{\kern0pt}\ Send\ {\isacharparenleft}{\kern0pt}kmeID\ n{\isacharparenright}{\kern0pt}\ rcpt\ msg{\isacharsemicolon}{\kern0pt}\ net{\isacharprime}{\kern0pt}\ {\isacharequal}{\kern0pt}\ add{\isacharunderscore}{\kern0pt}msg\ net\ {\isacharparenleft}{\kern0pt}kmeID\ n{\isacharparenright}{\kern0pt}\ rcpt\ msg{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ {\isacharparenleft}{\kern0pt}kmeID\ n{\isacharcomma}{\kern0pt}\ rcpt{\isacharcomma}{\kern0pt}\ msg{\isacharparenright}{\kern0pt}\ {\isasymin}\ msgs{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ kmes\ n\ {\isacharequal}{\kern0pt}\ IoaState\ appState\ msgs{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ kmes{\isacharprime}{\kern0pt}\ {\isacharequal}{\kern0pt}\ kmes{\isacharparenleft}{\kern0pt}n\ {\isacharcolon}{\kern0pt}{\isacharequal}{\kern0pt}\ IoaState\ appState\ {\isacharparenleft}{\kern0pt}msgs\ {\isacharminus}{\kern0pt}\ {\isacharbraceleft}{\kern0pt}{\isacharparenleft}{\kern0pt}kmeID\ n{\isacharcomma}{\kern0pt}\ rcpt{\isacharcomma}{\kern0pt}\ msg{\isacharparenright}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isasymrbrakk}\ {\isasymLongrightarrow}\ P\ t{\isachardoublequoteclose}\isanewline
+%
+\isamarkupcmt{================ BRIDGE CASES ================%
+}\isanewline
+\ \ \ \ \isakeywordTWO{and}\ {\isachardoublequoteopen}{\isasymAnd}apps\ kmes\ bridges\ qkds\ net\ bridges{\isacharprime}{\kern0pt}\ net{\isacharprime}{\kern0pt}\ n\ b\ slaveBridge\ otherKme\ qkd\ kme\ msgs{\isachardot}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ {\isasymlbrakk}s\ {\isasymmidarrow}a{\isasymmidarrow}System{\isachardot}{\kern0pt}ioa{\isasymrightarrow}\ t{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ s\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkds{\isacharcomma}{\kern0pt}\ net{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\ t\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharcomma}{\kern0pt}\ bridges{\isacharprime}{\kern0pt}{\isacharcomma}{\kern0pt}\ qkds{\isacharcomma}{\kern0pt}\ net{\isacharprime}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\ \isanewline
+\ \ \ \ \ \ \ \ \ \ n\ {\isasymin}\ nodes{\isacharsemicolon}{\kern0pt}\ b\ {\isasymin}\ bridgeIDs\ n{\isacharsemicolon}{\kern0pt}\ a\ {\isasymin}\ act\ {\isacharparenleft}{\kern0pt}bridge{\isachardot}{\kern0pt}ioa\ b\ n{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ a\ {\isacharequal}{\kern0pt}\ TimerTick\ b{\isacharsemicolon}{\kern0pt}\ net{\isacharprime}{\kern0pt}\ {\isacharequal}{\kern0pt}\ net{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ bridges\ {\isacharparenleft}{\kern0pt}n{\isacharcomma}{\kern0pt}b{\isacharparenright}{\kern0pt}\ {\isacharequal}{\kern0pt}\ IoaState\ {\isacharparenleft}{\kern0pt}Bridge\ True\ slaveBridge\ otherKme\ qkd\ kme{\isacharparenright}{\kern0pt}\ msgs{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ bridges{\isacharprime}{\kern0pt}\ {\isacharequal}{\kern0pt}\ bridges{\isacharparenleft}{\kern0pt}{\isacharparenleft}{\kern0pt}n{\isacharcomma}{\kern0pt}b{\isacharparenright}{\kern0pt}\ {\isacharcolon}{\kern0pt}{\isacharequal}{\kern0pt}\ IoaState\ {\isacharparenleft}{\kern0pt}Bridge\ True\ slaveBridge\ otherKme\ qkd\ kme{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}msgs\ {\isasymunion}\ {\isacharbraceleft}{\kern0pt}{\isacharparenleft}{\kern0pt}b{\isacharcomma}{\kern0pt}\ qkd{\isacharcomma}{\kern0pt}\ GetKey\ qkd\ otherKme{\isacharparenright}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isasymrbrakk}\ {\isasymLongrightarrow}\ P\ t{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordTWO{and}\ {\isachardoublequoteopen}{\isasymAnd}apps\ kmes\ bridges\ qkds\ net\ bridges{\isacharprime}{\kern0pt}\ net{\isacharprime}{\kern0pt}\ n\ b\ slaveBridge\ otherKme\ qkd\ kme\ msgs\ keyID\ keyVal{\isachardot}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ {\isasymlbrakk}s\ {\isasymmidarrow}a{\isasymmidarrow}System{\isachardot}{\kern0pt}ioa{\isasymrightarrow}\ t{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ s\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkds{\isacharcomma}{\kern0pt}\ net{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\ t\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharcomma}{\kern0pt}\ bridges{\isacharprime}{\kern0pt}{\isacharcomma}{\kern0pt}\ qkds{\isacharcomma}{\kern0pt}\ net{\isacharprime}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\ \isanewline
+\ \ \ \ \ \ \ \ \ \ n\ {\isasymin}\ nodes{\isacharsemicolon}{\kern0pt}\ b\ {\isasymin}\ bridgeIDs\ n{\isacharsemicolon}{\kern0pt}\ a\ {\isasymin}\ act\ {\isacharparenleft}{\kern0pt}bridge{\isachardot}{\kern0pt}ioa\ b\ n{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ a\ {\isacharequal}{\kern0pt}\ Receive\ qkd\ b\ {\isacharparenleft}{\kern0pt}KeyResponse\ keyID\ keyVal{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ net{\isacharprime}{\kern0pt}\ {\isacharequal}{\kern0pt}\ rmv{\isacharunderscore}{\kern0pt}msg\ net\ qkd\ b\ {\isacharparenleft}{\kern0pt}KeyResponse\ keyID\ keyVal{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ can{\isacharunderscore}{\kern0pt}send\ net\ qkd\ b\ {\isacharparenleft}{\kern0pt}KeyResponse\ keyID\ keyVal{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ bridges\ {\isacharparenleft}{\kern0pt}n{\isacharcomma}{\kern0pt}b{\isacharparenright}{\kern0pt}\ {\isacharequal}{\kern0pt}\ IoaState\ {\isacharparenleft}{\kern0pt}Bridge\ True\ slaveBridge\ otherKme\ qkd\ kme{\isacharparenright}{\kern0pt}\ msgs{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ bridges{\isacharprime}{\kern0pt}\ {\isacharequal}{\kern0pt}\ bridges{\isacharparenleft}{\kern0pt}{\isacharparenleft}{\kern0pt}n{\isacharcomma}{\kern0pt}b{\isacharparenright}{\kern0pt}\ {\isacharcolon}{\kern0pt}{\isacharequal}{\kern0pt}\ IoaState\ {\isacharparenleft}{\kern0pt}Bridge\ True\ slaveBridge\ otherKme\ qkd\ kme{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}msgs\ {\isasymunion}\ {\isacharbraceleft}{\kern0pt}{\isacharparenleft}{\kern0pt}b{\isacharcomma}{\kern0pt}\ kme{\isacharcomma}{\kern0pt}\ KMPost\ otherKme\ keyID\ keyVal{\isacharparenright}{\kern0pt}{\isacharcomma}{\kern0pt}\ {\isacharparenleft}{\kern0pt}b{\isacharcomma}{\kern0pt}\ slaveBridge{\isacharcomma}{\kern0pt}\ BridgeIDRelay\ keyID{\isacharparenright}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isasymrbrakk}\ {\isasymLongrightarrow}\ P\ t{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordTWO{and}\ {\isachardoublequoteopen}{\isasymAnd}apps\ kmes\ bridges\ qkds\ net\ bridges{\isacharprime}{\kern0pt}\ net{\isacharprime}{\kern0pt}\ n\ b\ masterBridge\ otherKme\ qkd\ kme\ msgs\ keyID{\isachardot}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ {\isasymlbrakk}s\ {\isasymmidarrow}a{\isasymmidarrow}System{\isachardot}{\kern0pt}ioa{\isasymrightarrow}\ t{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ s\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkds{\isacharcomma}{\kern0pt}\ net{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\ t\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharcomma}{\kern0pt}\ bridges{\isacharprime}{\kern0pt}{\isacharcomma}{\kern0pt}\ qkds{\isacharcomma}{\kern0pt}\ net{\isacharprime}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\ \isanewline
+\ \ \ \ \ \ \ \ \ \ n\ {\isasymin}\ nodes{\isacharsemicolon}{\kern0pt}\ b\ {\isasymin}\ bridgeIDs\ n{\isacharsemicolon}{\kern0pt}\ a\ {\isasymin}\ act\ {\isacharparenleft}{\kern0pt}bridge{\isachardot}{\kern0pt}ioa\ b\ n{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ a\ {\isacharequal}{\kern0pt}\ Receive\ masterBridge\ b\ {\isacharparenleft}{\kern0pt}BridgeIDRelay\ keyID{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ net{\isacharprime}{\kern0pt}\ {\isacharequal}{\kern0pt}\ rmv{\isacharunderscore}{\kern0pt}msg\ net\ masterBridge\ b\ {\isacharparenleft}{\kern0pt}BridgeIDRelay\ keyID{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ can{\isacharunderscore}{\kern0pt}send\ net\ masterBridge\ b\ {\isacharparenleft}{\kern0pt}BridgeIDRelay\ keyID{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ bridges\ {\isacharparenleft}{\kern0pt}n{\isacharcomma}{\kern0pt}b{\isacharparenright}{\kern0pt}\ {\isacharequal}{\kern0pt}\ IoaState\ {\isacharparenleft}{\kern0pt}Bridge\ False\ masterBridge\ otherKme\ qkd\ kme{\isacharparenright}{\kern0pt}\ msgs{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ bridges{\isacharprime}{\kern0pt}\ {\isacharequal}{\kern0pt}\ bridges{\isacharparenleft}{\kern0pt}{\isacharparenleft}{\kern0pt}n{\isacharcomma}{\kern0pt}b{\isacharparenright}{\kern0pt}\ {\isacharcolon}{\kern0pt}{\isacharequal}{\kern0pt}\ IoaState\ {\isacharparenleft}{\kern0pt}Bridge\ False\ masterBridge\ otherKme\ qkd\ kme{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}msgs\ {\isasymunion}\ {\isacharbraceleft}{\kern0pt}{\isacharparenleft}{\kern0pt}b{\isacharcomma}{\kern0pt}\ qkd{\isacharcomma}{\kern0pt}\ GetKeyWithID\ qkd\ otherKme\ keyID{\isacharparenright}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isasymrbrakk}\ {\isasymLongrightarrow}\ P\ t{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordTWO{and}\ {\isachardoublequoteopen}{\isasymAnd}apps\ kmes\ bridges\ qkds\ net\ bridges{\isacharprime}{\kern0pt}\ net{\isacharprime}{\kern0pt}\ n\ b\ masterBridge\ otherKme\ qkd\ kme\ msgs\ keyID\ keyVal{\isachardot}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ {\isasymlbrakk}s\ {\isasymmidarrow}a{\isasymmidarrow}System{\isachardot}{\kern0pt}ioa{\isasymrightarrow}\ t{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ s\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkds{\isacharcomma}{\kern0pt}\ net{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\ t\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharcomma}{\kern0pt}\ bridges{\isacharprime}{\kern0pt}{\isacharcomma}{\kern0pt}\ qkds{\isacharcomma}{\kern0pt}\ net{\isacharprime}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\ \isanewline
+\ \ \ \ \ \ \ \ \ \ n\ {\isasymin}\ nodes{\isacharsemicolon}{\kern0pt}\ b\ {\isasymin}\ bridgeIDs\ n{\isacharsemicolon}{\kern0pt}\ a\ {\isasymin}\ act\ {\isacharparenleft}{\kern0pt}bridge{\isachardot}{\kern0pt}ioa\ b\ n{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ a\ {\isacharequal}{\kern0pt}\ Receive\ qkd\ b\ {\isacharparenleft}{\kern0pt}KeyResponse\ keyID\ keyVal{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ net{\isacharprime}{\kern0pt}\ {\isacharequal}{\kern0pt}\ rmv{\isacharunderscore}{\kern0pt}msg\ net\ qkd\ b\ {\isacharparenleft}{\kern0pt}KeyResponse\ keyID\ keyVal{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ can{\isacharunderscore}{\kern0pt}send\ net\ qkd\ b\ {\isacharparenleft}{\kern0pt}KeyResponse\ keyID\ keyVal{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ bridges\ {\isacharparenleft}{\kern0pt}n{\isacharcomma}{\kern0pt}b{\isacharparenright}{\kern0pt}\ {\isacharequal}{\kern0pt}\ IoaState\ {\isacharparenleft}{\kern0pt}Bridge\ False\ masterBridge\ otherKme\ qkd\ kme{\isacharparenright}{\kern0pt}\ msgs{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ bridges{\isacharprime}{\kern0pt}\ {\isacharequal}{\kern0pt}\ bridges{\isacharparenleft}{\kern0pt}{\isacharparenleft}{\kern0pt}n{\isacharcomma}{\kern0pt}b{\isacharparenright}{\kern0pt}\ {\isacharcolon}{\kern0pt}{\isacharequal}{\kern0pt}\ IoaState\ {\isacharparenleft}{\kern0pt}Bridge\ False\ masterBridge\ otherKme\ qkd\ kme{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}msgs\ {\isasymunion}\ {\isacharbraceleft}{\kern0pt}{\isacharparenleft}{\kern0pt}b{\isacharcomma}{\kern0pt}\ kme{\isacharcomma}{\kern0pt}\ KMPost\ otherKme\ keyID\ keyVal{\isacharparenright}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isasymrbrakk}\ {\isasymLongrightarrow}\ P\ t{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordTWO{and}\ {\isachardoublequoteopen}{\isasymAnd}apps\ kmes\ bridges\ qkds\ net\ net{\isacharprime}{\kern0pt}\ n\ b\ sender\ msg{\isachardot}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ {\isasymlbrakk}s\ {\isasymmidarrow}a{\isasymmidarrow}System{\isachardot}{\kern0pt}ioa{\isasymrightarrow}\ t{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ s\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkds{\isacharcomma}{\kern0pt}\ net{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\ t\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkds{\isacharcomma}{\kern0pt}\ net{\isacharprime}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\ \isanewline
+\ \ \ \ \ \ \ \ \ \ n\ {\isasymin}\ nodes{\isacharsemicolon}{\kern0pt}\ b\ {\isasymin}\ bridgeIDs\ n{\isacharsemicolon}{\kern0pt}\ a\ {\isasymin}\ act\ {\isacharparenleft}{\kern0pt}bridge{\isachardot}{\kern0pt}ioa\ b\ n{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ a\ {\isacharequal}{\kern0pt}\ Receive\ sender\ b\ msg{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ net{\isacharprime}{\kern0pt}\ {\isacharequal}{\kern0pt}\ rmv{\isacharunderscore}{\kern0pt}msg\ net\ sender\ b\ msg{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ can{\isacharunderscore}{\kern0pt}send\ net\ sender\ b\ msg{\isasymrbrakk}\ {\isasymLongrightarrow}\ P\ t{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordTWO{and}\ {\isachardoublequoteopen}{\isasymAnd}apps\ kmes\ bridges\ qkds\ net\ bridges{\isacharprime}{\kern0pt}\ net{\isacharprime}{\kern0pt}\ n\ b\ msgs\ rcpt\ msg\ bridgeState{\isachardot}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ {\isasymlbrakk}s\ {\isasymmidarrow}a{\isasymmidarrow}System{\isachardot}{\kern0pt}ioa{\isasymrightarrow}\ t{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ s\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkds{\isacharcomma}{\kern0pt}\ net{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\ t\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharcomma}{\kern0pt}\ bridges{\isacharprime}{\kern0pt}{\isacharcomma}{\kern0pt}\ qkds{\isacharcomma}{\kern0pt}\ net{\isacharprime}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\ \isanewline
+\ \ \ \ \ \ \ \ \ \ n\ {\isasymin}\ nodes{\isacharsemicolon}{\kern0pt}\ b\ {\isasymin}\ bridgeIDs\ n{\isacharsemicolon}{\kern0pt}\ a\ {\isasymin}\ act\ {\isacharparenleft}{\kern0pt}bridge{\isachardot}{\kern0pt}ioa\ b\ n{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ a\ {\isacharequal}{\kern0pt}\ Send\ b\ rcpt\ msg{\isacharsemicolon}{\kern0pt}\ net{\isacharprime}{\kern0pt}\ {\isacharequal}{\kern0pt}\ add{\isacharunderscore}{\kern0pt}msg\ net\ b\ rcpt\ msg{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ {\isacharparenleft}{\kern0pt}b{\isacharcomma}{\kern0pt}\ rcpt{\isacharcomma}{\kern0pt}\ msg{\isacharparenright}{\kern0pt}\ {\isasymin}\ msgs{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ bridges\ {\isacharparenleft}{\kern0pt}n{\isacharcomma}{\kern0pt}b{\isacharparenright}{\kern0pt}\ {\isacharequal}{\kern0pt}\ IoaState\ bridgeState\ msgs{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ bridges{\isacharprime}{\kern0pt}\ {\isacharequal}{\kern0pt}\ bridges{\isacharparenleft}{\kern0pt}{\isacharparenleft}{\kern0pt}n{\isacharcomma}{\kern0pt}b{\isacharparenright}{\kern0pt}\ {\isacharcolon}{\kern0pt}{\isacharequal}{\kern0pt}\ IoaState\ bridgeState\ {\isacharparenleft}{\kern0pt}msgs\ {\isacharminus}{\kern0pt}\ {\isacharbraceleft}{\kern0pt}{\isacharparenleft}{\kern0pt}b{\isacharcomma}{\kern0pt}\ rcpt{\isacharcomma}{\kern0pt}\ msg{\isacharparenright}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isasymrbrakk}\ {\isasymLongrightarrow}\ P\ t{\isachardoublequoteclose}\isanewline
+%
+\isamarkupcmt{================ QKD LAYER ================%
+}\isanewline
+\ \ \ \ \isakeywordTWO{and}\ {\isachardoublequoteopen}{\isasymAnd}apps\ kmes\ bridges\ qkd\ net\ qkd{\isacharprime}{\kern0pt}\ net{\isacharprime}{\kern0pt}\ pid\ gen\ sent\ sender\ target\ keyID\ keyVal{\isachardot}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ {\isasymlbrakk}s\ {\isasymmidarrow}a{\isasymmidarrow}System{\isachardot}{\kern0pt}ioa{\isasymrightarrow}\ t{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ s\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkd{\isacharcomma}{\kern0pt}\ net{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\ t\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkd{\isacharprime}{\kern0pt}{\isacharcomma}{\kern0pt}\ net{\isacharprime}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\ \isanewline
+\ \ \ \ \ \ \ \ \ \ a\ {\isasymin}\ act\ qkd{\isacharunderscore}{\kern0pt}layer{\isachardot}{\kern0pt}ioa{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ pid\ {\isasymin}\ qkdID\ {\isacharbackquote}{\kern0pt}\ {\isacharparenleft}{\kern0pt}{\isasymUnion}{\isacharparenleft}{\kern0pt}bridgeIDs\ {\isacharbackquote}{\kern0pt}\ nodes{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ keyID\ {\isasymnotin}\ fst\ {\isacharbackquote}{\kern0pt}\ {\isacharparenleft}{\kern0pt}{\isacharparenleft}{\kern0pt}snd\ {\isacharbackquote}{\kern0pt}\ gen{\isacharparenright}{\kern0pt}\ {\isasymunion}\ sent{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ a\ {\isacharequal}{\kern0pt}\ Receive\ sender\ pid\ {\isacharparenleft}{\kern0pt}GetKey\ pid\ target{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ net{\isacharprime}{\kern0pt}\ {\isacharequal}{\kern0pt}\ rmv{\isacharunderscore}{\kern0pt}msg\ net\ sender\ pid\ {\isacharparenleft}{\kern0pt}GetKey\ pid\ target{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ can{\isacharunderscore}{\kern0pt}send\ net\ sender\ pid\ {\isacharparenleft}{\kern0pt}GetKey\ pid\ target{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ qkd\ \ {\isacharequal}{\kern0pt}\ QKD\ gen\ sent{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ qkd{\isacharprime}{\kern0pt}\ {\isacharequal}{\kern0pt}\ QKD\ {\isacharparenleft}{\kern0pt}gen\ {\isasymunion}\ {\isacharbraceleft}{\kern0pt}{\isacharparenleft}{\kern0pt}sender{\isacharcomma}{\kern0pt}\ keyID{\isacharcomma}{\kern0pt}\ keyVal{\isacharparenright}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacharparenright}{\kern0pt}\ sent{\isasymrbrakk}\ {\isasymLongrightarrow}\ P\ t{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordTWO{and}\ {\isachardoublequoteopen}{\isasymAnd}apps\ kmes\ bridges\ qkd\ net\ qkd{\isacharprime}{\kern0pt}\ net{\isacharprime}{\kern0pt}\ pid\ gen\ sent\ sender\ target\ keyID\ keyVal{\isachardot}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ {\isasymlbrakk}s\ {\isasymmidarrow}a{\isasymmidarrow}System{\isachardot}{\kern0pt}ioa{\isasymrightarrow}\ t{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ s\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkd{\isacharcomma}{\kern0pt}\ net{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\ t\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkd{\isacharprime}{\kern0pt}{\isacharcomma}{\kern0pt}\ net{\isacharprime}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\ \isanewline
+\ \ \ \ \ \ \ \ \ \ a\ {\isasymin}\ act\ qkd{\isacharunderscore}{\kern0pt}layer{\isachardot}{\kern0pt}ioa{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ pid\ {\isasymin}\ qkdID\ {\isacharbackquote}{\kern0pt}\ {\isacharparenleft}{\kern0pt}{\isasymUnion}{\isacharparenleft}{\kern0pt}bridgeIDs\ {\isacharbackquote}{\kern0pt}\ nodes{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ {\isacharparenleft}{\kern0pt}keyID{\isacharcomma}{\kern0pt}\ keyVal{\isacharparenright}{\kern0pt}\ {\isasymin}\ sent{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ a\ {\isacharequal}{\kern0pt}\ Receive\ sender\ pid\ {\isacharparenleft}{\kern0pt}GetKeyWithID\ pid\ target\ keyID{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ net{\isacharprime}{\kern0pt}\ {\isacharequal}{\kern0pt}\ rmv{\isacharunderscore}{\kern0pt}msg\ net\ sender\ pid\ {\isacharparenleft}{\kern0pt}GetKeyWithID\ pid\ target\ keyID{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ can{\isacharunderscore}{\kern0pt}send\ net\ sender\ pid\ {\isacharparenleft}{\kern0pt}GetKeyWithID\ pid\ target\ keyID{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ qkd\ \ {\isacharequal}{\kern0pt}\ QKD\ gen\ sent{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ qkd{\isacharprime}{\kern0pt}\ {\isacharequal}{\kern0pt}\ QKD\ {\isacharparenleft}{\kern0pt}gen\ {\isasymunion}\ {\isacharbraceleft}{\kern0pt}{\isacharparenleft}{\kern0pt}sender{\isacharcomma}{\kern0pt}\ keyID{\isacharcomma}{\kern0pt}\ keyVal{\isacharparenright}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}sent\ {\isacharminus}{\kern0pt}\ {\isacharbraceleft}{\kern0pt}{\isacharparenleft}{\kern0pt}keyID{\isacharcomma}{\kern0pt}\ keyVal{\isacharparenright}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isasymrbrakk}\ {\isasymLongrightarrow}\ P\ t{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordTWO{and}\ {\isachardoublequoteopen}{\isasymAnd}apps\ kmes\ bridges\ qkd\ net\ qkd{\isacharprime}{\kern0pt}\ net{\isacharprime}{\kern0pt}\ pid\ sender\ msg{\isachardot}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ {\isasymlbrakk}s\ {\isasymmidarrow}a{\isasymmidarrow}System{\isachardot}{\kern0pt}ioa{\isasymrightarrow}\ t{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ s\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkd{\isacharcomma}{\kern0pt}\ net{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\ t\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkd{\isacharprime}{\kern0pt}{\isacharcomma}{\kern0pt}\ net{\isacharprime}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\ \isanewline
+\ \ \ \ \ \ \ \ \ \ a\ {\isasymin}\ act\ qkd{\isacharunderscore}{\kern0pt}layer{\isachardot}{\kern0pt}ioa{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ pid\ {\isasymin}\ qkdID\ {\isacharbackquote}{\kern0pt}\ {\isacharparenleft}{\kern0pt}{\isasymUnion}{\isacharparenleft}{\kern0pt}bridgeIDs\ {\isacharbackquote}{\kern0pt}\ nodes{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ a\ {\isacharequal}{\kern0pt}\ Receive\ sender\ pid\ msg{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ net{\isacharprime}{\kern0pt}\ {\isacharequal}{\kern0pt}\ rmv{\isacharunderscore}{\kern0pt}msg\ net\ sender\ pid\ msg{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ can{\isacharunderscore}{\kern0pt}send\ net\ sender\ pid\ msg{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ qkd\ {\isacharequal}{\kern0pt}\ qkd{\isacharprime}{\kern0pt}{\isasymrbrakk}\ {\isasymLongrightarrow}\ P\ t{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordTWO{and}\ {\isachardoublequoteopen}{\isasymAnd}apps\ kmes\ bridges\ qkd\ net\ qkd{\isacharprime}{\kern0pt}\ net{\isacharprime}{\kern0pt}\ pid\ gen\ sent\ rcpt\ keyID\ keyVal{\isachardot}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ {\isasymlbrakk}s\ {\isasymmidarrow}a{\isasymmidarrow}System{\isachardot}{\kern0pt}ioa{\isasymrightarrow}\ t{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ s\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkd{\isacharcomma}{\kern0pt}\ net{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\ t\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkd{\isacharprime}{\kern0pt}{\isacharcomma}{\kern0pt}\ net{\isacharprime}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\ \isanewline
+\ \ \ \ \ \ \ \ \ \ a\ {\isasymin}\ act\ qkd{\isacharunderscore}{\kern0pt}layer{\isachardot}{\kern0pt}ioa{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ pid\ {\isasymin}\ qkdID\ {\isacharbackquote}{\kern0pt}\ {\isacharparenleft}{\kern0pt}{\isasymUnion}{\isacharparenleft}{\kern0pt}bridgeIDs\ {\isacharbackquote}{\kern0pt}\ nodes{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ {\isacharparenleft}{\kern0pt}rcpt{\isacharcomma}{\kern0pt}\ keyID{\isacharcomma}{\kern0pt}\ keyVal{\isacharparenright}{\kern0pt}\ {\isasymin}\ gen{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ a\ {\isacharequal}{\kern0pt}\ Send\ pid\ rcpt\ {\isacharparenleft}{\kern0pt}KeyResponse\ keyID\ keyVal{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\ \isanewline
+\ \ \ \ \ \ \ \ \ \ net{\isacharprime}{\kern0pt}\ {\isacharequal}{\kern0pt}\ add{\isacharunderscore}{\kern0pt}msg\ net\ pid\ rcpt\ {\isacharparenleft}{\kern0pt}KeyResponse\ keyID\ keyVal{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ qkd\ \ {\isacharequal}{\kern0pt}\ QKD\ gen\ sent{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ qkd{\isacharprime}{\kern0pt}\ {\isacharequal}{\kern0pt}\ QKD\ {\isacharparenleft}{\kern0pt}gen\ {\isacharminus}{\kern0pt}\ {\isacharbraceleft}{\kern0pt}{\isacharparenleft}{\kern0pt}rcpt{\isacharcomma}{\kern0pt}\ keyID{\isacharcomma}{\kern0pt}\ keyVal{\isacharparenright}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}sent\ {\isasymunion}\ {\isacharbraceleft}{\kern0pt}{\isacharparenleft}{\kern0pt}keyID{\isacharcomma}{\kern0pt}\ keyVal{\isacharparenright}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isasymrbrakk}\ {\isasymLongrightarrow}\ P\ t{\isachardoublequoteclose}\isanewline
+%
+\isamarkupcmt{================ NETWORK ================%
+}\isanewline
+\ \ \ \ \isakeywordTWO{and}\ {\isachardoublequoteopen}{\isasymAnd}apps\ kmes\ bridges\ qkd\ net\ net{\isacharprime}{\kern0pt}\ sender\ rcpt\ msg\ all{\isachardot}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ {\isasymlbrakk}s\ {\isasymmidarrow}a{\isasymmidarrow}System{\isachardot}{\kern0pt}ioa{\isasymrightarrow}\ t{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ s\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkd{\isacharcomma}{\kern0pt}\ net{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\ t\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkd{\isacharcomma}{\kern0pt}\ net{\isacharprime}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ a\ {\isasymin}\ act\ network{\isachardot}{\kern0pt}ioa{\isacharsemicolon}{\kern0pt}\ a\ {\isasymnotin}\ act\ apps{\isachardot}{\kern0pt}ioa{\isacharsemicolon}{\kern0pt}\ a\ {\isasymnotin}\ act\ kmes{\isachardot}{\kern0pt}ioa{\isacharsemicolon}{\kern0pt}\ a\ {\isasymnotin}\ act\ bridges{\isachardot}{\kern0pt}ioa{\isacharsemicolon}{\kern0pt}\ a\ {\isasymnotin}\ act\ qkd{\isacharunderscore}{\kern0pt}layer{\isachardot}{\kern0pt}ioa{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ a\ {\isacharequal}{\kern0pt}\ Receive\ sender\ rcpt\ msg{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ all\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}appID\ {\isacharbackquote}{\kern0pt}\ nodes{\isacharparenright}{\kern0pt}\ {\isasymunion}\ {\isacharparenleft}{\kern0pt}kmeID\ {\isacharbackquote}{\kern0pt}\ nodes{\isacharparenright}{\kern0pt}\ {\isasymunion}\ {\isasymUnion}{\isacharparenleft}{\kern0pt}bridgeIDs\ {\isacharbackquote}{\kern0pt}\ nodes{\isacharparenright}{\kern0pt}\ {\isasymunion}\ qkdID\ {\isacharbackquote}{\kern0pt}\ {\isacharparenleft}{\kern0pt}{\isasymUnion}{\isacharparenleft}{\kern0pt}bridgeIDs\ {\isacharbackquote}{\kern0pt}\ nodes{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ can{\isacharunderscore}{\kern0pt}send\ net\ sender\ rcpt\ msg{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ net{\isacharprime}{\kern0pt}\ {\isacharequal}{\kern0pt}\ rmv{\isacharunderscore}{\kern0pt}msg\ net\ sender\ rcpt\ msg{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ rcpt\ {\isasymnotin}\ all{\isasymrbrakk}\ {\isasymLongrightarrow}\ P\ t{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordTWO{and}\ {\isachardoublequoteopen}{\isasymAnd}apps\ kmes\ bridges\ qkd\ net\ net{\isacharprime}{\kern0pt}\ sender\ rcpt\ msg\ all{\isachardot}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ {\isasymlbrakk}s\ {\isasymmidarrow}a{\isasymmidarrow}System{\isachardot}{\kern0pt}ioa{\isasymrightarrow}\ t{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ s\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkd{\isacharcomma}{\kern0pt}\ net{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\ t\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkd{\isacharcomma}{\kern0pt}\ net{\isacharprime}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ a\ {\isasymin}\ act\ network{\isachardot}{\kern0pt}ioa{\isacharsemicolon}{\kern0pt}\ a\ {\isasymnotin}\ act\ apps{\isachardot}{\kern0pt}ioa{\isacharsemicolon}{\kern0pt}\ a\ {\isasymnotin}\ act\ kmes{\isachardot}{\kern0pt}ioa{\isacharsemicolon}{\kern0pt}\ a\ {\isasymnotin}\ act\ bridges{\isachardot}{\kern0pt}ioa{\isacharsemicolon}{\kern0pt}\ a\ {\isasymnotin}\ act\ qkd{\isacharunderscore}{\kern0pt}layer{\isachardot}{\kern0pt}ioa{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ a\ {\isacharequal}{\kern0pt}\ Send\ sender\ rcpt\ msg{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ all\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}appID\ {\isacharbackquote}{\kern0pt}\ nodes{\isacharparenright}{\kern0pt}\ {\isasymunion}\ {\isacharparenleft}{\kern0pt}kmeID\ {\isacharbackquote}{\kern0pt}\ nodes{\isacharparenright}{\kern0pt}\ {\isasymunion}\ {\isasymUnion}{\isacharparenleft}{\kern0pt}bridgeIDs\ {\isacharbackquote}{\kern0pt}\ nodes{\isacharparenright}{\kern0pt}\ {\isasymunion}\ qkdID\ {\isacharbackquote}{\kern0pt}\ {\isacharparenleft}{\kern0pt}{\isasymUnion}{\isacharparenleft}{\kern0pt}bridgeIDs\ {\isacharbackquote}{\kern0pt}\ nodes{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ sender\ {\isasymnotin}\ all{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ net{\isacharprime}{\kern0pt}\ {\isacharequal}{\kern0pt}\ add{\isacharunderscore}{\kern0pt}msg\ net\ sender\ rcpt\ msg{\isasymrbrakk}\ {\isasymLongrightarrow}\ P\ t{\isachardoublequoteclose}\isanewline
+\ \ \isakeywordTWO{shows}\ {\isachardoublequoteopen}s\ {\isasymmidarrow}a{\isasymmidarrow}System{\isachardot}{\kern0pt}ioa{\isasymrightarrow}\ t\ {\isasymlongrightarrow}\ P\ t{\isachardoublequoteclose}\isanewline
+%
+\isadelimproof
+%
+\endisadelimproof
+%
+\isatagproof
+\isakeywordONE{proof}\isamarkupfalse%
+\isanewline
+\ \ \isakeywordTHREE{assume}\isamarkupfalse%
+\ sat{\isacharunderscore}{\kern0pt}trans{\isacharcolon}{\kern0pt}\ {\isachardoublequoteopen}s\ {\isasymmidarrow}a{\isasymmidarrow}System{\isachardot}{\kern0pt}ioa{\isasymrightarrow}\ t{\isachardoublequoteclose}\isanewline
+\ \ \isakeywordTHREE{obtain}\isamarkupfalse%
+\ apps\ kmes\ bridges\ qkd\ net\ \isakeywordTWO{where}\ s{\isacharunderscore}{\kern0pt}split{\isacharcolon}{\kern0pt}{\isachardoublequoteopen}s\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkd{\isacharcomma}{\kern0pt}\ net{\isacharparenright}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ prod{\isacharunderscore}{\kern0pt}cases{\isadigit{5}}\ \isakeywordONE{by}\isamarkupfalse%
+\ blast\isanewline
+\ \ \isakeywordTHREE{obtain}\isamarkupfalse%
+\ apps{\isacharprime}{\kern0pt}\ kmes{\isacharprime}{\kern0pt}\ bridges{\isacharprime}{\kern0pt}\ qkd{\isacharprime}{\kern0pt}\ net{\isacharprime}{\kern0pt}\ \isakeywordTWO{where}\ t{\isacharunderscore}{\kern0pt}split{\isacharunderscore}{\kern0pt}init{\isacharcolon}{\kern0pt}{\isachardoublequoteopen}t\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharprime}{\kern0pt}{\isacharcomma}{\kern0pt}\ kmes{\isacharprime}{\kern0pt}{\isacharcomma}{\kern0pt}\ bridges{\isacharprime}{\kern0pt}{\isacharcomma}{\kern0pt}\ qkd{\isacharprime}{\kern0pt}{\isacharcomma}{\kern0pt}\ net{\isacharprime}{\kern0pt}{\isacharparenright}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ prod{\isacharunderscore}{\kern0pt}cases{\isadigit{5}}\ \isakeywordONE{by}\isamarkupfalse%
+\ blast\isanewline
+\ \ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}a\ {\isasymin}\ act\ System{\isachardot}{\kern0pt}ioa{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ sat{\isacharunderscore}{\kern0pt}trans\ \isakeywordONE{by}\isamarkupfalse%
+\ {\isacharparenleft}{\kern0pt}meson\ is{\isacharunderscore}{\kern0pt}trans{\isacharunderscore}{\kern0pt}of{\isacharunderscore}{\kern0pt}par\ trans{\isacharunderscore}{\kern0pt}in{\isacharunderscore}{\kern0pt}actions{\isacharparenright}{\kern0pt}\isanewline
+\ \ \isakeywordONE{then}\isamarkupfalse%
+\ \isakeywordONE{consider}\isamarkupfalse%
+\ {\isachardoublequoteopen}a\ {\isasymin}\ act\ apps{\isachardot}{\kern0pt}ioa{\isachardoublequoteclose}\ {\isacharbar}{\kern0pt}\ {\isachardoublequoteopen}a\ {\isasymin}\ act\ kmes{\isachardot}{\kern0pt}ioa{\isachardoublequoteclose}\ {\isacharbar}{\kern0pt}\ {\isachardoublequoteopen}a\ {\isasymin}\ act\ bridges{\isachardot}{\kern0pt}ioa{\isachardoublequoteclose}\ {\isacharbar}{\kern0pt}\ {\isachardoublequoteopen}a\ {\isasymin}\ act\ qkd{\isacharunderscore}{\kern0pt}layer{\isachardot}{\kern0pt}ioa{\isachardoublequoteclose}\ {\isacharbar}{\kern0pt}\ {\isachardoublequoteopen}a\ {\isasymin}\ act\ network{\isachardot}{\kern0pt}ioa\ {\isasymand}\ a\ {\isasymnotin}\ act\ apps{\isachardot}{\kern0pt}ioa\ {\isasymand}\ a\ {\isasymnotin}\ act\ kmes{\isachardot}{\kern0pt}ioa\ {\isasymand}\ a\ {\isasymnotin}\ act\ bridges{\isachardot}{\kern0pt}ioa\ {\isasymand}\ a\ {\isasymnotin}\ act\ qkd{\isacharunderscore}{\kern0pt}layer{\isachardot}{\kern0pt}ioa{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ System{\isacharunderscore}{\kern0pt}trans{\isacharunderscore}{\kern0pt}act{\isacharunderscore}{\kern0pt}elim{\isacharbrackleft}{\kern0pt}OF\ sat{\isacharunderscore}{\kern0pt}trans{\isacharbrackright}{\kern0pt}\ \isakeywordONE{by}\isamarkupfalse%
+\ blast\isanewline
+\ \ \isakeywordONE{then}\isamarkupfalse%
+\ \isakeywordTHREE{show}\isamarkupfalse%
+\ {\isachardoublequoteopen}P\ t{\isachardoublequoteclose}\isanewline
+\ \ \isakeywordONE{proof}\isamarkupfalse%
+{\isacharparenleft}{\kern0pt}cases{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \isakeywordTHREE{case}\isamarkupfalse%
+\ {\isadigit{1}}\isanewline
+\ \ \ \ \isakeywordONE{then}\isamarkupfalse%
+\ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}a\ {\isasymnotin}\ act\ kmes{\isachardot}{\kern0pt}ioa{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ actsDisj{\isacharunderscore}{\kern0pt}app{\isacharunderscore}{\kern0pt}kme\ \isakeywordONE{unfolding}\isamarkupfalse%
+\ actions{\isacharunderscore}{\kern0pt}of{\isacharunderscore}{\kern0pt}set{\isacharunderscore}{\kern0pt}ioa\ \isakeywordONE{by}\isamarkupfalse%
+\ fast\isanewline
+\ \ \ \ \isakeywordONE{moreover}\isamarkupfalse%
+\ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}a\ {\isasymnotin}\ act\ bridges{\isachardot}{\kern0pt}ioa{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ {\isadigit{1}}\ actsDisj{\isacharunderscore}{\kern0pt}app{\isacharunderscore}{\kern0pt}bridge\ \isakeywordONE{unfolding}\isamarkupfalse%
+\ actions{\isacharunderscore}{\kern0pt}of{\isacharunderscore}{\kern0pt}set{\isacharunderscore}{\kern0pt}ioa\ \isakeywordONE{by}\isamarkupfalse%
+\ fast\isanewline
+\ \ \ \ \isakeywordONE{moreover}\isamarkupfalse%
+\ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}a\ {\isasymnotin}\ act\ qkd{\isacharunderscore}{\kern0pt}layer{\isachardot}{\kern0pt}ioa{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ {\isadigit{1}}\ actsDisj{\isacharunderscore}{\kern0pt}app{\isacharunderscore}{\kern0pt}qkd\ \isakeywordONE{unfolding}\isamarkupfalse%
+\ actions{\isacharunderscore}{\kern0pt}of{\isacharunderscore}{\kern0pt}set{\isacharunderscore}{\kern0pt}ioa\ \isakeywordONE{by}\isamarkupfalse%
+\ fast\isanewline
+\ \ \ \ \isakeywordONE{ultimately}\isamarkupfalse%
+\ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}kmes\ {\isacharequal}{\kern0pt}\ kmes{\isacharprime}{\kern0pt}\ {\isasymand}\ bridges\ {\isacharequal}{\kern0pt}\ bridges{\isacharprime}{\kern0pt}\ {\isasymand}\ qkd\ {\isacharequal}{\kern0pt}\ qkd{\isacharprime}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ System{\isacharunderscore}{\kern0pt}trans{\isacharunderscore}{\kern0pt}elim{\isacharbrackleft}{\kern0pt}OF\ sat{\isacharunderscore}{\kern0pt}trans{\isacharbrackright}{\kern0pt}\ s{\isacharunderscore}{\kern0pt}split\ t{\isacharunderscore}{\kern0pt}split{\isacharunderscore}{\kern0pt}init\ \isakeywordONE{by}\isamarkupfalse%
+\ presburger\isanewline
+\ \ \ \ \isakeywordONE{then}\isamarkupfalse%
+\ \isakeywordONE{have}\isamarkupfalse%
+\ t{\isacharunderscore}{\kern0pt}split{\isacharcolon}{\kern0pt}{\isachardoublequoteopen}t\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharprime}{\kern0pt}{\isacharcomma}{\kern0pt}\ kmes{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkd{\isacharcomma}{\kern0pt}\ net{\isacharprime}{\kern0pt}{\isacharparenright}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ t{\isacharunderscore}{\kern0pt}split{\isacharunderscore}{\kern0pt}init\ \isakeywordONE{by}\isamarkupfalse%
+\ meson\isanewline
+\ \ \ \ \isakeywordTHREE{obtain}\isamarkupfalse%
+\ n\ \isakeywordTWO{where}\ A{\isacharcolon}{\kern0pt}\ {\isachardoublequoteopen}n\ {\isasymin}\ nodes{\isachardoublequoteclose}\ \isakeywordTWO{and}\ B{\isacharcolon}{\kern0pt}{\isachardoublequoteopen}a\ {\isasymin}\ act\ {\isacharparenleft}{\kern0pt}app{\isachardot}{\kern0pt}ioa\ n{\isacharparenright}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ {\isadigit{1}}\ \isakeywordONE{unfolding}\isamarkupfalse%
+\ actions{\isacharunderscore}{\kern0pt}of{\isacharunderscore}{\kern0pt}set{\isacharunderscore}{\kern0pt}ioa\ Sigma{\isacharunderscore}{\kern0pt}def\ \isakeywordONE{by}\isamarkupfalse%
+\ fast\isanewline
+\ \ \ \ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}s\ {\isasymmidarrow}a{\isasymmidarrow}System{\isachardot}{\kern0pt}ioa{\isasymrightarrow}\ t\ {\isasymlongrightarrow}\ P\ t{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ assms{\isacharparenleft}{\kern0pt}{\isadigit{1}}{\isacharcomma}{\kern0pt}{\isadigit{2}}{\isacharparenright}{\kern0pt}\ A\ B\ s{\isacharunderscore}{\kern0pt}split\ t{\isacharunderscore}{\kern0pt}split\isanewline
+\ \ \ \ \ \ \isakeywordONE{apply}\isamarkupfalse%
+\ {\isacharparenleft}{\kern0pt}induction\ rule{\isacharcolon}{\kern0pt}\ app{\isacharunderscore}{\kern0pt}invariant{\isacharunderscore}{\kern0pt}step{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ assms{\isacharparenleft}{\kern0pt}{\isadigit{3}}{\isacharparenright}{\kern0pt}{\isacharbrackleft}{\kern0pt}OF\ sat{\isacharunderscore}{\kern0pt}trans\ s{\isacharunderscore}{\kern0pt}split{\isacharbrackright}{\kern0pt}\ t{\isacharunderscore}{\kern0pt}split\ A\ B\ \isakeywordONE{apply}\isamarkupfalse%
+\ blast\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ assms{\isacharparenleft}{\kern0pt}{\isadigit{4}}{\isacharparenright}{\kern0pt}{\isacharbrackleft}{\kern0pt}OF\ sat{\isacharunderscore}{\kern0pt}trans\ s{\isacharunderscore}{\kern0pt}split{\isacharbrackright}{\kern0pt}\ t{\isacharunderscore}{\kern0pt}split\ A\ B\ \isakeywordONE{apply}\isamarkupfalse%
+\ blast\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ assms{\isacharparenleft}{\kern0pt}{\isadigit{5}}{\isacharparenright}{\kern0pt}{\isacharbrackleft}{\kern0pt}OF\ sat{\isacharunderscore}{\kern0pt}trans\ s{\isacharunderscore}{\kern0pt}split{\isacharbrackright}{\kern0pt}\ t{\isacharunderscore}{\kern0pt}split\ A\ B\ \isakeywordONE{apply}\isamarkupfalse%
+\ blast\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ assms{\isacharparenleft}{\kern0pt}{\isadigit{6}}{\isacharparenright}{\kern0pt}{\isacharbrackleft}{\kern0pt}OF\ sat{\isacharunderscore}{\kern0pt}trans\ s{\isacharunderscore}{\kern0pt}split{\isacharbrackright}{\kern0pt}\ t{\isacharunderscore}{\kern0pt}split\ A\ B\ \isakeywordONE{apply}\isamarkupfalse%
+\ blast\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ assms{\isacharparenleft}{\kern0pt}{\isadigit{7}}{\isacharparenright}{\kern0pt}{\isacharbrackleft}{\kern0pt}OF\ sat{\isacharunderscore}{\kern0pt}trans\ s{\isacharunderscore}{\kern0pt}split{\isacharbrackright}{\kern0pt}\ t{\isacharunderscore}{\kern0pt}split\ A\ B\ \isakeywordONE{apply}\isamarkupfalse%
+\ blast\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ assms{\isacharparenleft}{\kern0pt}{\isadigit{8}}{\isacharparenright}{\kern0pt}{\isacharbrackleft}{\kern0pt}OF\ sat{\isacharunderscore}{\kern0pt}trans\ s{\isacharunderscore}{\kern0pt}split{\isacharbrackright}{\kern0pt}\ t{\isacharunderscore}{\kern0pt}split\ A\ B\ \isakeywordONE{by}\isamarkupfalse%
+\ blast\isanewline
+\ \ \ \ \isakeywordONE{then}\isamarkupfalse%
+\ \isakeywordTHREE{show}\isamarkupfalse%
+\ {\isacharquery}{\kern0pt}thesis\ \isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ sat{\isacharunderscore}{\kern0pt}trans\ \isakeywordONE{by}\isamarkupfalse%
+\ meson\isanewline
+\ \ \isakeywordONE{next}\isamarkupfalse%
+\isanewline
+\ \ \ \ \isakeywordTHREE{case}\isamarkupfalse%
+\ {\isadigit{2}}\isanewline
+\ \ \ \ \isakeywordONE{then}\isamarkupfalse%
+\ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}a\ {\isasymnotin}\ act\ apps{\isachardot}{\kern0pt}ioa{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ actsDisj{\isacharunderscore}{\kern0pt}app{\isacharunderscore}{\kern0pt}kme\ \isakeywordONE{unfolding}\isamarkupfalse%
+\ actions{\isacharunderscore}{\kern0pt}of{\isacharunderscore}{\kern0pt}set{\isacharunderscore}{\kern0pt}ioa\ \isakeywordONE{by}\isamarkupfalse%
+\ fast\isanewline
+\ \ \ \ \isakeywordONE{moreover}\isamarkupfalse%
+\ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}a\ {\isasymnotin}\ act\ bridges{\isachardot}{\kern0pt}ioa{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ {\isadigit{2}}\ actsDisj{\isacharunderscore}{\kern0pt}kme{\isacharunderscore}{\kern0pt}bridge\ \isakeywordONE{unfolding}\isamarkupfalse%
+\ actions{\isacharunderscore}{\kern0pt}of{\isacharunderscore}{\kern0pt}set{\isacharunderscore}{\kern0pt}ioa\ \isakeywordONE{by}\isamarkupfalse%
+\ fast\isanewline
+\ \ \ \ \isakeywordONE{moreover}\isamarkupfalse%
+\ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}a\ {\isasymnotin}\ act\ qkd{\isacharunderscore}{\kern0pt}layer{\isachardot}{\kern0pt}ioa{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ {\isadigit{2}}\ actsDisj{\isacharunderscore}{\kern0pt}kme{\isacharunderscore}{\kern0pt}qkd\ \isakeywordONE{unfolding}\isamarkupfalse%
+\ actions{\isacharunderscore}{\kern0pt}of{\isacharunderscore}{\kern0pt}set{\isacharunderscore}{\kern0pt}ioa\ \isakeywordONE{by}\isamarkupfalse%
+\ fast\isanewline
+\ \ \ \ \isakeywordONE{ultimately}\isamarkupfalse%
+\ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}apps\ {\isacharequal}{\kern0pt}\ apps{\isacharprime}{\kern0pt}\ {\isasymand}\ bridges\ {\isacharequal}{\kern0pt}\ bridges{\isacharprime}{\kern0pt}\ {\isasymand}\ qkd\ {\isacharequal}{\kern0pt}\ qkd{\isacharprime}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ System{\isacharunderscore}{\kern0pt}trans{\isacharunderscore}{\kern0pt}elim{\isacharbrackleft}{\kern0pt}OF\ sat{\isacharunderscore}{\kern0pt}trans{\isacharbrackright}{\kern0pt}\ s{\isacharunderscore}{\kern0pt}split\ t{\isacharunderscore}{\kern0pt}split{\isacharunderscore}{\kern0pt}init\ \isakeywordONE{by}\isamarkupfalse%
+\ presburger\isanewline
+\ \ \ \ \isakeywordONE{then}\isamarkupfalse%
+\ \isakeywordONE{have}\isamarkupfalse%
+\ t{\isacharunderscore}{\kern0pt}split{\isacharcolon}{\kern0pt}{\isachardoublequoteopen}t\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharprime}{\kern0pt}{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkd{\isacharcomma}{\kern0pt}\ net{\isacharprime}{\kern0pt}{\isacharparenright}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ t{\isacharunderscore}{\kern0pt}split{\isacharunderscore}{\kern0pt}init\ \isakeywordONE{by}\isamarkupfalse%
+\ meson\isanewline
+\ \ \ \ \isakeywordTHREE{obtain}\isamarkupfalse%
+\ n\ \isakeywordTWO{where}\ A{\isacharcolon}{\kern0pt}\ {\isachardoublequoteopen}n\ {\isasymin}\ nodes{\isachardoublequoteclose}\ \isakeywordTWO{and}\ B{\isacharcolon}{\kern0pt}{\isachardoublequoteopen}a\ {\isasymin}\ act\ {\isacharparenleft}{\kern0pt}kme{\isachardot}{\kern0pt}ioa\ n{\isacharparenright}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ {\isadigit{2}}\ \isakeywordONE{unfolding}\isamarkupfalse%
+\ actions{\isacharunderscore}{\kern0pt}of{\isacharunderscore}{\kern0pt}set{\isacharunderscore}{\kern0pt}ioa\ Sigma{\isacharunderscore}{\kern0pt}def\ \isakeywordONE{by}\isamarkupfalse%
+\ fast\isanewline
+\ \ \ \ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}s\ {\isasymmidarrow}a{\isasymmidarrow}System{\isachardot}{\kern0pt}ioa{\isasymrightarrow}\ t\ {\isasymlongrightarrow}\ P\ t{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ assms{\isacharparenleft}{\kern0pt}{\isadigit{1}}{\isacharcomma}{\kern0pt}{\isadigit{2}}{\isacharparenright}{\kern0pt}\ A\ B\ s{\isacharunderscore}{\kern0pt}split\ t{\isacharunderscore}{\kern0pt}split\isanewline
+\ \ \ \ \ \ \isakeywordONE{apply}\isamarkupfalse%
+\ {\isacharparenleft}{\kern0pt}induction\ rule{\isacharcolon}{\kern0pt}\ kme{\isacharunderscore}{\kern0pt}invariant{\isacharunderscore}{\kern0pt}step{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ assms{\isacharparenleft}{\kern0pt}{\isadigit{9}}{\isacharparenright}{\kern0pt}{\isacharbrackleft}{\kern0pt}OF\ sat{\isacharunderscore}{\kern0pt}trans\ s{\isacharunderscore}{\kern0pt}split{\isacharbrackright}{\kern0pt}\ t{\isacharunderscore}{\kern0pt}split\ A\ B\ \isakeywordONE{apply}\isamarkupfalse%
+\ blast\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ assms{\isacharparenleft}{\kern0pt}{\isadigit{1}}{\isadigit{0}}{\isacharparenright}{\kern0pt}{\isacharbrackleft}{\kern0pt}OF\ sat{\isacharunderscore}{\kern0pt}trans\ s{\isacharunderscore}{\kern0pt}split{\isacharbrackright}{\kern0pt}\ t{\isacharunderscore}{\kern0pt}split\ A\ B\ \isakeywordONE{apply}\isamarkupfalse%
+\ blast\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ assms{\isacharparenleft}{\kern0pt}{\isadigit{1}}{\isadigit{1}}{\isacharparenright}{\kern0pt}{\isacharbrackleft}{\kern0pt}OF\ sat{\isacharunderscore}{\kern0pt}trans\ s{\isacharunderscore}{\kern0pt}split{\isacharbrackright}{\kern0pt}\ t{\isacharunderscore}{\kern0pt}split\ A\ B\ \isakeywordONE{apply}\isamarkupfalse%
+\ blast\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ assms{\isacharparenleft}{\kern0pt}{\isadigit{1}}{\isadigit{2}}{\isacharparenright}{\kern0pt}{\isacharbrackleft}{\kern0pt}OF\ sat{\isacharunderscore}{\kern0pt}trans\ s{\isacharunderscore}{\kern0pt}split{\isacharbrackright}{\kern0pt}\ t{\isacharunderscore}{\kern0pt}split\ A\ B\ \isakeywordONE{apply}\isamarkupfalse%
+\ blast\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ assms{\isacharparenleft}{\kern0pt}{\isadigit{1}}{\isadigit{3}}{\isacharparenright}{\kern0pt}{\isacharbrackleft}{\kern0pt}OF\ sat{\isacharunderscore}{\kern0pt}trans\ s{\isacharunderscore}{\kern0pt}split{\isacharbrackright}{\kern0pt}\ t{\isacharunderscore}{\kern0pt}split\ A\ B\ \isakeywordONE{apply}\isamarkupfalse%
+\ blast\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ assms{\isacharparenleft}{\kern0pt}{\isadigit{1}}{\isadigit{4}}{\isacharparenright}{\kern0pt}{\isacharbrackleft}{\kern0pt}OF\ sat{\isacharunderscore}{\kern0pt}trans\ s{\isacharunderscore}{\kern0pt}split{\isacharbrackright}{\kern0pt}\ t{\isacharunderscore}{\kern0pt}split\ A\ B\ \isakeywordONE{apply}\isamarkupfalse%
+\ blast\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ assms{\isacharparenleft}{\kern0pt}{\isadigit{1}}{\isadigit{5}}{\isacharparenright}{\kern0pt}{\isacharbrackleft}{\kern0pt}OF\ sat{\isacharunderscore}{\kern0pt}trans\ s{\isacharunderscore}{\kern0pt}split{\isacharbrackright}{\kern0pt}\ t{\isacharunderscore}{\kern0pt}split\ A\ B\ \isakeywordONE{apply}\isamarkupfalse%
+\ blast\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ assms{\isacharparenleft}{\kern0pt}{\isadigit{1}}{\isadigit{6}}{\isacharparenright}{\kern0pt}{\isacharbrackleft}{\kern0pt}OF\ sat{\isacharunderscore}{\kern0pt}trans\ s{\isacharunderscore}{\kern0pt}split{\isacharbrackright}{\kern0pt}\ t{\isacharunderscore}{\kern0pt}split\ A\ B\ \isakeywordONE{apply}\isamarkupfalse%
+\ blast\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ assms{\isacharparenleft}{\kern0pt}{\isadigit{1}}{\isadigit{7}}{\isacharparenright}{\kern0pt}{\isacharbrackleft}{\kern0pt}OF\ sat{\isacharunderscore}{\kern0pt}trans\ s{\isacharunderscore}{\kern0pt}split{\isacharbrackright}{\kern0pt}\ t{\isacharunderscore}{\kern0pt}split\ A\ B\ \isakeywordONE{apply}\isamarkupfalse%
+\ blast\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ assms{\isacharparenleft}{\kern0pt}{\isadigit{1}}{\isadigit{8}}{\isacharparenright}{\kern0pt}{\isacharbrackleft}{\kern0pt}OF\ sat{\isacharunderscore}{\kern0pt}trans\ s{\isacharunderscore}{\kern0pt}split{\isacharbrackright}{\kern0pt}\ t{\isacharunderscore}{\kern0pt}split\ A\ B\ \isakeywordONE{apply}\isamarkupfalse%
+\ blast\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ assms{\isacharparenleft}{\kern0pt}{\isadigit{1}}{\isadigit{9}}{\isacharparenright}{\kern0pt}{\isacharbrackleft}{\kern0pt}OF\ sat{\isacharunderscore}{\kern0pt}trans\ s{\isacharunderscore}{\kern0pt}split{\isacharbrackright}{\kern0pt}\ t{\isacharunderscore}{\kern0pt}split\ A\ B\ \isakeywordONE{apply}\isamarkupfalse%
+\ blast\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ assms{\isacharparenleft}{\kern0pt}{\isadigit{2}}{\isadigit{0}}{\isacharparenright}{\kern0pt}{\isacharbrackleft}{\kern0pt}OF\ sat{\isacharunderscore}{\kern0pt}trans\ s{\isacharunderscore}{\kern0pt}split{\isacharbrackright}{\kern0pt}\ t{\isacharunderscore}{\kern0pt}split\ A\ B\ \isakeywordONE{apply}\isamarkupfalse%
+\ blast\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ assms{\isacharparenleft}{\kern0pt}{\isadigit{2}}{\isadigit{1}}{\isacharparenright}{\kern0pt}{\isacharbrackleft}{\kern0pt}OF\ sat{\isacharunderscore}{\kern0pt}trans\ s{\isacharunderscore}{\kern0pt}split{\isacharbrackright}{\kern0pt}\ t{\isacharunderscore}{\kern0pt}split\ A\ B\ \isakeywordONE{apply}\isamarkupfalse%
+\ blast\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ assms{\isacharparenleft}{\kern0pt}{\isadigit{2}}{\isadigit{2}}{\isacharparenright}{\kern0pt}{\isacharbrackleft}{\kern0pt}OF\ sat{\isacharunderscore}{\kern0pt}trans\ s{\isacharunderscore}{\kern0pt}split{\isacharbrackright}{\kern0pt}\ t{\isacharunderscore}{\kern0pt}split\ A\ B\ \isakeywordONE{apply}\isamarkupfalse%
+\ blast\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ assms{\isacharparenleft}{\kern0pt}{\isadigit{2}}{\isadigit{3}}{\isacharparenright}{\kern0pt}{\isacharbrackleft}{\kern0pt}OF\ sat{\isacharunderscore}{\kern0pt}trans\ s{\isacharunderscore}{\kern0pt}split{\isacharbrackright}{\kern0pt}\ t{\isacharunderscore}{\kern0pt}split\ A\ B\ \isakeywordONE{by}\isamarkupfalse%
+\ blast\isanewline
+\ \ \ \ \isakeywordONE{then}\isamarkupfalse%
+\ \isakeywordTHREE{show}\isamarkupfalse%
+\ {\isacharquery}{\kern0pt}thesis\ \isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ sat{\isacharunderscore}{\kern0pt}trans\ \isakeywordONE{by}\isamarkupfalse%
+\ meson\isanewline
+\ \ \isakeywordONE{next}\isamarkupfalse%
+\isanewline
+\ \ \ \ \isakeywordTHREE{case}\isamarkupfalse%
+\ {\isadigit{3}}\isanewline
+\ \ \ \ \isakeywordONE{then}\isamarkupfalse%
+\ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}a\ {\isasymnotin}\ act\ apps{\isachardot}{\kern0pt}ioa{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ actsDisj{\isacharunderscore}{\kern0pt}app{\isacharunderscore}{\kern0pt}bridge\ \isakeywordONE{unfolding}\isamarkupfalse%
+\ actions{\isacharunderscore}{\kern0pt}of{\isacharunderscore}{\kern0pt}set{\isacharunderscore}{\kern0pt}ioa\ \isakeywordONE{by}\isamarkupfalse%
+\ fast\isanewline
+\ \ \ \ \isakeywordONE{moreover}\isamarkupfalse%
+\ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}a\ {\isasymnotin}\ act\ kmes{\isachardot}{\kern0pt}ioa{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ {\isadigit{3}}\ actsDisj{\isacharunderscore}{\kern0pt}kme{\isacharunderscore}{\kern0pt}bridge\ \isakeywordONE{unfolding}\isamarkupfalse%
+\ actions{\isacharunderscore}{\kern0pt}of{\isacharunderscore}{\kern0pt}set{\isacharunderscore}{\kern0pt}ioa\ \isakeywordONE{by}\isamarkupfalse%
+\ fast\isanewline
+\ \ \ \ \isakeywordONE{moreover}\isamarkupfalse%
+\ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}a\ {\isasymnotin}\ act\ qkd{\isacharunderscore}{\kern0pt}layer{\isachardot}{\kern0pt}ioa{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ {\isadigit{3}}\ actsDisj{\isacharunderscore}{\kern0pt}bridge{\isacharunderscore}{\kern0pt}qkd\ \isakeywordONE{unfolding}\isamarkupfalse%
+\ actions{\isacharunderscore}{\kern0pt}of{\isacharunderscore}{\kern0pt}set{\isacharunderscore}{\kern0pt}ioa\ \isakeywordONE{by}\isamarkupfalse%
+\ fast\isanewline
+\ \ \ \ \isakeywordONE{ultimately}\isamarkupfalse%
+\ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}apps\ {\isacharequal}{\kern0pt}\ apps{\isacharprime}{\kern0pt}\ {\isasymand}\ kmes\ {\isacharequal}{\kern0pt}\ kmes{\isacharprime}{\kern0pt}\ {\isasymand}\ qkd\ {\isacharequal}{\kern0pt}\ qkd{\isacharprime}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ System{\isacharunderscore}{\kern0pt}trans{\isacharunderscore}{\kern0pt}elim{\isacharbrackleft}{\kern0pt}OF\ sat{\isacharunderscore}{\kern0pt}trans{\isacharbrackright}{\kern0pt}\ s{\isacharunderscore}{\kern0pt}split\ t{\isacharunderscore}{\kern0pt}split{\isacharunderscore}{\kern0pt}init\ \isakeywordONE{by}\isamarkupfalse%
+\ presburger\isanewline
+\ \ \ \ \isakeywordONE{then}\isamarkupfalse%
+\ \isakeywordONE{have}\isamarkupfalse%
+\ t{\isacharunderscore}{\kern0pt}split{\isacharcolon}{\kern0pt}{\isachardoublequoteopen}t\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharcomma}{\kern0pt}\ bridges{\isacharprime}{\kern0pt}{\isacharcomma}{\kern0pt}\ qkd{\isacharcomma}{\kern0pt}\ net{\isacharprime}{\kern0pt}{\isacharparenright}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ t{\isacharunderscore}{\kern0pt}split{\isacharunderscore}{\kern0pt}init\ \isakeywordONE{by}\isamarkupfalse%
+\ meson\isanewline
+\ \ \ \ \isakeywordTHREE{obtain}\isamarkupfalse%
+\ n\ b\ \isakeywordTWO{where}\ A{\isacharcolon}{\kern0pt}\ {\isachardoublequoteopen}n\ {\isasymin}\ nodes{\isachardoublequoteclose}\ \isakeywordTWO{and}\ B{\isacharcolon}{\kern0pt}\ {\isachardoublequoteopen}b\ {\isasymin}\ bridgeIDs\ n{\isachardoublequoteclose}\ \isakeywordTWO{and}\ C{\isacharcolon}{\kern0pt}{\isachardoublequoteopen}a\ {\isasymin}\ act\ {\isacharparenleft}{\kern0pt}bridge{\isachardot}{\kern0pt}ioa\ b\ n{\isacharparenright}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ {\isadigit{3}}\ \isakeywordONE{unfolding}\isamarkupfalse%
+\ actions{\isacharunderscore}{\kern0pt}of{\isacharunderscore}{\kern0pt}set{\isacharunderscore}{\kern0pt}ioa\ Sigma{\isacharunderscore}{\kern0pt}def\ \isakeywordONE{by}\isamarkupfalse%
+\ fast\isanewline
+\ \ \ \ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}s\ {\isasymmidarrow}a{\isasymmidarrow}System{\isachardot}{\kern0pt}ioa{\isasymrightarrow}\ t\ {\isasymlongrightarrow}\ P\ t{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ assms{\isacharparenleft}{\kern0pt}{\isadigit{1}}{\isacharcomma}{\kern0pt}{\isadigit{2}}{\isacharparenright}{\kern0pt}\ A\ B\ C\ s{\isacharunderscore}{\kern0pt}split\ t{\isacharunderscore}{\kern0pt}split\isanewline
+\ \ \ \ \ \ \isakeywordONE{apply}\isamarkupfalse%
+\ {\isacharparenleft}{\kern0pt}induction\ rule{\isacharcolon}{\kern0pt}\ bridge{\isacharunderscore}{\kern0pt}invariant{\isacharunderscore}{\kern0pt}step{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ assms{\isacharparenleft}{\kern0pt}{\isadigit{2}}{\isadigit{4}}{\isacharparenright}{\kern0pt}{\isacharbrackleft}{\kern0pt}OF\ sat{\isacharunderscore}{\kern0pt}trans\ s{\isacharunderscore}{\kern0pt}split{\isacharbrackright}{\kern0pt}\ t{\isacharunderscore}{\kern0pt}split\ A\ B\ C\ sat{\isacharunderscore}{\kern0pt}trans\ \isakeywordONE{apply}\isamarkupfalse%
+\ blast\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ assms{\isacharparenleft}{\kern0pt}{\isadigit{2}}{\isadigit{5}}{\isacharparenright}{\kern0pt}{\isacharbrackleft}{\kern0pt}OF\ sat{\isacharunderscore}{\kern0pt}trans\ s{\isacharunderscore}{\kern0pt}split{\isacharbrackright}{\kern0pt}\ t{\isacharunderscore}{\kern0pt}split\ A\ B\ C\ sat{\isacharunderscore}{\kern0pt}trans\ \isakeywordONE{apply}\isamarkupfalse%
+\ blast\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ assms{\isacharparenleft}{\kern0pt}{\isadigit{2}}{\isadigit{6}}{\isacharparenright}{\kern0pt}{\isacharbrackleft}{\kern0pt}OF\ sat{\isacharunderscore}{\kern0pt}trans\ s{\isacharunderscore}{\kern0pt}split{\isacharbrackright}{\kern0pt}\ t{\isacharunderscore}{\kern0pt}split\ A\ B\ C\ sat{\isacharunderscore}{\kern0pt}trans\ \isakeywordONE{apply}\isamarkupfalse%
+\ blast\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ assms{\isacharparenleft}{\kern0pt}{\isadigit{2}}{\isadigit{7}}{\isacharparenright}{\kern0pt}{\isacharbrackleft}{\kern0pt}OF\ sat{\isacharunderscore}{\kern0pt}trans\ s{\isacharunderscore}{\kern0pt}split{\isacharbrackright}{\kern0pt}\ t{\isacharunderscore}{\kern0pt}split\ A\ B\ C\ sat{\isacharunderscore}{\kern0pt}trans\ \isakeywordONE{apply}\isamarkupfalse%
+\ blast\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ assms{\isacharparenleft}{\kern0pt}{\isadigit{2}}{\isadigit{8}}{\isacharparenright}{\kern0pt}{\isacharbrackleft}{\kern0pt}OF\ sat{\isacharunderscore}{\kern0pt}trans\ s{\isacharunderscore}{\kern0pt}split{\isacharbrackright}{\kern0pt}\ t{\isacharunderscore}{\kern0pt}split\ A\ B\ C\ sat{\isacharunderscore}{\kern0pt}trans\ \isakeywordONE{apply}\isamarkupfalse%
+\ blast\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ assms{\isacharparenleft}{\kern0pt}{\isadigit{2}}{\isadigit{9}}{\isacharparenright}{\kern0pt}{\isacharbrackleft}{\kern0pt}OF\ sat{\isacharunderscore}{\kern0pt}trans\ s{\isacharunderscore}{\kern0pt}split{\isacharbrackright}{\kern0pt}\ t{\isacharunderscore}{\kern0pt}split\ A\ B\ C\ sat{\isacharunderscore}{\kern0pt}trans\ \isakeywordONE{by}\isamarkupfalse%
+\ blast\isanewline
+\ \ \ \ \isakeywordONE{then}\isamarkupfalse%
+\ \isakeywordTHREE{show}\isamarkupfalse%
+\ {\isacharquery}{\kern0pt}thesis\ \isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ sat{\isacharunderscore}{\kern0pt}trans\ \isakeywordONE{by}\isamarkupfalse%
+\ meson\isanewline
+\ \ \isakeywordONE{next}\isamarkupfalse%
+\isanewline
+\ \ \ \ \isakeywordTHREE{case}\isamarkupfalse%
+\ {\isadigit{4}}\isanewline
+\ \ \ \ \isakeywordONE{then}\isamarkupfalse%
+\ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}a\ {\isasymnotin}\ act\ apps{\isachardot}{\kern0pt}ioa{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ actsDisj{\isacharunderscore}{\kern0pt}app{\isacharunderscore}{\kern0pt}qkd\ \isakeywordONE{unfolding}\isamarkupfalse%
+\ actions{\isacharunderscore}{\kern0pt}of{\isacharunderscore}{\kern0pt}set{\isacharunderscore}{\kern0pt}ioa\ \isakeywordONE{by}\isamarkupfalse%
+\ fast\isanewline
+\ \ \ \ \isakeywordONE{moreover}\isamarkupfalse%
+\ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}a\ {\isasymnotin}\ act\ kmes{\isachardot}{\kern0pt}ioa{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ {\isadigit{4}}\ actsDisj{\isacharunderscore}{\kern0pt}kme{\isacharunderscore}{\kern0pt}qkd\ \isakeywordONE{unfolding}\isamarkupfalse%
+\ actions{\isacharunderscore}{\kern0pt}of{\isacharunderscore}{\kern0pt}set{\isacharunderscore}{\kern0pt}ioa\ \isakeywordONE{by}\isamarkupfalse%
+\ blast\isanewline
+\ \ \ \ \isakeywordONE{moreover}\isamarkupfalse%
+\ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}a\ {\isasymnotin}\ act\ bridges{\isachardot}{\kern0pt}ioa{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ {\isadigit{4}}\ actsDisj{\isacharunderscore}{\kern0pt}bridge{\isacharunderscore}{\kern0pt}qkd\ \isakeywordONE{unfolding}\isamarkupfalse%
+\ actions{\isacharunderscore}{\kern0pt}of{\isacharunderscore}{\kern0pt}set{\isacharunderscore}{\kern0pt}ioa\ \isakeywordONE{by}\isamarkupfalse%
+\ fast\isanewline
+\ \ \ \ \isakeywordONE{ultimately}\isamarkupfalse%
+\ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}apps\ {\isacharequal}{\kern0pt}\ apps{\isacharprime}{\kern0pt}\ {\isasymand}\ kmes\ {\isacharequal}{\kern0pt}\ kmes{\isacharprime}{\kern0pt}\ {\isasymand}\ bridges\ {\isacharequal}{\kern0pt}\ bridges{\isacharprime}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ System{\isacharunderscore}{\kern0pt}trans{\isacharunderscore}{\kern0pt}elim{\isacharbrackleft}{\kern0pt}OF\ sat{\isacharunderscore}{\kern0pt}trans{\isacharbrackright}{\kern0pt}\ s{\isacharunderscore}{\kern0pt}split\ t{\isacharunderscore}{\kern0pt}split{\isacharunderscore}{\kern0pt}init\ \isakeywordONE{by}\isamarkupfalse%
+\ presburger\isanewline
+\ \ \ \ \isakeywordONE{then}\isamarkupfalse%
+\ \isakeywordONE{have}\isamarkupfalse%
+\ t{\isacharunderscore}{\kern0pt}split{\isacharcolon}{\kern0pt}{\isachardoublequoteopen}t\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkd{\isacharprime}{\kern0pt}{\isacharcomma}{\kern0pt}\ net{\isacharprime}{\kern0pt}{\isacharparenright}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ t{\isacharunderscore}{\kern0pt}split{\isacharunderscore}{\kern0pt}init\ \isakeywordONE{by}\isamarkupfalse%
+\ meson\isanewline
+\ \ \ \ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}s\ {\isasymmidarrow}a{\isasymmidarrow}System{\isachardot}{\kern0pt}ioa{\isasymrightarrow}\ t\ {\isasymlongrightarrow}\ P\ t{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ assms{\isacharparenleft}{\kern0pt}{\isadigit{1}}{\isacharcomma}{\kern0pt}{\isadigit{2}}{\isacharparenright}{\kern0pt}\ {\isadigit{4}}\ s{\isacharunderscore}{\kern0pt}split\ t{\isacharunderscore}{\kern0pt}split\isanewline
+\ \ \ \ \ \ \isakeywordONE{apply}\isamarkupfalse%
+\ {\isacharparenleft}{\kern0pt}induction\ rule{\isacharcolon}{\kern0pt}qkd{\isacharunderscore}{\kern0pt}invariant{\isacharunderscore}{\kern0pt}step{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ assms{\isacharparenleft}{\kern0pt}{\isadigit{3}}{\isadigit{0}}{\isacharparenright}{\kern0pt}{\isacharbrackleft}{\kern0pt}OF\ sat{\isacharunderscore}{\kern0pt}trans\ s{\isacharunderscore}{\kern0pt}split{\isacharbrackright}{\kern0pt}\ t{\isacharunderscore}{\kern0pt}split\ {\isadigit{4}}\ \isakeywordONE{apply}\isamarkupfalse%
+\ blast\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ assms{\isacharparenleft}{\kern0pt}{\isadigit{3}}{\isadigit{1}}{\isacharparenright}{\kern0pt}{\isacharbrackleft}{\kern0pt}OF\ sat{\isacharunderscore}{\kern0pt}trans\ s{\isacharunderscore}{\kern0pt}split{\isacharbrackright}{\kern0pt}\ t{\isacharunderscore}{\kern0pt}split\ {\isadigit{4}}\ \isakeywordONE{apply}\isamarkupfalse%
+\ blast\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ assms{\isacharparenleft}{\kern0pt}{\isadigit{3}}{\isadigit{2}}{\isacharparenright}{\kern0pt}{\isacharbrackleft}{\kern0pt}OF\ sat{\isacharunderscore}{\kern0pt}trans\ s{\isacharunderscore}{\kern0pt}split{\isacharbrackright}{\kern0pt}\ t{\isacharunderscore}{\kern0pt}split\ {\isadigit{4}}\ \isakeywordONE{apply}\isamarkupfalse%
+\ blast\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ assms{\isacharparenleft}{\kern0pt}{\isadigit{3}}{\isadigit{3}}{\isacharparenright}{\kern0pt}{\isacharbrackleft}{\kern0pt}OF\ sat{\isacharunderscore}{\kern0pt}trans\ s{\isacharunderscore}{\kern0pt}split{\isacharbrackright}{\kern0pt}\ t{\isacharunderscore}{\kern0pt}split\ {\isadigit{4}}\ \isakeywordONE{by}\isamarkupfalse%
+\ blast\isanewline
+\ \ \ \ \isakeywordONE{then}\isamarkupfalse%
+\ \isakeywordTHREE{show}\isamarkupfalse%
+\ {\isacharquery}{\kern0pt}thesis\ \isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ sat{\isacharunderscore}{\kern0pt}trans\ \isakeywordONE{by}\isamarkupfalse%
+\ meson\isanewline
+\ \ \isakeywordONE{next}\isamarkupfalse%
+\isanewline
+\ \ \ \ \isakeywordTHREE{case}\isamarkupfalse%
+\ {\isadigit{5}}\isanewline
+\ \ \ \ \isakeywordONE{then}\isamarkupfalse%
+\ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}apps\ {\isacharequal}{\kern0pt}\ apps{\isacharprime}{\kern0pt}\ {\isasymand}\ kmes\ {\isacharequal}{\kern0pt}\ kmes{\isacharprime}{\kern0pt}\ {\isasymand}\ bridges\ {\isacharequal}{\kern0pt}\ bridges{\isacharprime}{\kern0pt}\ {\isasymand}\ qkd\ {\isacharequal}{\kern0pt}\ qkd{\isacharprime}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ System{\isacharunderscore}{\kern0pt}trans{\isacharunderscore}{\kern0pt}elim{\isacharbrackleft}{\kern0pt}OF\ sat{\isacharunderscore}{\kern0pt}trans{\isacharbrackright}{\kern0pt}\ s{\isacharunderscore}{\kern0pt}split\ t{\isacharunderscore}{\kern0pt}split{\isacharunderscore}{\kern0pt}init\ \isakeywordONE{by}\isamarkupfalse%
+\ blast\isanewline
+\ \ \ \ \isakeywordONE{then}\isamarkupfalse%
+\ \isakeywordONE{have}\isamarkupfalse%
+\ t{\isacharunderscore}{\kern0pt}split{\isacharcolon}{\kern0pt}{\isachardoublequoteopen}t\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkd{\isacharcomma}{\kern0pt}\ net{\isacharprime}{\kern0pt}{\isacharparenright}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ t{\isacharunderscore}{\kern0pt}split{\isacharunderscore}{\kern0pt}init\ \isakeywordONE{by}\isamarkupfalse%
+\ meson\isanewline
+\ \ \ \ \isakeywordONE{have}\isamarkupfalse%
+\ A{\isacharcolon}{\kern0pt}{\isachardoublequoteopen}a\ {\isasymnotin}\ act\ apps{\isachardot}{\kern0pt}ioa{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ {\isadigit{5}}\ \isakeywordONE{by}\isamarkupfalse%
+\ simp\isanewline
+\ \ \ \ \isakeywordONE{have}\isamarkupfalse%
+\ B{\isacharcolon}{\kern0pt}{\isachardoublequoteopen}a\ {\isasymnotin}\ act\ kmes{\isachardot}{\kern0pt}ioa{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ {\isadigit{5}}\ \isakeywordONE{by}\isamarkupfalse%
+\ simp\isanewline
+\ \ \ \ \isakeywordONE{have}\isamarkupfalse%
+\ C{\isacharcolon}{\kern0pt}{\isachardoublequoteopen}a\ {\isasymnotin}\ act\ bridges{\isachardot}{\kern0pt}ioa{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ {\isadigit{5}}\ \isakeywordONE{by}\isamarkupfalse%
+\ simp\isanewline
+\ \ \ \ \isakeywordONE{have}\isamarkupfalse%
+\ D{\isacharcolon}{\kern0pt}{\isachardoublequoteopen}a\ {\isasymnotin}\ act\ qkd{\isacharunderscore}{\kern0pt}layer{\isachardot}{\kern0pt}ioa{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ {\isadigit{5}}\ \isakeywordONE{by}\isamarkupfalse%
+\ simp\isanewline
+\ \ \ \ \isakeywordONE{have}\isamarkupfalse%
+\ E{\isacharcolon}{\kern0pt}{\isachardoublequoteopen}a\ {\isasymin}\ act\ network{\isachardot}{\kern0pt}ioa{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ {\isadigit{5}}\ \isakeywordONE{by}\isamarkupfalse%
+\ simp\isanewline
+\ \ \ \ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}s\ {\isasymmidarrow}a{\isasymmidarrow}System{\isachardot}{\kern0pt}ioa{\isasymrightarrow}\ t\ {\isasymlongrightarrow}\ P\ t{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ assms{\isacharparenleft}{\kern0pt}{\isadigit{1}}{\isacharcomma}{\kern0pt}{\isadigit{2}}{\isacharparenright}{\kern0pt}\ A\ B\ C\ D\ E\ s{\isacharunderscore}{\kern0pt}split\ t{\isacharunderscore}{\kern0pt}split\isanewline
+\ \ \ \ \ \ \isakeywordONE{apply}\isamarkupfalse%
+\ {\isacharparenleft}{\kern0pt}induction\ rule{\isacharcolon}{\kern0pt}network{\isacharunderscore}{\kern0pt}invariant{\isacharunderscore}{\kern0pt}step{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ assms{\isacharparenleft}{\kern0pt}{\isadigit{3}}{\isadigit{4}}{\isacharparenright}{\kern0pt}{\isacharbrackleft}{\kern0pt}OF\ sat{\isacharunderscore}{\kern0pt}trans\ s{\isacharunderscore}{\kern0pt}split\ {\isacharunderscore}{\kern0pt}\ E\ A\ B\ C\ D{\isacharbrackright}{\kern0pt}\ t{\isacharunderscore}{\kern0pt}split\ \isakeywordONE{apply}\isamarkupfalse%
+\ blast\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ assms{\isacharparenleft}{\kern0pt}{\isadigit{3}}{\isadigit{5}}{\isacharparenright}{\kern0pt}{\isacharbrackleft}{\kern0pt}OF\ sat{\isacharunderscore}{\kern0pt}trans\ s{\isacharunderscore}{\kern0pt}split\ {\isacharunderscore}{\kern0pt}\ E\ A\ B\ C\ D{\isacharbrackright}{\kern0pt}\ t{\isacharunderscore}{\kern0pt}split\ \isakeywordONE{by}\isamarkupfalse%
+\ blast\isanewline
+\ \ \ \ \isakeywordONE{then}\isamarkupfalse%
+\ \isakeywordTHREE{show}\isamarkupfalse%
+\ {\isacharquery}{\kern0pt}thesis\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ sat{\isacharunderscore}{\kern0pt}trans\ \isakeywordONE{by}\isamarkupfalse%
+\ meson\isanewline
+\ \ \isakeywordONE{qed}\isamarkupfalse%
+\isanewline
+\isakeywordONE{qed}\isamarkupfalse%
+%
+\endisatagproof
+{\isafoldproof}%
+%
+\isadelimproof
+\isanewline
+%
+\endisadelimproof
+\isanewline
+\isakeywordTWO{end}\isamarkupfalse%
+\isanewline
+%
+\isadelimtheory
+\isanewline
+%
+\endisadelimtheory
+%
+\isatagtheory
+\isakeywordTWO{end}\isamarkupfalse%
+%
+\endisatagtheory
+{\isafoldtheory}%
+%
+\isadelimtheory
+%
+\endisadelimtheory
+%
+\end{isabellebody}%
+\endinput
+%:%file=~/source/repos/Bachelor/QKD/HOLCF/QKD_System_Helpers.thy%:%
+%:%10=1%:%
+%:%11=1%:%
+%:%12=2%:%
+%:%13=3%:%
+%:%14=4%:%
+%:%15=5%:%
+%:%16=6%:%
+%:%17=7%:%
+%:%22=7%:%
+%:%25=8%:%
+%:%26=9%:%
+%:%27=9%:%
+%:%28=10%:%
+%:%29=11%:%
+%:%30=12%:%
+%:%31=12%:%
+%:%32=13%:%
+%:%33=14%:%
+%:%34=15%:%
+%:%35=16%:%
+%:%36=17%:%
+%:%37=18%:%
+%:%38=19%:%
+%:%39=20%:%
+%:%46=21%:%
+%:%47=21%:%
+%:%48=22%:%
+%:%49=22%:%
+%:%50=23%:%
+%:%51=23%:%
+%:%52=23%:%
+%:%53=24%:%
+%:%54=24%:%
+%:%55=25%:%
+%:%56=25%:%
+%:%57=25%:%
+%:%58=25%:%
+%:%59=26%:%
+%:%60=26%:%
+%:%61=26%:%
+%:%62=27%:%
+%:%63=27%:%
+%:%64=28%:%
+%:%65=28%:%
+%:%66=28%:%
+%:%67=29%:%
+%:%68=29%:%
+%:%69=29%:%
+%:%70=30%:%
+%:%71=30%:%
+%:%72=30%:%
+%:%73=30%:%
+%:%74=31%:%
+%:%75=31%:%
+%:%76=31%:%
+%:%77=32%:%
+%:%78=32%:%
+%:%79=33%:%
+%:%80=33%:%
+%:%81=33%:%
+%:%82=34%:%
+%:%83=34%:%
+%:%84=34%:%
+%:%85=35%:%
+%:%86=35%:%
+%:%87=35%:%
+%:%88=35%:%
+%:%89=36%:%
+%:%90=36%:%
+%:%91=36%:%
+%:%92=37%:%
+%:%93=37%:%
+%:%94=38%:%
+%:%95=38%:%
+%:%96=38%:%
+%:%97=39%:%
+%:%98=39%:%
+%:%99=39%:%
+%:%100=40%:%
+%:%101=40%:%
+%:%102=40%:%
+%:%103=40%:%
+%:%104=41%:%
+%:%105=41%:%
+%:%106=41%:%
+%:%107=42%:%
+%:%108=42%:%
+%:%109=43%:%
+%:%110=43%:%
+%:%111=43%:%
+%:%112=44%:%
+%:%113=44%:%
+%:%114=44%:%
+%:%115=45%:%
+%:%116=45%:%
+%:%117=45%:%
+%:%118=45%:%
+%:%119=46%:%
+%:%120=46%:%
+%:%121=46%:%
+%:%122=47%:%
+%:%123=47%:%
+%:%124=48%:%
+%:%125=48%:%
+%:%126=48%:%
+%:%127=49%:%
+%:%128=49%:%
+%:%129=49%:%
+%:%130=50%:%
+%:%131=50%:%
+%:%132=51%:%
+%:%138=51%:%
+%:%141=52%:%
+%:%142=53%:%
+%:%143=53%:%
+%:%144=54%:%
+%:%145=55%:%
+%:%146=56%:%
+%:%147=57%:%
+%:%148=58%:%
+%:%149=59%:%
+%:%150=60%:%
+%:%151=61%:%
+%:%152=62%:%
+%:%153=63%:%
+%:%154=64%:%
+%:%155=65%:%
+%:%156=66%:%
+%:%157=67%:%
+%:%158=68%:%
+%:%159=69%:%
+%:%160=70%:%
+%:%161=71%:%
+%:%162=72%:%
+%:%163=73%:%
+%:%164=74%:%
+%:%165=75%:%
+%:%166=76%:%
+%:%167=77%:%
+%:%168=78%:%
+%:%169=79%:%
+%:%170=80%:%
+%:%171=81%:%
+%:%172=82%:%
+%:%173=83%:%
+%:%174=84%:%
+%:%175=85%:%
+%:%176=86%:%
+%:%177=87%:%
+%:%178=88%:%
+%:%179=89%:%
+%:%180=90%:%
+%:%181=91%:%
+%:%182=92%:%
+%:%183=93%:%
+%:%184=94%:%
+%:%186=95%:%
+%:%187=95%:%
+%:%188=96%:%
+%:%194=102%:%
+%:%195=103%:%
+%:%203=111%:%
+%:%204=112%:%
+%:%212=120%:%
+%:%213=121%:%
+%:%221=129%:%
+%:%222=130%:%
+%:%228=136%:%
+%:%229=137%:%
+%:%236=144%:%
+%:%238=145%:%
+%:%239=145%:%
+%:%240=146%:%
+%:%250=156%:%
+%:%251=157%:%
+%:%261=167%:%
+%:%262=168%:%
+%:%272=178%:%
+%:%273=179%:%
+%:%283=189%:%
+%:%284=190%:%
+%:%294=200%:%
+%:%295=201%:%
+%:%305=211%:%
+%:%306=212%:%
+%:%318=224%:%
+%:%319=225%:%
+%:%328=234%:%
+%:%329=235%:%
+%:%340=246%:%
+%:%341=247%:%
+%:%354=260%:%
+%:%355=261%:%
+%:%364=270%:%
+%:%365=271%:%
+%:%376=282%:%
+%:%377=283%:%
+%:%387=293%:%
+%:%388=294%:%
+%:%394=300%:%
+%:%395=301%:%
+%:%402=308%:%
+%:%404=309%:%
+%:%405=309%:%
+%:%406=310%:%
+%:%412=316%:%
+%:%413=317%:%
+%:%421=325%:%
+%:%422=326%:%
+%:%430=334%:%
+%:%431=335%:%
+%:%439=343%:%
+%:%440=344%:%
+%:%446=350%:%
+%:%447=351%:%
+%:%454=358%:%
+%:%456=359%:%
+%:%457=359%:%
+%:%458=360%:%
+%:%468=370%:%
+%:%469=371%:%
+%:%479=381%:%
+%:%480=382%:%
+%:%488=390%:%
+%:%489=391%:%
+%:%498=400%:%
+%:%500=401%:%
+%:%501=401%:%
+%:%502=402%:%
+%:%510=410%:%
+%:%511=411%:%
+%:%518=418%:%
+%:%519=419%:%
+%:%526=420%:%
+%:%527=420%:%
+%:%528=421%:%
+%:%529=421%:%
+%:%530=422%:%
+%:%531=422%:%
+%:%532=423%:%
+%:%533=423%:%
+%:%534=423%:%
+%:%535=424%:%
+%:%536=424%:%
+%:%537=425%:%
+%:%538=425%:%
+%:%539=425%:%
+%:%540=426%:%
+%:%541=426%:%
+%:%542=427%:%
+%:%543=427%:%
+%:%544=427%:%
+%:%545=428%:%
+%:%546=428%:%
+%:%547=428%:%
+%:%548=429%:%
+%:%549=429%:%
+%:%550=429%:%
+%:%551=430%:%
+%:%552=430%:%
+%:%553=430%:%
+%:%554=431%:%
+%:%555=431%:%
+%:%556=432%:%
+%:%557=432%:%
+%:%558=433%:%
+%:%559=433%:%
+%:%560=433%:%
+%:%561=434%:%
+%:%562=434%:%
+%:%563=434%:%
+%:%564=434%:%
+%:%565=435%:%
+%:%566=435%:%
+%:%567=435%:%
+%:%568=436%:%
+%:%569=436%:%
+%:%570=436%:%
+%:%571=436%:%
+%:%572=437%:%
+%:%573=437%:%
+%:%574=437%:%
+%:%575=438%:%
+%:%576=438%:%
+%:%577=438%:%
+%:%578=438%:%
+%:%579=439%:%
+%:%580=439%:%
+%:%581=439%:%
+%:%582=440%:%
+%:%583=440%:%
+%:%584=440%:%
+%:%585=441%:%
+%:%586=441%:%
+%:%587=441%:%
+%:%588=442%:%
+%:%589=442%:%
+%:%590=442%:%
+%:%591=443%:%
+%:%592=443%:%
+%:%593=444%:%
+%:%594=444%:%
+%:%595=444%:%
+%:%596=444%:%
+%:%597=445%:%
+%:%598=445%:%
+%:%599=446%:%
+%:%600=446%:%
+%:%601=447%:%
+%:%602=447%:%
+%:%603=448%:%
+%:%604=448%:%
+%:%605=448%:%
+%:%606=449%:%
+%:%607=449%:%
+%:%608=449%:%
+%:%609=450%:%
+%:%610=450%:%
+%:%611=450%:%
+%:%612=451%:%
+%:%613=451%:%
+%:%614=451%:%
+%:%615=452%:%
+%:%616=452%:%
+%:%617=452%:%
+%:%618=453%:%
+%:%619=453%:%
+%:%620=453%:%
+%:%621=454%:%
+%:%622=454%:%
+%:%623=454%:%
+%:%624=455%:%
+%:%625=455%:%
+%:%626=455%:%
+%:%627=456%:%
+%:%628=456%:%
+%:%629=457%:%
+%:%630=457%:%
+%:%631=458%:%
+%:%632=458%:%
+%:%633=458%:%
+%:%634=459%:%
+%:%635=459%:%
+%:%636=459%:%
+%:%637=459%:%
+%:%638=460%:%
+%:%639=460%:%
+%:%640=460%:%
+%:%641=461%:%
+%:%642=461%:%
+%:%643=461%:%
+%:%644=461%:%
+%:%645=462%:%
+%:%646=462%:%
+%:%647=462%:%
+%:%648=463%:%
+%:%649=463%:%
+%:%650=463%:%
+%:%651=463%:%
+%:%652=464%:%
+%:%653=464%:%
+%:%654=464%:%
+%:%655=465%:%
+%:%656=465%:%
+%:%657=465%:%
+%:%658=466%:%
+%:%659=466%:%
+%:%660=466%:%
+%:%661=467%:%
+%:%662=467%:%
+%:%663=467%:%
+%:%664=468%:%
+%:%665=468%:%
+%:%666=469%:%
+%:%667=469%:%
+%:%668=469%:%
+%:%669=469%:%
+%:%670=470%:%
+%:%671=470%:%
+%:%672=471%:%
+%:%673=471%:%
+%:%674=472%:%
+%:%675=472%:%
+%:%676=473%:%
+%:%677=473%:%
+%:%678=473%:%
+%:%679=474%:%
+%:%680=474%:%
+%:%681=474%:%
+%:%682=475%:%
+%:%683=475%:%
+%:%684=475%:%
+%:%685=476%:%
+%:%686=476%:%
+%:%687=476%:%
+%:%688=477%:%
+%:%689=477%:%
+%:%690=477%:%
+%:%691=478%:%
+%:%692=478%:%
+%:%693=478%:%
+%:%694=479%:%
+%:%695=479%:%
+%:%696=479%:%
+%:%697=480%:%
+%:%698=480%:%
+%:%699=480%:%
+%:%700=481%:%
+%:%701=481%:%
+%:%702=481%:%
+%:%703=482%:%
+%:%704=482%:%
+%:%705=482%:%
+%:%706=483%:%
+%:%707=483%:%
+%:%708=483%:%
+%:%709=484%:%
+%:%710=484%:%
+%:%711=484%:%
+%:%712=485%:%
+%:%713=485%:%
+%:%714=485%:%
+%:%715=486%:%
+%:%716=486%:%
+%:%717=486%:%
+%:%718=487%:%
+%:%719=487%:%
+%:%720=487%:%
+%:%721=488%:%
+%:%722=488%:%
+%:%723=488%:%
+%:%724=489%:%
+%:%725=489%:%
+%:%726=489%:%
+%:%727=490%:%
+%:%728=490%:%
+%:%729=491%:%
+%:%730=491%:%
+%:%731=492%:%
+%:%732=492%:%
+%:%733=492%:%
+%:%734=493%:%
+%:%735=493%:%
+%:%736=493%:%
+%:%737=493%:%
+%:%738=494%:%
+%:%739=494%:%
+%:%740=494%:%
+%:%741=495%:%
+%:%742=495%:%
+%:%743=495%:%
+%:%744=495%:%
+%:%745=496%:%
+%:%746=496%:%
+%:%747=496%:%
+%:%748=497%:%
+%:%749=497%:%
+%:%750=497%:%
+%:%751=497%:%
+%:%752=498%:%
+%:%753=498%:%
+%:%754=498%:%
+%:%755=499%:%
+%:%756=499%:%
+%:%757=499%:%
+%:%758=500%:%
+%:%759=500%:%
+%:%760=500%:%
+%:%761=501%:%
+%:%762=501%:%
+%:%763=501%:%
+%:%764=502%:%
+%:%765=502%:%
+%:%766=503%:%
+%:%767=503%:%
+%:%768=503%:%
+%:%769=503%:%
+%:%770=504%:%
+%:%771=504%:%
+%:%772=505%:%
+%:%773=505%:%
+%:%774=506%:%
+%:%775=506%:%
+%:%776=507%:%
+%:%777=507%:%
+%:%778=507%:%
+%:%779=508%:%
+%:%780=508%:%
+%:%781=508%:%
+%:%782=509%:%
+%:%783=509%:%
+%:%784=509%:%
+%:%785=510%:%
+%:%786=510%:%
+%:%787=510%:%
+%:%788=511%:%
+%:%789=511%:%
+%:%790=511%:%
+%:%791=512%:%
+%:%792=512%:%
+%:%793=512%:%
+%:%794=513%:%
+%:%795=513%:%
+%:%796=513%:%
+%:%797=514%:%
+%:%798=514%:%
+%:%799=514%:%
+%:%800=515%:%
+%:%801=515%:%
+%:%802=516%:%
+%:%803=516%:%
+%:%804=517%:%
+%:%805=517%:%
+%:%806=517%:%
+%:%807=518%:%
+%:%808=518%:%
+%:%809=518%:%
+%:%810=518%:%
+%:%811=519%:%
+%:%812=519%:%
+%:%813=519%:%
+%:%814=520%:%
+%:%815=520%:%
+%:%816=520%:%
+%:%817=520%:%
+%:%818=521%:%
+%:%819=521%:%
+%:%820=521%:%
+%:%821=522%:%
+%:%822=522%:%
+%:%823=522%:%
+%:%824=522%:%
+%:%825=523%:%
+%:%826=523%:%
+%:%827=523%:%
+%:%828=524%:%
+%:%829=524%:%
+%:%830=524%:%
+%:%831=525%:%
+%:%832=525%:%
+%:%833=525%:%
+%:%834=526%:%
+%:%835=526%:%
+%:%836=526%:%
+%:%837=527%:%
+%:%838=527%:%
+%:%839=528%:%
+%:%840=528%:%
+%:%841=529%:%
+%:%842=529%:%
+%:%843=530%:%
+%:%844=530%:%
+%:%845=530%:%
+%:%846=531%:%
+%:%847=531%:%
+%:%848=531%:%
+%:%849=532%:%
+%:%850=532%:%
+%:%851=532%:%
+%:%852=533%:%
+%:%853=533%:%
+%:%854=533%:%
+%:%855=534%:%
+%:%856=534%:%
+%:%857=534%:%
+%:%858=535%:%
+%:%859=535%:%
+%:%860=535%:%
+%:%861=536%:%
+%:%862=536%:%
+%:%863=537%:%
+%:%864=537%:%
+%:%865=538%:%
+%:%866=538%:%
+%:%867=538%:%
+%:%868=539%:%
+%:%869=539%:%
+%:%870=539%:%
+%:%871=540%:%
+%:%872=540%:%
+%:%873=540%:%
+%:%874=541%:%
+%:%875=541%:%
+%:%876=541%:%
+%:%877=542%:%
+%:%878=542%:%
+%:%879=543%:%
+%:%880=543%:%
+%:%881=543%:%
+%:%882=544%:%
+%:%883=544%:%
+%:%884=545%:%
+%:%885=545%:%
+%:%886=545%:%
+%:%887=546%:%
+%:%888=546%:%
+%:%889=547%:%
+%:%890=547%:%
+%:%891=547%:%
+%:%892=548%:%
+%:%893=548%:%
+%:%894=549%:%
+%:%895=549%:%
+%:%896=549%:%
+%:%897=550%:%
+%:%898=550%:%
+%:%899=551%:%
+%:%900=551%:%
+%:%901=551%:%
+%:%902=552%:%
+%:%903=552%:%
+%:%904=553%:%
+%:%905=553%:%
+%:%906=554%:%
+%:%907=554%:%
+%:%908=555%:%
+%:%909=555%:%
+%:%910=555%:%
+%:%911=556%:%
+%:%912=556%:%
+%:%913=556%:%
+%:%914=557%:%
+%:%915=557%:%
+%:%916=557%:%
+%:%917=558%:%
+%:%918=558%:%
+%:%919=558%:%
+%:%920=559%:%
+%:%921=559%:%
+%:%922=560%:%
+%:%928=560%:%
+%:%931=561%:%
+%:%932=562%:%
+%:%933=562%:%
+%:%936=563%:%
+%:%941=564%:%

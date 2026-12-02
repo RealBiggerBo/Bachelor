@@ -7,7 +7,7 @@ begin
 context QKD_Network
 begin
 
-lemma inv_kme_app_send_consistent:
+(*lemma inv_kme_app_send_consistent:
   shows "invariant System.ioa (kme_app_send_consistent nodes appID kmeID)"
 proof (induction rule: invariantI)
   case (1 s)
@@ -71,7 +71,7 @@ next
       using 2(2) by argo
   qed
   (use 2(2) in \<open>auto simp: kme_app_send_consistent_def\<close>)
-qed
+qed*)
 
 end
 

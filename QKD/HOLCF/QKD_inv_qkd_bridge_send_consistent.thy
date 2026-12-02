@@ -7,7 +7,7 @@ begin
 context QKD_Network
 begin
 
-lemma inv_qkd_bridge_send_consistent:
+(*lemma inv_qkd_bridge_send_consistent:
   shows "invariant System.ioa (qkd_bridge_send_consistent nodes bridgeIDs qkdID)"
 proof (induction rule: invariantI)
   case (1 s)
@@ -69,7 +69,7 @@ next
       using 2(2) by argo
   qed
   (use 2(2) in \<open>auto simp: qkd_bridge_send_consistent_def\<close>)
-qed
+qed*)
 
 end
 

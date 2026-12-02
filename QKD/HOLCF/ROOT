@@ -1,0 +1,6 @@
+session QKD = HOL +
+  options [document = pdf, document_output = "output"]
+  theories
+    QKD_inv_key_consistent
+  document_files
+    "root.tex"

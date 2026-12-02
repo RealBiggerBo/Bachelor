@@ -63,6 +63,7 @@ definition key_consistent where
       (keyID, keyVal2) \<in> store2
       \<longrightarrow> keyVal1 = keyVal2)\<close>
 
+(*Proofed till here*)
 definition app_key_sent where
   \<open>app_key_sent nodes s \<longleftrightarrow>
     (\<forall>n master oSae kme store msgs keyID keyVal.
@@ -83,18 +84,18 @@ definition kme_app_msg_sent where
     (\<forall>s1 r1 keyID keyVal.
       s1 \<in> kmeID ` nodes \<and>
       r1 \<in> appID ` nodes \<and>
-      network_has_msg (network s) s1 r1 (KeyResponse keyID keyVal)
+      network_has_msg s s1 r1 (KeyResponse keyID keyVal)
       \<longrightarrow> qkd_has_key s keyID keyVal)\<close>
 
 definition kme_app_buffer_sent where
   \<open>kme_app_buffer_sent nodes appID kmeID s \<longleftrightarrow>
-    (\<forall>n state msgs keyID keyVal.
-      n \<in> nodes \<and>
-      kme s n = IoaState state msgs \<and>
-      (kmeID n, appID n, KeyResponse keyID keyVal) \<in> msgs
+    (\<forall>n1 n2 state msgs keyID keyVal.
+      n1 \<in> nodes \<and>
+      n2 \<in> nodes \<and>
+      kme s n1 = IoaState state msgs \<and>
+      (kmeID n1, appID n2, KeyResponse keyID keyVal) \<in> msgs
       \<longrightarrow> qkd_has_key s keyID keyVal)\<close>
 
-(*Proofed till here*)
 definition kme_kme_msg_sent where
   \<open>kme_kme_msg_sent nodes kmeID dec s \<longleftrightarrow>
     (\<forall>s1 r1 encKeyID keyID keyVal' encKeyVal.
