@@ -1,0 +1,151 @@
+\documentclass[12pt,a4paper]{tucarticle2019}
+
+\usepackage[ngerman]{babel}
+\usepackage[backend=biber, sorting=none]{biblatex}
+\addbibresource{Hauptseminar.bib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{ragged2e}
+\usepackage{listings}
+\usepackage{xcolor}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{stmaryrd}
+\usepackage{minted}
+
+
+\DeclareUnicodeCharacter{21D2}{$\Rightarrow$}
+\DeclareUnicodeCharacter{2200}{$\forall$}
+\DeclareUnicodeCharacter{2203}{$\exists$}
+\DeclareUnicodeCharacter{2260}{$\neq$}
+\DeclareUnicodeCharacter{2227}{$\land$}
+\DeclareUnicodeCharacter{27F6}{$\longrightarrow$}
+\DeclareUnicodeCharacter{2208}{$\in$}
+\DeclareUnicodeCharacter{27F7}{$\longleftrightarrow$}
+\DeclareUnicodeCharacter{2228}{$\lor$}
+\DeclareUnicodeCharacter{2209}{$\notin$}
+\DeclareUnicodeCharacter{222A}{$\cup$}
+\DeclareUnicodeCharacter{27E6}{$\llbracket$}
+\DeclareUnicodeCharacter{03BB}{$\lambda$}
+\DeclareUnicodeCharacter{27E7}{$\rrbracket$}
+\DeclareUnicodeCharacter{27F9}{$\Longrightarrow$}
+\DeclareUnicodeCharacter{2218}{$\circ$}
+\DeclareUnicodeCharacter{2500}{\texttt{-}}
+\DeclareUnicodeCharacter{2261}{$\equiv$}
+\DeclareUnicodeCharacter{2225}{$\parallel$}
+\DeclareUnicodeCharacter{22C0}{$\bigwedge$}
+
+\lstset{
+	basicstyle=\ttfamily\small,
+	keywordstyle=\color{blue},
+	commentstyle=\color{gray},
+	stringstyle=\color{green!50!black},
+	numberstyle=\tiny,
+	breaklines=true,
+}
+\lstset{
+	basicstyle=\ttfamily\small,
+	columns=fullflexible,
+	keepspaces=true,
+	breaklines=true,
+	frame=single,
+	framesep=0pt,
+	numbers=left,
+	numberstyle=\tiny,
+	numbersep=3pt,
+	xleftmargin=0pt,
+	xrightmargin=0pt,
+	aboveskip=1pt,
+	belowskip=1pt,
+	showstringspaces=false
+}
+
+\lstdefinelanguage{Isabelle}{
+	keywords={lemma, theorem, proof, assume, show, have, thus, qed, by, definition, fun, where, assumes, and, shows, datatype, if, then, else, case, of, type_synonym, inductive, using, rule, moreover, ultimately, next, obtain, hence},
+	sensitive=true,
+	comment=[l]{--},
+	morecomment=[s]{(*}{*)},
+	mathescape=true,
+	morestring=[b]",        % "..."
+	morestring=[s]{<<}{>>}, % <<...>>
+	stringstyle=\color{green!50!black}
+}
+\lstset{language=Isabelle}
+
+\newcommand{\isabelle}[1]{\mintinline{isabelle}{#1}}
+
+\newcommand{\thy}[3]{
+	\inputminted[
+	fontsize=\small,
+	breaklines,
+	linenos,
+	firstline=#1,
+	lastline=#2
+	]{isabelle}{#3}
+}
+\newcommand{\thyKleppNetw}[2]{
+	\thy{#1}{#2}{Hauptseminar/Kleppmann/Network.thy}
+}
+\newcommand{\thyKleppTupac}[2]{
+	\thy{#1}{#2}{Hauptseminar/Kleppmann/Kleppmann_2PC.thy}
+}
+\newcommand{\thyKleppInv}[2]{
+	\thy{#1}{#2}{Hauptseminar/Kleppmann/Kleppmann_inv_def.thy}
+}
+\newcommand{\thyKleppInvOne}[2]{
+	\thy{#1}{#2}{Hauptseminar/Kleppmann/Kleppmann_inv_1.thy}
+}
+\newcommand{\thyKleppAc}[2]{
+	\thy{#1}{#2}{Hauptseminar/Kleppmann/Kleppmann_ac.thy}
+}
+
+\newcommand{\thyIoaAsig}[2]{
+	\thy{#1}{#2}{Hauptseminar/IOA/HOLCF/Asig.thy}
+}
+\newcommand{\thyIoaAutomata}[2]{
+	\thy{#1}{#2}{Hauptseminar/IOA/HOLCF/Automata.thy}
+}
+\newcommand{\thyIoaTupac}[2]{
+	\thy{#1}{#2}{Hauptseminar/IOA/HOLCF/Automata_2PC.thy}
+}
+\newcommand{\thyIoaInv}[2]{
+	\thy{#1}{#2}{Hauptseminar/IOA/HOLCF/Automata_inv_def.thy}
+}
+\newcommand{\thyIoaInvOne}[2]{
+	\thy{#1}{#2}{Hauptseminar/IOA/HOLCF/Automata_inv_1.thy}
+}
+\newcommand{\thyIoaAc}[2]{
+	\thy{#1}{#2}{Hauptseminar/IOA/HOLCF/Automata_ac.thy}
+}
+
+\author{\\\\Sepp Stage (Matrikelnummer: 791122)\\Technische Universität Chemnitz\\Hauptseminar\\Sommersemester 2026\\Betreuer: M. Sc. Jonas Henschel}
+
+\title{Irgendwas mit ITU und QKD}
+
+\begin{document}
+	\justifying
+	\maketitle
+	\newpage
+	\tableofcontents	
+	\newpage
+	\section{Abstract}
+	
+	\section{Einleitung}
+	
+	\newpage
+	\section{Grundlegende Konstrukte in Isabelle}
+	Isabelle ist ein interaktiver Theorembeweiser zur formalen Verifikation mathematischer Beweise. Ebenfalls können Modelle und Programme spezifiziert werden \cite{kleppmannblog}. Dieses Kapitel führt die notwendigen Isabellekonzepte ein.
+	
+	Funktionen können auf drei verschiedene Weisen definiert werden. Isabelle unterstützt die Lambda Notation
+	
+	\section{Selbstständigkeitserklärung}
+	
+	\section{Erklärung zur Nutzung von KI}
+	
+	\newpage
+	\section{Quellen}
+	\printbibliography
+\end{document}

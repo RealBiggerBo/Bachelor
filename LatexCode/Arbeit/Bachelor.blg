@@ -1,0 +1,9 @@
+[0] Config.pm:328> INFO - This is Biber 2.21
+[0] Config.pm:331> INFO - Logfile is 'Bachelor.blg'
+[122] biber-MSWIN64:342> INFO - === 
+[165] Biber.pm:421> INFO - Reading 'Bachelor.bcf'
+[288] Biber.pm:1002> INFO - Found 1 citekeys in bib section 0
+[305] Biber.pm:4487> INFO - Processing section 0
+[317] Biber.pm:4678> INFO - Looking for bibtex file 'Hauptseminar.bib' for section 0
+[611] Utils.pm:479> ERROR - Cannot find 'Hauptseminar.bib'!
+[611] Biber.pm:137> INFO - ERRORS: 1
