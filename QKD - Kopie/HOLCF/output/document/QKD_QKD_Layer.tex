@@ -1,0 +1,210 @@
+%
+\begin{isabellebody}%
+\setisabellecontext{QKD{\isacharunderscore}{\kern0pt}QKD{\isacharunderscore}{\kern0pt}Layer}%
+%
+\isadelimtheory
+%
+\endisadelimtheory
+%
+\isatagtheory
+\isakeywordONE{theory}\isamarkupfalse%
+\ QKD{\isacharunderscore}{\kern0pt}QKD{\isacharunderscore}{\kern0pt}Layer\isanewline
+\ \ \isakeywordTWO{imports}\ Automata{\isacharunderscore}{\kern0pt}IOA\ QKD{\isacharunderscore}{\kern0pt}Datatypes\isanewline
+\isakeywordTWO{begin}%
+\endisatagtheory
+{\isafoldtheory}%
+%
+\isadelimtheory
+\isanewline
+%
+\endisadelimtheory
+\isanewline
+\isakeywordONE{inductive}\isamarkupfalse%
+\ qkd{\isacharunderscore}{\kern0pt}layer{\isacharunderscore}{\kern0pt}step\ {\isacharcolon}{\kern0pt}{\isacharcolon}{\kern0pt}\ {\isachardoublequoteopen}{\isacharparenleft}{\kern0pt}{\isacharprime}{\kern0pt}keyID{\isacharcomma}{\kern0pt}\ {\isacharprime}{\kern0pt}keyVal{\isacharcomma}{\kern0pt}\ {\isacharprime}{\kern0pt}proc{\isacharparenright}{\kern0pt}\ qkd{\isacharunderscore}{\kern0pt}layer{\isacharunderscore}{\kern0pt}state\ {\isasymRightarrow}\ {\isacharparenleft}{\kern0pt}{\isacharprime}{\kern0pt}proc{\isacharcomma}{\kern0pt}\ {\isacharparenleft}{\kern0pt}{\isacharprime}{\kern0pt}keyID{\isacharcomma}{\kern0pt}\ {\isacharprime}{\kern0pt}keyVal{\isacharcomma}{\kern0pt}\ {\isacharprime}{\kern0pt}proc{\isacharparenright}{\kern0pt}\ msg{\isacharparenright}{\kern0pt}\ action\ {\isasymRightarrow}\ {\isacharparenleft}{\kern0pt}{\isacharprime}{\kern0pt}keyID{\isacharcomma}{\kern0pt}\ {\isacharprime}{\kern0pt}keyVal{\isacharcomma}{\kern0pt}\ {\isacharprime}{\kern0pt}proc{\isacharparenright}{\kern0pt}\ qkd{\isacharunderscore}{\kern0pt}layer{\isacharunderscore}{\kern0pt}state\ {\isasymRightarrow}\ bool{\isachardoublequoteclose}\ \isakeywordTWO{where}\isanewline
+\ \ GetKey{\isacharunderscore}{\kern0pt}Gen{\isacharcolon}{\kern0pt}\isanewline
+\ \ {\isacartoucheopen}keyID\ {\isasymnotin}\ fst\ {\isacharbackquote}{\kern0pt}\ {\isacharparenleft}{\kern0pt}{\isacharparenleft}{\kern0pt}snd\ {\isacharbackquote}{\kern0pt}\ gen{\isacharparenright}{\kern0pt}\ {\isasymunion}\ sent{\isacharparenright}{\kern0pt}\ {\isasymLongrightarrow}\isanewline
+\ \ \ qkd{\isacharunderscore}{\kern0pt}layer{\isacharunderscore}{\kern0pt}step\ {\isacharparenleft}{\kern0pt}QKD\ gen\ sent{\isacharparenright}{\kern0pt}\ \isanewline
+\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ {\isacharparenleft}{\kern0pt}Receive\ sender\ rcpt\ {\isacharparenleft}{\kern0pt}GetKey\ rcpt\ target{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ {\isacharparenleft}{\kern0pt}QKD\ {\isacharparenleft}{\kern0pt}gen\ {\isasymunion}\ {\isacharbraceleft}{\kern0pt}{\isacharparenleft}{\kern0pt}sender{\isacharcomma}{\kern0pt}\ keyID{\isacharcomma}{\kern0pt}\ keyVal{\isacharparenright}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacharparenright}{\kern0pt}\ sent{\isacharparenright}{\kern0pt}{\isacartoucheclose}\ {\isacharbar}{\kern0pt}\isanewline
+\ \ GetKeyWithID{\isacharunderscore}{\kern0pt}Reserve{\isacharcolon}{\kern0pt}\ \isanewline
+\ \ {\isacartoucheopen}{\isacharparenleft}{\kern0pt}keyID{\isacharcomma}{\kern0pt}\ keyVal{\isacharparenright}{\kern0pt}\ {\isasymin}\ sent\ {\isasymLongrightarrow}\isanewline
+\ \ \ qkd{\isacharunderscore}{\kern0pt}layer{\isacharunderscore}{\kern0pt}step\ {\isacharparenleft}{\kern0pt}QKD\ gen\ sent{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ {\isacharparenleft}{\kern0pt}Receive\ sender\ rcpt\ {\isacharparenleft}{\kern0pt}GetKeyWithID\ rcpt\ target\ keyID{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ {\isacharparenleft}{\kern0pt}QKD\ {\isacharparenleft}{\kern0pt}gen\ {\isasymunion}\ {\isacharbraceleft}{\kern0pt}{\isacharparenleft}{\kern0pt}sender{\isacharcomma}{\kern0pt}\ keyID{\isacharcomma}{\kern0pt}\ keyVal{\isacharparenright}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}sent\ {\isacharminus}{\kern0pt}\ {\isacharbraceleft}{\kern0pt}{\isacharparenleft}{\kern0pt}keyID{\isacharcomma}{\kern0pt}\ keyVal{\isacharparenright}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacartoucheclose}\ {\isacharbar}{\kern0pt}\isanewline
+\ \ Send{\isacharcolon}{\kern0pt}\isanewline
+\ \ {\isacartoucheopen}{\isacharparenleft}{\kern0pt}rcpt{\isacharcomma}{\kern0pt}\ keyID{\isacharcomma}{\kern0pt}\ keyVal{\isacharparenright}{\kern0pt}\ {\isasymin}\ gen\ {\isasymLongrightarrow}\ \isanewline
+\ \ \ qkd{\isacharunderscore}{\kern0pt}layer{\isacharunderscore}{\kern0pt}step\ {\isacharparenleft}{\kern0pt}QKD\ gen\ sent{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ {\isacharparenleft}{\kern0pt}Send\ sender\ rcpt\ {\isacharparenleft}{\kern0pt}KeyResponse\ keyID\ keyVal{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ {\isacharparenleft}{\kern0pt}QKD\ {\isacharparenleft}{\kern0pt}gen\ {\isacharminus}{\kern0pt}\ {\isacharbraceleft}{\kern0pt}{\isacharparenleft}{\kern0pt}rcpt{\isacharcomma}{\kern0pt}\ keyID{\isacharcomma}{\kern0pt}\ keyVal{\isacharparenright}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}sent\ {\isasymunion}\ {\isacharbraceleft}{\kern0pt}{\isacharparenleft}{\kern0pt}keyID{\isacharcomma}{\kern0pt}\ keyVal{\isacharparenright}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacartoucheclose}\isanewline
+\isanewline
+\isakeywordONE{locale}\isamarkupfalse%
+\ QKD{\isacharunderscore}{\kern0pt}Layer{\isacharunderscore}{\kern0pt}locale\ {\isacharequal}{\kern0pt}\isanewline
+\ \ \isakeywordTWO{fixes}\ qkdIDs\ {\isacharcolon}{\kern0pt}{\isacharcolon}{\kern0pt}\ {\isachardoublequoteopen}{\isacharprime}{\kern0pt}proc\ set{\isachardoublequoteclose}\isanewline
+\isakeywordTWO{begin}\isanewline
+\isanewline
+\isakeywordONE{definition}\isamarkupfalse%
+\ asig{\isacharcolon}{\kern0pt}\isanewline
+\ \ {\isacartoucheopen}asig\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}{\isacharbraceleft}{\kern0pt}Receive\ sender\ qkd\ msg\ {\isacharbar}{\kern0pt}\ sender\ qkd\ msg{\isachardot}{\kern0pt}\ qkd\ {\isasymin}\ qkdIDs{\isacharbraceright}{\kern0pt}{\isacharcomma}{\kern0pt}\ \isanewline
+\ \ \ \ \ \ \ \ \ \ \ {\isacharbraceleft}{\kern0pt}Send\ qkd\ rcpt\ msg\ {\isacharbar}{\kern0pt}\ qkd\ rcpt\ msg{\isachardot}{\kern0pt}\ qkd\ {\isasymin}\ qkdIDs{\isacharbraceright}{\kern0pt}{\isacharcomma}{\kern0pt}\ \isanewline
+\ \ \ \ \ \ \ \ \ \ \ {\isacharbraceleft}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacartoucheclose}\isanewline
+\isanewline
+\isakeywordONE{definition}\isamarkupfalse%
+\ layer{\isacharunderscore}{\kern0pt}trans{\isacharcolon}{\kern0pt}\isanewline
+\ \ {\isacartoucheopen}layer{\isacharunderscore}{\kern0pt}trans\ {\isacharequal}{\kern0pt}\ \isanewline
+\ \ \ \ {\isacharbraceleft}{\kern0pt}{\isacharparenleft}{\kern0pt}s{\isacharcomma}{\kern0pt}\ a{\isacharcomma}{\kern0pt}\ s{\isacharprime}{\kern0pt}{\isacharparenright}{\kern0pt}\ {\isacharbar}{\kern0pt}\ s\ a\ s{\isacharprime}{\kern0pt}{\isachardot}{\kern0pt}\ qkd{\isacharunderscore}{\kern0pt}layer{\isacharunderscore}{\kern0pt}step\ s\ a\ s{\isacharprime}{\kern0pt}\ {\isasymand}\ a\ {\isasymin}\ {\isacharbraceleft}{\kern0pt}Receive\ sender\ qkd\ msg\ {\isacharbar}{\kern0pt}\ sender\ qkd\ msg{\isachardot}{\kern0pt}\ qkd\ {\isasymin}\ qkdIDs{\isacharbraceright}{\kern0pt}{\isacharbraceright}{\kern0pt}\isanewline
+\ \ {\isasymunion}\ {\isacharbraceleft}{\kern0pt}{\isacharparenleft}{\kern0pt}s{\isacharcomma}{\kern0pt}\ a{\isacharcomma}{\kern0pt}\ s{\isacharprime}{\kern0pt}{\isacharparenright}{\kern0pt}\ {\isacharbar}{\kern0pt}\ s\ a\ s{\isacharprime}{\kern0pt}{\isachardot}{\kern0pt}\ qkd{\isacharunderscore}{\kern0pt}layer{\isacharunderscore}{\kern0pt}step\ s\ a\ s{\isacharprime}{\kern0pt}\ {\isasymand}\ a\ {\isasymin}\ {\isacharbraceleft}{\kern0pt}Send\ qkd\ rcpt\ msg\ {\isacharbar}{\kern0pt}\ qkd\ rcpt\ msg{\isachardot}{\kern0pt}\ qkd\ {\isasymin}\ qkdIDs{\isacharbraceright}{\kern0pt}{\isacharbraceright}{\kern0pt}\isanewline
+\ \ {\isasymunion}\ {\isacharbraceleft}{\kern0pt}{\isacharparenleft}{\kern0pt}s{\isacharcomma}{\kern0pt}\ a{\isacharcomma}{\kern0pt}\ s{\isacharparenright}{\kern0pt}\ {\isacharbar}{\kern0pt}\ s\ a{\isachardot}{\kern0pt}\ {\isacharparenleft}{\kern0pt}{\isasymforall}s{\isacharprime}{\kern0pt}{\isachardot}{\kern0pt}\ {\isasymnot}qkd{\isacharunderscore}{\kern0pt}layer{\isacharunderscore}{\kern0pt}step\ s\ a\ s{\isacharprime}{\kern0pt}{\isacharparenright}{\kern0pt}\ {\isasymand}\ a\ {\isasymin}\ {\isacharbraceleft}{\kern0pt}Receive\ sender\ qkd\ msg\ {\isacharbar}{\kern0pt}\ sender\ qkd\ msg{\isachardot}{\kern0pt}\ qkd\ {\isasymin}\ qkdIDs{\isacharbraceright}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacartoucheclose}\isanewline
+\isanewline
+\isakeywordONE{sublocale}\isamarkupfalse%
+\ IOA\isanewline
+\ \ {\isachardoublequoteopen}{\isacharparenleft}{\kern0pt}asig{\isacharcomma}{\kern0pt}\ {\isacharbraceleft}{\kern0pt}QKD\ {\isacharbraceleft}{\kern0pt}{\isacharbraceright}{\kern0pt}\ {\isacharbraceleft}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacharcomma}{\kern0pt}\ layer{\isacharunderscore}{\kern0pt}trans{\isacharcomma}{\kern0pt}\ {\isacharbraceleft}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacharcomma}{\kern0pt}\ {\isacharbraceleft}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isachardoublequoteclose}\isanewline
+%
+\isadelimproof
+%
+\endisadelimproof
+%
+\isatagproof
+\isakeywordONE{proof}\isamarkupfalse%
+\isanewline
+\ \ \isakeywordTHREE{show}\isamarkupfalse%
+\ {\isachardoublequoteopen}is{\isacharunderscore}{\kern0pt}asig{\isacharunderscore}{\kern0pt}of\ {\isacharparenleft}{\kern0pt}asig{\isacharcomma}{\kern0pt}\ {\isacharbraceleft}{\kern0pt}QKD\ {\isacharbraceleft}{\kern0pt}{\isacharbraceright}{\kern0pt}\ {\isacharbraceleft}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacharcomma}{\kern0pt}\ layer{\isacharunderscore}{\kern0pt}trans{\isacharcomma}{\kern0pt}\ {\isacharbraceleft}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacharcomma}{\kern0pt}\ {\isacharbraceleft}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordONE{unfolding}\isamarkupfalse%
+\ is{\isacharunderscore}{\kern0pt}asig{\isacharunderscore}{\kern0pt}of{\isacharunderscore}{\kern0pt}def\ asig{\isacharunderscore}{\kern0pt}of{\isacharunderscore}{\kern0pt}def\ \isakeywordONE{apply}\isamarkupfalse%
+\ simp\isanewline
+\ \ \ \ \isakeywordONE{unfolding}\isamarkupfalse%
+\ is{\isacharunderscore}{\kern0pt}asig{\isacharunderscore}{\kern0pt}def\ asig\ asig{\isacharunderscore}{\kern0pt}projections\ \isakeywordONE{by}\isamarkupfalse%
+\ auto\isanewline
+\ \ \isakeywordTHREE{show}\isamarkupfalse%
+\ {\isachardoublequoteopen}is{\isacharunderscore}{\kern0pt}starts{\isacharunderscore}{\kern0pt}of\ {\isacharparenleft}{\kern0pt}asig{\isacharcomma}{\kern0pt}\ {\isacharbraceleft}{\kern0pt}QKD\ {\isacharbraceleft}{\kern0pt}{\isacharbraceright}{\kern0pt}\ {\isacharbraceleft}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacharcomma}{\kern0pt}\ layer{\isacharunderscore}{\kern0pt}trans{\isacharcomma}{\kern0pt}\ {\isacharbraceleft}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacharcomma}{\kern0pt}\ {\isacharbraceleft}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordONE{unfolding}\isamarkupfalse%
+\ is{\isacharunderscore}{\kern0pt}starts{\isacharunderscore}{\kern0pt}of{\isacharunderscore}{\kern0pt}def\ starts{\isacharunderscore}{\kern0pt}of{\isacharunderscore}{\kern0pt}def\ \isakeywordONE{by}\isamarkupfalse%
+\ simp\isanewline
+\ \ \isakeywordTHREE{show}\isamarkupfalse%
+\ {\isachardoublequoteopen}is{\isacharunderscore}{\kern0pt}trans{\isacharunderscore}{\kern0pt}of\ {\isacharparenleft}{\kern0pt}asig{\isacharcomma}{\kern0pt}\ {\isacharbraceleft}{\kern0pt}QKD\ {\isacharbraceleft}{\kern0pt}{\isacharbraceright}{\kern0pt}\ {\isacharbraceleft}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacharcomma}{\kern0pt}\ layer{\isacharunderscore}{\kern0pt}trans{\isacharcomma}{\kern0pt}\ {\isacharbraceleft}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacharcomma}{\kern0pt}\ {\isacharbraceleft}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordONE{unfolding}\isamarkupfalse%
+\ is{\isacharunderscore}{\kern0pt}trans{\isacharunderscore}{\kern0pt}of{\isacharunderscore}{\kern0pt}def\isanewline
+\ \ \ \ \isakeywordONE{unfolding}\isamarkupfalse%
+\ is{\isacharunderscore}{\kern0pt}trans{\isacharunderscore}{\kern0pt}of{\isacharunderscore}{\kern0pt}def\ trans{\isacharunderscore}{\kern0pt}of{\isacharunderscore}{\kern0pt}def\ layer{\isacharunderscore}{\kern0pt}trans\ \isakeywordONE{apply}\isamarkupfalse%
+\ simp\isanewline
+\ \ \ \ \isakeywordONE{unfolding}\isamarkupfalse%
+\ actions{\isacharunderscore}{\kern0pt}def\ asig{\isacharunderscore}{\kern0pt}projections\ asig{\isacharunderscore}{\kern0pt}of{\isacharunderscore}{\kern0pt}def\ asig\ \isakeywordONE{by}\isamarkupfalse%
+\ auto\isanewline
+\ \ \isakeywordTHREE{show}\isamarkupfalse%
+\ {\isachardoublequoteopen}input{\isacharunderscore}{\kern0pt}enabled\ {\isacharparenleft}{\kern0pt}asig{\isacharcomma}{\kern0pt}\ {\isacharbraceleft}{\kern0pt}QKD\ {\isacharbraceleft}{\kern0pt}{\isacharbraceright}{\kern0pt}\ {\isacharbraceleft}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacharcomma}{\kern0pt}\ layer{\isacharunderscore}{\kern0pt}trans{\isacharcomma}{\kern0pt}\ {\isacharbraceleft}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacharcomma}{\kern0pt}\ {\isacharbraceleft}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordONE{unfolding}\isamarkupfalse%
+\ input{\isacharunderscore}{\kern0pt}enabled{\isacharunderscore}{\kern0pt}def\ asig{\isacharunderscore}{\kern0pt}inputs{\isacharunderscore}{\kern0pt}def\ asig{\isacharunderscore}{\kern0pt}of{\isacharunderscore}{\kern0pt}def\ asig\ \isakeywordONE{apply}\isamarkupfalse%
+\ auto\isanewline
+\ \ \ \ \isakeywordONE{unfolding}\isamarkupfalse%
+\ trans{\isacharunderscore}{\kern0pt}of{\isacharunderscore}{\kern0pt}def\ layer{\isacharunderscore}{\kern0pt}trans\ \isakeywordONE{apply}\isamarkupfalse%
+\ simp\ \isanewline
+\ \ \ \ \isakeywordONE{by}\isamarkupfalse%
+\ auto\isanewline
+\isakeywordONE{qed}\isamarkupfalse%
+%
+\endisatagproof
+{\isafoldproof}%
+%
+\isadelimproof
+\isanewline
+%
+\endisadelimproof
+\isanewline
+\isakeywordTWO{end}\isamarkupfalse%
+\isanewline
+%
+\isadelimtheory
+\isanewline
+%
+\endisadelimtheory
+%
+\isatagtheory
+\isakeywordTWO{end}\isamarkupfalse%
+%
+\endisatagtheory
+{\isafoldtheory}%
+%
+\isadelimtheory
+%
+\endisadelimtheory
+%
+\end{isabellebody}%
+\endinput
+%:%file=~/source/repos/Bachelor/QKD/HOLCF/QKD_QKD_Layer.thy%:%
+%:%10=1%:%
+%:%11=1%:%
+%:%12=2%:%
+%:%13=3%:%
+%:%18=3%:%
+%:%21=4%:%
+%:%22=5%:%
+%:%23=5%:%
+%:%24=6%:%
+%:%25=7%:%
+%:%28=10%:%
+%:%29=11%:%
+%:%30=12%:%
+%:%33=15%:%
+%:%34=16%:%
+%:%35=17%:%
+%:%38=20%:%
+%:%39=21%:%
+%:%40=22%:%
+%:%41=22%:%
+%:%42=23%:%
+%:%43=24%:%
+%:%44=25%:%
+%:%45=26%:%
+%:%46=26%:%
+%:%47=27%:%
+%:%49=29%:%
+%:%50=30%:%
+%:%51=31%:%
+%:%52=31%:%
+%:%53=32%:%
+%:%56=35%:%
+%:%57=36%:%
+%:%58=37%:%
+%:%59=37%:%
+%:%60=38%:%
+%:%67=39%:%
+%:%68=39%:%
+%:%69=40%:%
+%:%70=40%:%
+%:%71=41%:%
+%:%72=41%:%
+%:%73=41%:%
+%:%74=42%:%
+%:%75=42%:%
+%:%76=42%:%
+%:%77=43%:%
+%:%78=43%:%
+%:%79=44%:%
+%:%80=44%:%
+%:%81=44%:%
+%:%82=45%:%
+%:%83=45%:%
+%:%84=46%:%
+%:%85=46%:%
+%:%86=47%:%
+%:%87=47%:%
+%:%88=47%:%
+%:%89=48%:%
+%:%90=48%:%
+%:%91=48%:%
+%:%92=49%:%
+%:%93=49%:%
+%:%94=50%:%
+%:%95=50%:%
+%:%96=50%:%
+%:%97=51%:%
+%:%98=51%:%
+%:%99=51%:%
+%:%100=52%:%
+%:%101=52%:%
+%:%102=53%:%
+%:%108=53%:%
+%:%111=54%:%
+%:%112=55%:%
+%:%113=55%:%
+%:%116=56%:%
+%:%121=57%:%

@@ -1,0 +1,113 @@
+%
+\begin{isabellebody}%
+\setisabellecontext{Automata{\isacharunderscore}{\kern0pt}IOA}%
+%
+\isadelimtheory
+%
+\endisadelimtheory
+%
+\isatagtheory
+\isakeywordONE{theory}\isamarkupfalse%
+\ Automata{\isacharunderscore}{\kern0pt}IOA\isanewline
+\ \ \isakeywordTWO{imports}\ Automata\isanewline
+\isakeywordTWO{begin}%
+\endisatagtheory
+{\isafoldtheory}%
+%
+\isadelimtheory
+\isanewline
+%
+\endisadelimtheory
+\isanewline
+\isakeywordONE{locale}\isamarkupfalse%
+\ IOA\ {\isacharequal}{\kern0pt}\isanewline
+\ \ \isakeywordTWO{fixes}\ ioa{\isacharprime}{\kern0pt}\ {\isacharcolon}{\kern0pt}{\isacharcolon}{\kern0pt}\ {\isachardoublequoteopen}{\isacharparenleft}{\kern0pt}{\isacharprime}{\kern0pt}a{\isacharcomma}{\kern0pt}\ {\isacharprime}{\kern0pt}s{\isacharparenright}{\kern0pt}\ ioa{\isachardoublequoteclose}\isanewline
+\ \ \isakeywordTWO{assumes}\ is{\isacharunderscore}{\kern0pt}asig{\isacharunderscore}{\kern0pt}of{\isacharcolon}{\kern0pt}\ {\isachardoublequoteopen}is{\isacharunderscore}{\kern0pt}asig{\isacharunderscore}{\kern0pt}of\ ioa{\isacharprime}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordTWO{and}\ is{\isacharunderscore}{\kern0pt}starts{\isacharunderscore}{\kern0pt}of{\isacharcolon}{\kern0pt}\ {\isachardoublequoteopen}is{\isacharunderscore}{\kern0pt}starts{\isacharunderscore}{\kern0pt}of\ ioa{\isacharprime}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordTWO{and}\ is{\isacharunderscore}{\kern0pt}trans{\isacharunderscore}{\kern0pt}of{\isacharcolon}{\kern0pt}\ {\isachardoublequoteopen}is{\isacharunderscore}{\kern0pt}trans{\isacharunderscore}{\kern0pt}of\ ioa{\isacharprime}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordTWO{and}\ input{\isacharunderscore}{\kern0pt}enabled{\isacharcolon}{\kern0pt}\ {\isachardoublequoteopen}input{\isacharunderscore}{\kern0pt}enabled\ ioa{\isacharprime}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\isakeywordTWO{begin}\isanewline
+\isanewline
+\isanewline
+\isanewline
+\isakeywordONE{abbreviation}\isamarkupfalse%
+\ ioa\ \isakeywordTWO{where}\isanewline
+\ \ {\isacartoucheopen}ioa\ {\isasymequiv}\ ioa{\isacharprime}{\kern0pt}{\isacartoucheclose}\isanewline
+\isanewline
+\isakeywordONE{lemma}\isamarkupfalse%
+\ is{\isacharunderscore}{\kern0pt}ioa{\isacharcolon}{\kern0pt}\ {\isachardoublequoteopen}Automata{\isachardot}{\kern0pt}IOA\ ioa{\isacharprime}{\kern0pt}{\isachardoublequoteclose}\isanewline
+%
+\isadelimproof
+\ \ %
+\endisadelimproof
+%
+\isatagproof
+\isakeywordONE{unfolding}\isamarkupfalse%
+\ Automata{\isachardot}{\kern0pt}IOA{\isacharunderscore}{\kern0pt}def\ \isanewline
+\ \ \isakeywordONE{using}\isamarkupfalse%
+\ is{\isacharunderscore}{\kern0pt}asig{\isacharunderscore}{\kern0pt}of\ is{\isacharunderscore}{\kern0pt}starts{\isacharunderscore}{\kern0pt}of\ is{\isacharunderscore}{\kern0pt}trans{\isacharunderscore}{\kern0pt}of\ input{\isacharunderscore}{\kern0pt}enabled\ \isakeywordONE{by}\isamarkupfalse%
+\ simp%
+\endisatagproof
+{\isafoldproof}%
+%
+\isadelimproof
+\isanewline
+%
+\endisadelimproof
+\isanewline
+\isakeywordTWO{end}\isamarkupfalse%
+\isanewline
+%
+\isadelimtheory
+\isanewline
+%
+\endisadelimtheory
+%
+\isatagtheory
+\isakeywordTWO{end}\isamarkupfalse%
+%
+\endisatagtheory
+{\isafoldtheory}%
+%
+\isadelimtheory
+%
+\endisadelimtheory
+%
+\end{isabellebody}%
+\endinput
+%:%file=~/source/repos/Bachelor/QKD/HOLCF/Automata_IOA.thy%:%
+%:%10=1%:%
+%:%11=1%:%
+%:%12=2%:%
+%:%13=3%:%
+%:%18=3%:%
+%:%21=4%:%
+%:%22=5%:%
+%:%23=5%:%
+%:%24=6%:%
+%:%25=7%:%
+%:%26=8%:%
+%:%27=9%:%
+%:%28=10%:%
+%:%29=11%:%
+%:%30=12%:%
+%:%31=26%:%
+%:%32=27%:%
+%:%33=28%:%
+%:%34=28%:%
+%:%35=29%:%
+%:%36=30%:%
+%:%37=31%:%
+%:%38=31%:%
+%:%41=32%:%
+%:%45=32%:%
+%:%46=32%:%
+%:%47=33%:%
+%:%48=33%:%
+%:%49=33%:%
+%:%54=33%:%
+%:%57=34%:%
+%:%58=35%:%
+%:%59=35%:%
+%:%62=36%:%
+%:%67=37%:%

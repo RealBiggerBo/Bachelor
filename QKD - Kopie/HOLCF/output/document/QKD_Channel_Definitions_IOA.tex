@@ -1,0 +1,130 @@
+%
+\begin{isabellebody}%
+\setisabellecontext{QKD{\isacharunderscore}{\kern0pt}Channel{\isacharunderscore}{\kern0pt}Definitions{\isacharunderscore}{\kern0pt}IOA}%
+%
+\isadelimtheory
+%
+\endisadelimtheory
+%
+\isatagtheory
+\isakeywordONE{theory}\isamarkupfalse%
+\ QKD{\isacharunderscore}{\kern0pt}Channel{\isacharunderscore}{\kern0pt}Definitions{\isacharunderscore}{\kern0pt}IOA\ \ \ \ \ \ \ \ \ \ \isanewline
+\ \ \isakeywordTWO{imports}\ QKD{\isacharunderscore}{\kern0pt}Channel{\isacharunderscore}{\kern0pt}IOA\isanewline
+\isakeywordTWO{begin}%
+\endisatagtheory
+{\isafoldtheory}%
+%
+\isadelimtheory
+%
+\endisadelimtheory
+%
+\isadelimdocument
+%
+\endisadelimdocument
+%
+\isatagdocument
+%
+\isamarkupsection{Fifo\_Channels%
+}
+\isamarkuptrue%
+%
+\endisatagdocument
+{\isafolddocument}%
+%
+\isadelimdocument
+%
+\endisadelimdocument
+\isakeywordONE{abbreviation}\isamarkupfalse%
+\ add{\isacharunderscore}{\kern0pt}msg\ \isakeywordTWO{where}\isanewline
+\ \ {\isacartoucheopen}add{\isacharunderscore}{\kern0pt}msg\ s\ sender\ rcpt\ m\ {\isasymequiv}\ s{\isacharparenleft}{\kern0pt}{\isacharparenleft}{\kern0pt}sender{\isacharcomma}{\kern0pt}\ rcpt{\isacharparenright}{\kern0pt}\ {\isacharcolon}{\kern0pt}{\isacharequal}{\kern0pt}\ s{\isacharparenleft}{\kern0pt}{\isacharparenleft}{\kern0pt}sender{\isacharcomma}{\kern0pt}\ rcpt{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}\ {\isacharat}{\kern0pt}\ {\isacharbrackleft}{\kern0pt}m{\isacharbrackright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacartoucheclose}\isanewline
+\isanewline
+\isakeywordONE{abbreviation}\isamarkupfalse%
+\ rmv{\isacharunderscore}{\kern0pt}msg\ \isakeywordTWO{where}\isanewline
+\ \ {\isacartoucheopen}rmv{\isacharunderscore}{\kern0pt}msg\ s\ sender\ rcpt\ m\ {\isasymequiv}\ s{\isacharparenleft}{\kern0pt}{\isacharparenleft}{\kern0pt}sender{\isacharcomma}{\kern0pt}\ rcpt{\isacharparenright}{\kern0pt}\ {\isacharcolon}{\kern0pt}{\isacharequal}{\kern0pt}\ tl\ {\isacharparenleft}{\kern0pt}s{\isacharparenleft}{\kern0pt}{\isacharparenleft}{\kern0pt}sender{\isacharcomma}{\kern0pt}\ rcpt{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacartoucheclose}\isanewline
+\isanewline
+\isakeywordONE{abbreviation}\isamarkupfalse%
+\ can{\isacharunderscore}{\kern0pt}send\ \isakeywordTWO{where}\isanewline
+\ \ {\isacartoucheopen}can{\isacharunderscore}{\kern0pt}send\ s\ sender\ rcpt\ m\ {\isasymequiv}\ if\ s{\isacharparenleft}{\kern0pt}{\isacharparenleft}{\kern0pt}sender{\isacharcomma}{\kern0pt}\ rcpt{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}\ {\isacharequal}{\kern0pt}\ {\isacharbrackleft}{\kern0pt}{\isacharbrackright}{\kern0pt}\ then\ False\ else\ m\ {\isacharequal}{\kern0pt}\ hd\ {\isacharparenleft}{\kern0pt}s{\isacharparenleft}{\kern0pt}{\isacharparenleft}{\kern0pt}sender{\isacharcomma}{\kern0pt}\ rcpt{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacartoucheclose}\isanewline
+\isanewline
+\isakeywordONE{locale}\isamarkupfalse%
+\ FifoChannel\isanewline
+\isakeywordTWO{begin}\isanewline
+\isanewline
+\isakeywordONE{sublocale}\isamarkupfalse%
+\ Channel\isanewline
+\ \ {\isachardoublequoteopen}{\isasymlambda}set{\isachardot}{\kern0pt}\ {\isacharbrackleft}{\kern0pt}{\isacharbrackright}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\ \ {\isachardoublequoteopen}{\isasymlambda}s\ sender\ rcpt\ m{\isachardot}{\kern0pt}\ add{\isacharunderscore}{\kern0pt}msg\ s\ sender\ rcpt\ m{\isachardoublequoteclose}\isanewline
+\ \ {\isachardoublequoteopen}{\isasymlambda}s\ sender\ rcpt\ m{\isachardot}{\kern0pt}\ rmv{\isacharunderscore}{\kern0pt}msg\ s\ sender\ rcpt\ m{\isachardoublequoteclose}\isanewline
+\ \ {\isachardoublequoteopen}{\isasymlambda}s\ sender\ rcpt\ m{\isachardot}{\kern0pt}\ can{\isacharunderscore}{\kern0pt}send\ s\ sender\ rcpt\ m{\isachardoublequoteclose}\isanewline
+%
+\isadelimproof
+\ \ %
+\endisadelimproof
+%
+\isatagproof
+\isakeywordONE{{\isachardot}{\kern0pt}}\isamarkupfalse%
+%
+\endisatagproof
+{\isafoldproof}%
+%
+\isadelimproof
+\isanewline
+%
+\endisadelimproof
+\isanewline
+\isakeywordTWO{end}\isamarkupfalse%
+\isanewline
+%
+\isadelimtheory
+\isanewline
+%
+\endisadelimtheory
+%
+\isatagtheory
+\isakeywordTWO{end}\isamarkupfalse%
+%
+\endisatagtheory
+{\isafoldtheory}%
+%
+\isadelimtheory
+%
+\endisadelimtheory
+%
+\end{isabellebody}%
+\endinput
+%:%file=~/source/repos/Bachelor/QKD/HOLCF/QKD_Channel_Definitions_IOA.thy%:%
+%:%10=1%:%
+%:%11=1%:%
+%:%12=2%:%
+%:%13=3%:%
+%:%27=5%:%
+%:%37=7%:%
+%:%38=7%:%
+%:%39=8%:%
+%:%40=9%:%
+%:%41=10%:%
+%:%42=10%:%
+%:%43=11%:%
+%:%44=12%:%
+%:%45=13%:%
+%:%46=13%:%
+%:%47=14%:%
+%:%48=15%:%
+%:%49=16%:%
+%:%50=16%:%
+%:%51=17%:%
+%:%52=18%:%
+%:%53=19%:%
+%:%54=19%:%
+%:%55=20%:%
+%:%56=21%:%
+%:%57=22%:%
+%:%58=23%:%
+%:%61=24%:%
+%:%65=24%:%
+%:%71=24%:%
+%:%74=25%:%
+%:%75=26%:%
+%:%76=26%:%
+%:%79=27%:%
+%:%84=28%:%

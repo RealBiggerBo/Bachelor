@@ -1,0 +1,294 @@
+%
+\begin{isabellebody}%
+\setisabellecontext{QKD{\isacharunderscore}{\kern0pt}System{\isacharunderscore}{\kern0pt}Helpers{\isacharunderscore}{\kern0pt}Network{\isacharunderscore}{\kern0pt}Trans{\isacharunderscore}{\kern0pt}Elim}%
+%
+\isadelimtheory
+%
+\endisadelimtheory
+%
+\isatagtheory
+\isakeywordONE{theory}\isamarkupfalse%
+\ QKD{\isacharunderscore}{\kern0pt}System{\isacharunderscore}{\kern0pt}Helpers{\isacharunderscore}{\kern0pt}Network{\isacharunderscore}{\kern0pt}Trans{\isacharunderscore}{\kern0pt}Elim\isanewline
+\ \ \isakeywordTWO{imports}\ QKD{\isacharunderscore}{\kern0pt}System{\isacharunderscore}{\kern0pt}Helpers{\isacharunderscore}{\kern0pt}Trans{\isacharunderscore}{\kern0pt}Elim\ QKD{\isacharunderscore}{\kern0pt}System{\isacharunderscore}{\kern0pt}ActsDisj\isanewline
+\isakeywordTWO{begin}%
+\endisatagtheory
+{\isafoldtheory}%
+%
+\isadelimtheory
+\isanewline
+%
+\endisadelimtheory
+\isanewline
+\isakeywordONE{context}\isamarkupfalse%
+\ QKD{\isacharunderscore}{\kern0pt}Network\isanewline
+\isakeywordTWO{begin}\isanewline
+\isanewline
+\isakeywordONE{lemma}\isamarkupfalse%
+\ network{\isacharunderscore}{\kern0pt}invariant{\isacharunderscore}{\kern0pt}step{\isacharbrackleft}{\kern0pt}consumes\ {\isadigit{9}}{\isacharcomma}{\kern0pt}\ case{\isacharunderscore}{\kern0pt}names\isanewline
+\ \ \ \ Ext{\isacharunderscore}{\kern0pt}Receive\isanewline
+\ \ \ \ Ext{\isacharunderscore}{\kern0pt}Send{\isacharbrackright}{\kern0pt}{\isacharcolon}{\kern0pt}\isanewline
+\ \ \isakeywordTWO{assumes}\ {\isachardoublequoteopen}reachable\ System{\isachardot}{\kern0pt}ioa\ s{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordTWO{and}\ {\isachardoublequoteopen}P\ s{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordTWO{and}\ {\isachardoublequoteopen}a\ {\isasymnotin}\ act\ apps{\isachardot}{\kern0pt}ioa{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordTWO{and}\ {\isachardoublequoteopen}a\ {\isasymnotin}\ act\ kmes{\isachardot}{\kern0pt}ioa{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordTWO{and}\ {\isachardoublequoteopen}a\ {\isasymnotin}\ act\ bridges{\isachardot}{\kern0pt}ioa{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordTWO{and}\ {\isachardoublequoteopen}a\ {\isasymnotin}\ act\ qkd{\isacharunderscore}{\kern0pt}layer{\isachardot}{\kern0pt}ioa{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordTWO{and}\ {\isachardoublequoteopen}a\ {\isasymin}\ act\ network{\isachardot}{\kern0pt}ioa{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordTWO{and}\ {\isachardoublequoteopen}s\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkd{\isacharcomma}{\kern0pt}\ net{\isacharparenright}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordTWO{and}\ {\isachardoublequoteopen}t\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}apps{\isacharcomma}{\kern0pt}\ kmes{\isacharcomma}{\kern0pt}\ bridges{\isacharcomma}{\kern0pt}\ qkd{\isacharcomma}{\kern0pt}\ net{\isacharprime}{\kern0pt}{\isacharparenright}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordTWO{and}\ {\isachardoublequoteopen}{\isasymAnd}sender\ rcpt\ msg\ all{\isachardot}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ {\isasymlbrakk}a\ {\isacharequal}{\kern0pt}\ Receive\ sender\ rcpt\ msg{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ all\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}appID\ {\isacharbackquote}{\kern0pt}\ nodes{\isacharparenright}{\kern0pt}\ {\isasymunion}\ {\isacharparenleft}{\kern0pt}kmeID\ {\isacharbackquote}{\kern0pt}\ nodes{\isacharparenright}{\kern0pt}\ {\isasymunion}\ {\isasymUnion}{\isacharparenleft}{\kern0pt}bridgeIDs\ {\isacharbackquote}{\kern0pt}\ nodes{\isacharparenright}{\kern0pt}\ {\isasymunion}\ qkdID\ {\isacharbackquote}{\kern0pt}\ {\isacharparenleft}{\kern0pt}{\isasymUnion}{\isacharparenleft}{\kern0pt}bridgeIDs\ {\isacharbackquote}{\kern0pt}\ nodes{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ rcpt\ {\isasymnotin}\ all{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ can{\isacharunderscore}{\kern0pt}send\ net\ sender\ rcpt\ msg{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ net{\isacharprime}{\kern0pt}\ {\isacharequal}{\kern0pt}\ rmv{\isacharunderscore}{\kern0pt}msg\ net\ sender\ rcpt\ msg{\isasymrbrakk}\ {\isasymLongrightarrow}\ P\ t{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordTWO{and}\ {\isachardoublequoteopen}{\isasymAnd}sender\ rcpt\ msg\ all{\isachardot}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ {\isasymlbrakk}a\ {\isacharequal}{\kern0pt}\ Send\ sender\ rcpt\ msg{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ all\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}appID\ {\isacharbackquote}{\kern0pt}\ nodes{\isacharparenright}{\kern0pt}\ {\isasymunion}\ {\isacharparenleft}{\kern0pt}kmeID\ {\isacharbackquote}{\kern0pt}\ nodes{\isacharparenright}{\kern0pt}\ {\isasymunion}\ {\isasymUnion}{\isacharparenleft}{\kern0pt}bridgeIDs\ {\isacharbackquote}{\kern0pt}\ nodes{\isacharparenright}{\kern0pt}\ {\isasymunion}\ qkdID\ {\isacharbackquote}{\kern0pt}\ {\isacharparenleft}{\kern0pt}{\isasymUnion}{\isacharparenleft}{\kern0pt}bridgeIDs\ {\isacharbackquote}{\kern0pt}\ nodes{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ sender\ {\isasymnotin}\ all{\isacharsemicolon}{\kern0pt}\isanewline
+\ \ \ \ \ \ \ \ \ \ net{\isacharprime}{\kern0pt}\ {\isacharequal}{\kern0pt}\ add{\isacharunderscore}{\kern0pt}msg\ net\ sender\ rcpt\ msg{\isasymrbrakk}\ {\isasymLongrightarrow}\ P\ t{\isachardoublequoteclose}\isanewline
+\ \ \isakeywordTWO{shows}\ {\isachardoublequoteopen}s\ {\isasymmidarrow}a{\isasymmidarrow}System{\isachardot}{\kern0pt}ioa{\isasymrightarrow}\ t\ {\isasymlongrightarrow}\ P\ t{\isachardoublequoteclose}\isanewline
+%
+\isadelimproof
+%
+\endisadelimproof
+%
+\isatagproof
+\isakeywordONE{proof}\isamarkupfalse%
+\isanewline
+\ \ \isakeywordONE{let}\isamarkupfalse%
+\ {\isacharquery}{\kern0pt}all\ {\isacharequal}{\kern0pt}\ {\isachardoublequoteopen}{\isacharparenleft}{\kern0pt}appID\ {\isacharbackquote}{\kern0pt}\ nodes{\isacharparenright}{\kern0pt}\ {\isasymunion}\ {\isacharparenleft}{\kern0pt}kmeID\ {\isacharbackquote}{\kern0pt}\ nodes{\isacharparenright}{\kern0pt}\ {\isasymunion}\ {\isasymUnion}{\isacharparenleft}{\kern0pt}bridgeIDs\ {\isacharbackquote}{\kern0pt}\ nodes{\isacharparenright}{\kern0pt}\ {\isasymunion}\ qkdID\ {\isacharbackquote}{\kern0pt}\ {\isacharparenleft}{\kern0pt}{\isasymUnion}{\isacharparenleft}{\kern0pt}bridgeIDs\ {\isacharbackquote}{\kern0pt}\ nodes{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\ \ \isakeywordTHREE{assume}\isamarkupfalse%
+\ sat{\isacharunderscore}{\kern0pt}trans{\isacharcolon}{\kern0pt}{\isachardoublequoteopen}s\ {\isasymmidarrow}a{\isasymmidarrow}System{\isachardot}{\kern0pt}ioa{\isasymrightarrow}\ t{\isachardoublequoteclose}\isanewline
+\ \ \isakeywordONE{then}\isamarkupfalse%
+\ \isakeywordONE{have}\isamarkupfalse%
+\ trans{\isacharunderscore}{\kern0pt}net{\isacharcolon}{\kern0pt}{\isachardoublequoteopen}net\ {\isasymmidarrow}a{\isasymmidarrow}network{\isachardot}{\kern0pt}ioa{\isasymrightarrow}\ net{\isacharprime}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ System{\isacharunderscore}{\kern0pt}trans{\isacharunderscore}{\kern0pt}elim{\isacharbrackleft}{\kern0pt}OF\ sat{\isacharunderscore}{\kern0pt}trans\ assms{\isacharparenleft}{\kern0pt}{\isadigit{8}}{\isacharcomma}{\kern0pt}{\isadigit{9}}{\isacharparenright}{\kern0pt}{\isacharbrackright}{\kern0pt}\ assms{\isacharparenleft}{\kern0pt}{\isadigit{7}}{\isacharparenright}{\kern0pt}\ \isakeywordONE{by}\isamarkupfalse%
+\ force\isanewline
+\ \ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}a\ {\isasymin}\ act\ System{\isachardot}{\kern0pt}ioa{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordONE{by}\isamarkupfalse%
+\ {\isacharparenleft}{\kern0pt}smt\ {\isacharparenleft}{\kern0pt}verit{\isacharparenright}{\kern0pt}\ assms{\isacharparenleft}{\kern0pt}{\isadigit{7}}{\isacharparenright}{\kern0pt}\ par{\isacharunderscore}{\kern0pt}actR{\isacharparenright}{\kern0pt}\isanewline
+\ \ \isakeywordONE{then}\isamarkupfalse%
+\ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}a\ {\isasymin}\ {\isacharbraceleft}{\kern0pt}Send\ sender\ rcpt\ msg\ {\isacharbar}{\kern0pt}\ sender\ rcpt\ msg{\isachardot}{\kern0pt}\ sender\ {\isasymnotin}\ {\isacharquery}{\kern0pt}all{\isacharbraceright}{\kern0pt}\ {\isasymunion}\isanewline
+\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ {\isacharbraceleft}{\kern0pt}Receive\ sender\ rcpt\ msg\ {\isacharbar}{\kern0pt}\ sender\ rcpt\ msg{\isachardot}{\kern0pt}\ rcpt\ {\isasymnotin}\ {\isacharquery}{\kern0pt}all{\isacharbraceright}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ acts{\isacharunderscore}{\kern0pt}only{\isacharunderscore}{\kern0pt}netw\ assms{\isacharparenleft}{\kern0pt}{\isadigit{3}}{\isacharminus}{\kern0pt}{\isadigit{6}}{\isacharparenright}{\kern0pt}\ \isakeywordONE{by}\isamarkupfalse%
+\ blast\isanewline
+\ \ \isakeywordONE{then}\isamarkupfalse%
+\ \isakeywordONE{consider}\isamarkupfalse%
+\ {\isachardoublequoteopen}{\isasymexists}sender\ rcpt\ msg{\isachardot}{\kern0pt}\ a\ {\isacharequal}{\kern0pt}\ Send\ sender\ rcpt\ msg\ {\isasymand}\ sender\ {\isasymnotin}\ {\isacharquery}{\kern0pt}all{\isachardoublequoteclose}\ {\isacharbar}{\kern0pt}\ {\isachardoublequoteopen}{\isasymexists}sender\ rcpt\ msg{\isachardot}{\kern0pt}\ a\ {\isacharequal}{\kern0pt}\ Receive\ sender\ rcpt\ msg\ {\isasymand}\ rcpt\ {\isasymnotin}\ {\isacharquery}{\kern0pt}all{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordONE{by}\isamarkupfalse%
+\ blast\isanewline
+\ \ \isakeywordONE{then}\isamarkupfalse%
+\ \isakeywordTHREE{show}\isamarkupfalse%
+\ {\isachardoublequoteopen}P\ t{\isachardoublequoteclose}\isanewline
+\ \ \isakeywordONE{proof}\isamarkupfalse%
+\ cases\isanewline
+\ \ \ \ \isakeywordTHREE{case}\isamarkupfalse%
+\ {\isadigit{1}}\isanewline
+\ \ \ \ \isakeywordONE{then}\isamarkupfalse%
+\ \isakeywordTHREE{obtain}\isamarkupfalse%
+\ sender\ rcpt\ msg\ \isakeywordTWO{where}\ {\isachardoublequoteopen}a\ {\isacharequal}{\kern0pt}\ Send\ sender\ rcpt\ msg{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \isakeywordTWO{and}\ {\isachardoublequoteopen}sender\ {\isasymnotin}\ {\isacharquery}{\kern0pt}all{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{by}\isamarkupfalse%
+\ metis\isanewline
+\ \ \ \ \isakeywordONE{moreover}\isamarkupfalse%
+\ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}net{\isacharprime}{\kern0pt}\ {\isacharequal}{\kern0pt}\ add{\isacharunderscore}{\kern0pt}msg\ net\ sender\ rcpt\ msg{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ trans{\isacharunderscore}{\kern0pt}net\ calculation{\isacharparenleft}{\kern0pt}{\isadigit{1}}{\isacharparenright}{\kern0pt}\ \isakeywordONE{unfolding}\isamarkupfalse%
+\ trans{\isacharunderscore}{\kern0pt}of{\isacharunderscore}{\kern0pt}def\ \isakeywordONE{by}\isamarkupfalse%
+\ force\isanewline
+\ \ \ \ \isakeywordONE{ultimately}\isamarkupfalse%
+\ \isakeywordTHREE{show}\isamarkupfalse%
+\ {\isacharquery}{\kern0pt}thesis\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ assms{\isacharparenleft}{\kern0pt}{\isadigit{1}}{\isadigit{1}}{\isacharparenright}{\kern0pt}\ \isakeywordONE{by}\isamarkupfalse%
+\ blast\isanewline
+\ \ \isakeywordONE{next}\isamarkupfalse%
+\isanewline
+\ \ \ \ \isakeywordTHREE{case}\isamarkupfalse%
+\ {\isadigit{2}}\isanewline
+\ \ \ \ \isakeywordONE{then}\isamarkupfalse%
+\ \isakeywordTHREE{obtain}\isamarkupfalse%
+\ sender\ rcpt\ msg\ \isakeywordTWO{where}\ {\isachardoublequoteopen}a\ {\isacharequal}{\kern0pt}\ Receive\ sender\ rcpt\ msg{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \isakeywordTWO{and}\ {\isachardoublequoteopen}rcpt\ {\isasymnotin}\ {\isacharquery}{\kern0pt}all{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{by}\isamarkupfalse%
+\ metis\isanewline
+\ \ \ \ \isakeywordONE{moreover}\isamarkupfalse%
+\ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}can{\isacharunderscore}{\kern0pt}send\ net\ sender\ rcpt\ msg{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ trans{\isacharunderscore}{\kern0pt}net\ calculation{\isacharparenleft}{\kern0pt}{\isadigit{1}}{\isacharparenright}{\kern0pt}\ \isakeywordONE{unfolding}\isamarkupfalse%
+\ trans{\isacharunderscore}{\kern0pt}of{\isacharunderscore}{\kern0pt}def\ \isakeywordONE{by}\isamarkupfalse%
+\ auto\isanewline
+\ \ \ \ \isakeywordONE{moreover}\isamarkupfalse%
+\ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}net{\isacharprime}{\kern0pt}\ {\isacharequal}{\kern0pt}\ rmv{\isacharunderscore}{\kern0pt}msg\ net\ sender\ rcpt\ msg{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ trans{\isacharunderscore}{\kern0pt}net\ calculation{\isacharparenleft}{\kern0pt}{\isadigit{1}}{\isacharparenright}{\kern0pt}\ \isakeywordONE{unfolding}\isamarkupfalse%
+\ trans{\isacharunderscore}{\kern0pt}of{\isacharunderscore}{\kern0pt}def\ \isakeywordONE{by}\isamarkupfalse%
+\ force\isanewline
+\ \ \ \ \isakeywordONE{ultimately}\isamarkupfalse%
+\ \isakeywordTHREE{show}\isamarkupfalse%
+\ {\isacharquery}{\kern0pt}thesis\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ assms{\isacharparenleft}{\kern0pt}{\isadigit{1}}{\isadigit{0}}{\isacharparenright}{\kern0pt}\ \isakeywordONE{by}\isamarkupfalse%
+\ blast\isanewline
+\ \ \isakeywordONE{qed}\isamarkupfalse%
+\isanewline
+\isakeywordONE{qed}\isamarkupfalse%
+%
+\endisatagproof
+{\isafoldproof}%
+%
+\isadelimproof
+\isanewline
+%
+\endisadelimproof
+\isanewline
+\isakeywordTWO{end}\isamarkupfalse%
+\isanewline
+%
+\isadelimtheory
+\isanewline
+%
+\endisadelimtheory
+%
+\isatagtheory
+\isakeywordTWO{end}\isamarkupfalse%
+%
+\endisatagtheory
+{\isafoldtheory}%
+%
+\isadelimtheory
+%
+\endisadelimtheory
+%
+\end{isabellebody}%
+\endinput
+%:%file=~/source/repos/Bachelor/QKD/HOLCF/QKD_System_Helpers_Network_Trans_Elim.thy%:%
+%:%10=1%:%
+%:%11=1%:%
+%:%12=2%:%
+%:%13=3%:%
+%:%18=3%:%
+%:%21=4%:%
+%:%22=5%:%
+%:%23=5%:%
+%:%24=6%:%
+%:%25=7%:%
+%:%26=8%:%
+%:%27=8%:%
+%:%28=9%:%
+%:%29=10%:%
+%:%30=11%:%
+%:%31=12%:%
+%:%32=13%:%
+%:%33=14%:%
+%:%34=15%:%
+%:%35=16%:%
+%:%36=17%:%
+%:%37=18%:%
+%:%38=19%:%
+%:%39=20%:%
+%:%44=25%:%
+%:%45=26%:%
+%:%49=30%:%
+%:%50=31%:%
+%:%57=32%:%
+%:%58=32%:%
+%:%59=33%:%
+%:%60=33%:%
+%:%61=34%:%
+%:%62=34%:%
+%:%63=35%:%
+%:%64=35%:%
+%:%65=35%:%
+%:%66=36%:%
+%:%67=36%:%
+%:%68=36%:%
+%:%69=37%:%
+%:%70=37%:%
+%:%71=38%:%
+%:%72=38%:%
+%:%73=39%:%
+%:%74=39%:%
+%:%75=39%:%
+%:%76=40%:%
+%:%77=41%:%
+%:%78=41%:%
+%:%79=41%:%
+%:%80=42%:%
+%:%81=42%:%
+%:%82=42%:%
+%:%83=43%:%
+%:%84=43%:%
+%:%85=44%:%
+%:%86=44%:%
+%:%87=44%:%
+%:%88=45%:%
+%:%89=45%:%
+%:%90=46%:%
+%:%91=46%:%
+%:%92=47%:%
+%:%93=47%:%
+%:%94=47%:%
+%:%95=48%:%
+%:%96=49%:%
+%:%97=49%:%
+%:%98=50%:%
+%:%99=50%:%
+%:%100=50%:%
+%:%101=51%:%
+%:%102=51%:%
+%:%103=51%:%
+%:%104=51%:%
+%:%105=52%:%
+%:%106=52%:%
+%:%107=52%:%
+%:%108=53%:%
+%:%109=53%:%
+%:%110=53%:%
+%:%111=54%:%
+%:%112=54%:%
+%:%113=55%:%
+%:%114=55%:%
+%:%115=56%:%
+%:%116=56%:%
+%:%117=56%:%
+%:%118=57%:%
+%:%119=58%:%
+%:%120=58%:%
+%:%121=59%:%
+%:%122=59%:%
+%:%123=59%:%
+%:%124=60%:%
+%:%125=60%:%
+%:%126=60%:%
+%:%127=60%:%
+%:%128=61%:%
+%:%129=61%:%
+%:%130=61%:%
+%:%131=62%:%
+%:%132=62%:%
+%:%133=62%:%
+%:%134=62%:%
+%:%135=63%:%
+%:%136=63%:%
+%:%137=63%:%
+%:%138=64%:%
+%:%139=64%:%
+%:%140=64%:%
+%:%141=65%:%
+%:%142=65%:%
+%:%143=66%:%
+%:%149=66%:%
+%:%152=67%:%
+%:%153=68%:%
+%:%154=68%:%
+%:%157=69%:%
+%:%162=70%:%

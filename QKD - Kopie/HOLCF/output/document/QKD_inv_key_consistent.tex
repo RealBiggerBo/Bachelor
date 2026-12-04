@@ -1,0 +1,193 @@
+%
+\begin{isabellebody}%
+\setisabellecontext{QKD{\isacharunderscore}{\kern0pt}inv{\isacharunderscore}{\kern0pt}key{\isacharunderscore}{\kern0pt}consistent}%
+%
+\isadelimtheory
+%
+\endisadelimtheory
+%
+\isatagtheory
+\isakeywordONE{theory}\isamarkupfalse%
+\ QKD{\isacharunderscore}{\kern0pt}inv{\isacharunderscore}{\kern0pt}key{\isacharunderscore}{\kern0pt}consistent\isanewline
+\ \ \isakeywordTWO{imports}\ QKD{\isacharunderscore}{\kern0pt}inv{\isacharunderscore}{\kern0pt}def\ QKD{\isacharunderscore}{\kern0pt}System{\isacharunderscore}{\kern0pt}Def\ QKD{\isacharunderscore}{\kern0pt}System{\isacharunderscore}{\kern0pt}Helpers\isanewline
+\ \ \ \ \ \ \ \ \ \ QKD{\isacharunderscore}{\kern0pt}inv{\isacharunderscore}{\kern0pt}app{\isacharunderscore}{\kern0pt}key{\isacharunderscore}{\kern0pt}sent\isanewline
+\isakeywordTWO{begin}%
+\endisatagtheory
+{\isafoldtheory}%
+%
+\isadelimtheory
+\isanewline
+%
+\endisadelimtheory
+\isanewline
+\isakeywordONE{context}\isamarkupfalse%
+\ QKD{\isacharunderscore}{\kern0pt}Network\isanewline
+\isakeywordTWO{begin}\isanewline
+\isanewline
+\isakeywordONE{lemma}\isamarkupfalse%
+\ inv{\isacharunderscore}{\kern0pt}key{\isacharunderscore}{\kern0pt}consistent{\isacharcolon}{\kern0pt}\isanewline
+\ \ \isakeywordTWO{shows}\ {\isachardoublequoteopen}invariant\ System{\isachardot}{\kern0pt}ioa\ {\isacharparenleft}{\kern0pt}key{\isacharunderscore}{\kern0pt}consistent\ nodes{\isacharparenright}{\kern0pt}{\isachardoublequoteclose}\isanewline
+%
+\isadelimproof
+%
+\endisadelimproof
+%
+\isatagproof
+\isakeywordONE{proof}\isamarkupfalse%
+\ {\isacharparenleft}{\kern0pt}induction\ rule{\isacharcolon}{\kern0pt}\ invariantI{\isacharparenright}{\kern0pt}\isanewline
+\ \ \isakeywordTHREE{case}\isamarkupfalse%
+\ {\isacharparenleft}{\kern0pt}{\isadigit{1}}\ s{\isacharparenright}{\kern0pt}\isanewline
+\ \ \isakeywordONE{then}\isamarkupfalse%
+\ \isakeywordTHREE{show}\isamarkupfalse%
+\ {\isacharquery}{\kern0pt}case\isanewline
+\ \ \isakeywordONE{proof}\isamarkupfalse%
+\ {\isacharparenleft}{\kern0pt}cases\ rule{\isacharcolon}{\kern0pt}\ starts{\isacharunderscore}{\kern0pt}of{\isacharunderscore}{\kern0pt}System{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \isakeywordTHREE{case}\isamarkupfalse%
+\ {\isacharparenleft}{\kern0pt}{\isadigit{1}}\ tn\ qkd\ net{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \isakeywordONE{then}\isamarkupfalse%
+\ \isakeywordTHREE{show}\isamarkupfalse%
+\ {\isacharquery}{\kern0pt}thesis\isanewline
+\ \ \ \ \ \ \isakeywordONE{unfolding}\isamarkupfalse%
+\ key{\isacharunderscore}{\kern0pt}consistent{\isacharunderscore}{\kern0pt}def\ \isakeywordONE{by}\isamarkupfalse%
+\ force\isanewline
+\ \ \isakeywordONE{qed}\isamarkupfalse%
+\isanewline
+\isakeywordONE{next}\isamarkupfalse%
+\isanewline
+\ \ \isakeywordTHREE{case}\isamarkupfalse%
+\ {\isacharparenleft}{\kern0pt}{\isadigit{2}}\ s\ t\ a{\isacharparenright}{\kern0pt}\isanewline
+\ \ \isakeywordTHREE{show}\isamarkupfalse%
+\ {\isacharquery}{\kern0pt}case\isanewline
+\ \ \isakeywordONE{proof}\isamarkupfalse%
+\ {\isacharparenleft}{\kern0pt}intro\ impI{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \isakeywordTHREE{assume}\isamarkupfalse%
+\ trans{\isacharcolon}{\kern0pt}{\isachardoublequoteopen}s\ {\isasymmidarrow}a{\isasymmidarrow}System{\isachardot}{\kern0pt}ioa{\isasymrightarrow}\ t{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}app{\isacharunderscore}{\kern0pt}key{\isacharunderscore}{\kern0pt}sent\ nodes\ t{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ inv{\isacharunderscore}{\kern0pt}app{\isacharunderscore}{\kern0pt}key{\isacharunderscore}{\kern0pt}sent\ reachable{\isacharunderscore}{\kern0pt}n{\isacharbrackleft}{\kern0pt}OF\ {\isadigit{2}}{\isacharparenleft}{\kern0pt}{\isadigit{1}}{\isacharparenright}{\kern0pt}\ trans{\isacharbrackright}{\kern0pt}\ \isakeywordONE{unfolding}\isamarkupfalse%
+\ invariant{\isacharunderscore}{\kern0pt}def\ \isakeywordONE{by}\isamarkupfalse%
+\ blast\isanewline
+\ \ \ \ \isakeywordONE{moreover}\isamarkupfalse%
+\ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}qkd{\isacharunderscore}{\kern0pt}layer{\isacharunderscore}{\kern0pt}consistent\ t{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ inv{\isacharunderscore}{\kern0pt}qkd{\isacharunderscore}{\kern0pt}layer{\isacharunderscore}{\kern0pt}consistent\ reachable{\isacharunderscore}{\kern0pt}n{\isacharbrackleft}{\kern0pt}OF\ {\isadigit{2}}{\isacharparenleft}{\kern0pt}{\isadigit{1}}{\isacharparenright}{\kern0pt}\ trans{\isacharbrackright}{\kern0pt}\ \isakeywordONE{unfolding}\isamarkupfalse%
+\ invariant{\isacharunderscore}{\kern0pt}def\ \isakeywordONE{by}\isamarkupfalse%
+\ blast\isanewline
+\ \ \ \ \isakeywordONE{ultimately}\isamarkupfalse%
+\ \isakeywordTHREE{show}\isamarkupfalse%
+\ {\isachardoublequoteopen}key{\isacharunderscore}{\kern0pt}consistent\ nodes\ t{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{unfolding}\isamarkupfalse%
+\ app{\isacharunderscore}{\kern0pt}key{\isacharunderscore}{\kern0pt}sent{\isacharunderscore}{\kern0pt}def\ qkd{\isacharunderscore}{\kern0pt}layer{\isacharunderscore}{\kern0pt}consistent{\isacharunderscore}{\kern0pt}def\ key{\isacharunderscore}{\kern0pt}consistent{\isacharunderscore}{\kern0pt}def\ \isakeywordONE{by}\isamarkupfalse%
+\ meson\isanewline
+\ \ \isakeywordONE{qed}\isamarkupfalse%
+\isanewline
+\isakeywordONE{qed}\isamarkupfalse%
+%
+\endisatagproof
+{\isafoldproof}%
+%
+\isadelimproof
+\isanewline
+%
+\endisadelimproof
+\isanewline
+\isakeywordONE{thm{\isacharunderscore}{\kern0pt}oracles}\isamarkupfalse%
+\ inv{\isacharunderscore}{\kern0pt}key{\isacharunderscore}{\kern0pt}consistent\isanewline
+\isanewline
+\isakeywordTWO{end}\isamarkupfalse%
+\isanewline
+%
+\isadelimtheory
+\isanewline
+%
+\endisadelimtheory
+%
+\isatagtheory
+\isakeywordTWO{end}\isamarkupfalse%
+%
+\endisatagtheory
+{\isafoldtheory}%
+%
+\isadelimtheory
+%
+\endisadelimtheory
+%
+\end{isabellebody}%
+\endinput
+%:%file=~/source/repos/Bachelor/QKD/HOLCF/QKD_inv_key_consistent.thy%:%
+%:%10=1%:%
+%:%11=1%:%
+%:%12=2%:%
+%:%13=3%:%
+%:%14=4%:%
+%:%19=4%:%
+%:%22=5%:%
+%:%23=6%:%
+%:%24=6%:%
+%:%25=7%:%
+%:%26=8%:%
+%:%27=9%:%
+%:%28=9%:%
+%:%29=10%:%
+%:%36=11%:%
+%:%37=11%:%
+%:%38=12%:%
+%:%39=12%:%
+%:%40=13%:%
+%:%41=13%:%
+%:%42=13%:%
+%:%43=14%:%
+%:%44=14%:%
+%:%45=15%:%
+%:%46=15%:%
+%:%47=16%:%
+%:%48=16%:%
+%:%49=16%:%
+%:%50=17%:%
+%:%51=17%:%
+%:%52=17%:%
+%:%53=18%:%
+%:%54=18%:%
+%:%55=19%:%
+%:%56=19%:%
+%:%57=20%:%
+%:%58=20%:%
+%:%59=21%:%
+%:%60=21%:%
+%:%61=22%:%
+%:%62=22%:%
+%:%63=23%:%
+%:%64=23%:%
+%:%65=24%:%
+%:%66=24%:%
+%:%67=25%:%
+%:%68=25%:%
+%:%69=25%:%
+%:%70=25%:%
+%:%71=26%:%
+%:%72=26%:%
+%:%73=26%:%
+%:%74=27%:%
+%:%75=27%:%
+%:%76=27%:%
+%:%77=27%:%
+%:%78=28%:%
+%:%79=28%:%
+%:%80=28%:%
+%:%81=29%:%
+%:%82=29%:%
+%:%83=29%:%
+%:%84=30%:%
+%:%85=30%:%
+%:%86=31%:%
+%:%92=31%:%
+%:%95=32%:%
+%:%96=33%:%
+%:%97=33%:%
+%:%98=34%:%
+%:%99=35%:%
+%:%100=35%:%
+%:%103=36%:%
+%:%108=37%:%

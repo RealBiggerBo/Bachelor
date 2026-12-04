@@ -1,0 +1,933 @@
+%
+\begin{isabellebody}%
+\setisabellecontext{QKD{\isacharunderscore}{\kern0pt}inv{\isacharunderscore}{\kern0pt}kme{\isacharunderscore}{\kern0pt}store{\isacharunderscore}{\kern0pt}key{\isacharunderscore}{\kern0pt}sent}%
+%
+\isadelimtheory
+%
+\endisadelimtheory
+%
+\isatagtheory
+\isakeywordONE{theory}\isamarkupfalse%
+\ QKD{\isacharunderscore}{\kern0pt}inv{\isacharunderscore}{\kern0pt}kme{\isacharunderscore}{\kern0pt}store{\isacharunderscore}{\kern0pt}key{\isacharunderscore}{\kern0pt}sent\isanewline
+\ \ \isakeywordTWO{imports}\ QKD{\isacharunderscore}{\kern0pt}inv{\isacharunderscore}{\kern0pt}def\ QKD{\isacharunderscore}{\kern0pt}System{\isacharunderscore}{\kern0pt}Def\ QKD{\isacharunderscore}{\kern0pt}System{\isacharunderscore}{\kern0pt}Helpers\isanewline
+\ \ \ \ \ \ \ \ \ \ QKD{\isacharunderscore}{\kern0pt}inv{\isacharunderscore}{\kern0pt}bridge{\isacharunderscore}{\kern0pt}kme{\isacharunderscore}{\kern0pt}msg{\isacharunderscore}{\kern0pt}sent\isanewline
+\ \ \ \ \ \ \ \ \ \ QKD{\isacharunderscore}{\kern0pt}inv{\isacharunderscore}{\kern0pt}kme{\isacharunderscore}{\kern0pt}bridgeIDs{\isacharunderscore}{\kern0pt}field{\isacharunderscore}{\kern0pt}valid\isanewline
+\isakeywordTWO{begin}%
+\endisatagtheory
+{\isafoldtheory}%
+%
+\isadelimtheory
+\isanewline
+%
+\endisadelimtheory
+\isanewline
+\isakeywordONE{context}\isamarkupfalse%
+\ QKD{\isacharunderscore}{\kern0pt}Network\isanewline
+\isakeywordTWO{begin}\isanewline
+\isanewline
+\isakeywordONE{lemma}\isamarkupfalse%
+\ keyStore{\isacharunderscore}{\kern0pt}add{\isacharunderscore}{\kern0pt}same{\isacharcolon}{\kern0pt}\isanewline
+\ \ {\isachardoublequoteopen}{\isasymexists}c\ r{\isachardot}{\kern0pt}\ keyStore{\isacharunderscore}{\kern0pt}add\ store\ k\ kv\ p\ k\ {\isacharequal}{\kern0pt}\ Some\ {\isacharparenleft}{\kern0pt}kv{\isacharcomma}{\kern0pt}\ p{\isacharcomma}{\kern0pt}\ c{\isacharcomma}{\kern0pt}\ r{\isacharparenright}{\kern0pt}{\isachardoublequoteclose}\isanewline
+%
+\isadelimproof
+\ \ %
+\endisadelimproof
+%
+\isatagproof
+\isakeywordONE{by}\isamarkupfalse%
+\ {\isacharparenleft}{\kern0pt}cases\ {\isachardoublequoteopen}store\ k{\isachardoublequoteclose}{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}auto\ split{\isacharcolon}{\kern0pt}\ prod{\isachardot}{\kern0pt}splits{\isacharparenright}{\kern0pt}%
+\endisatagproof
+{\isafoldproof}%
+%
+\isadelimproof
+\isanewline
+%
+\endisadelimproof
+\isanewline
+\isakeywordONE{lemma}\isamarkupfalse%
+\ keyStore{\isacharunderscore}{\kern0pt}add{\isacharunderscore}{\kern0pt}other{\isacharcolon}{\kern0pt}\isanewline
+\ \ {\isachardoublequoteopen}k{\isacharprime}{\kern0pt}\ {\isasymnoteq}\ k\ {\isasymLongrightarrow}\ keyStore{\isacharunderscore}{\kern0pt}add\ store\ k\ kv\ p\ k{\isacharprime}{\kern0pt}\ {\isacharequal}{\kern0pt}\ store\ k{\isacharprime}{\kern0pt}{\isachardoublequoteclose}\isanewline
+%
+\isadelimproof
+\ \ %
+\endisadelimproof
+%
+\isatagproof
+\isakeywordONE{by}\isamarkupfalse%
+\ {\isacharparenleft}{\kern0pt}cases\ {\isachardoublequoteopen}store\ k{\isachardoublequoteclose}{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}auto\ split{\isacharcolon}{\kern0pt}\ prod{\isachardot}{\kern0pt}splits{\isacharparenright}{\kern0pt}%
+\endisatagproof
+{\isafoldproof}%
+%
+\isadelimproof
+\isanewline
+%
+\endisadelimproof
+\isanewline
+\isakeywordONE{lemma}\isamarkupfalse%
+\ inv{\isacharunderscore}{\kern0pt}kme{\isacharunderscore}{\kern0pt}store{\isacharunderscore}{\kern0pt}key{\isacharunderscore}{\kern0pt}sent{\isacharcolon}{\kern0pt}\isanewline
+\ \ \isakeywordTWO{shows}\ {\isachardoublequoteopen}invariant\ System{\isachardot}{\kern0pt}ioa\ {\isacharparenleft}{\kern0pt}kme{\isacharunderscore}{\kern0pt}store{\isacharunderscore}{\kern0pt}key{\isacharunderscore}{\kern0pt}sent\ nodes\ kmeID{\isacharparenright}{\kern0pt}{\isachardoublequoteclose}\isanewline
+%
+\isadelimproof
+%
+\endisadelimproof
+%
+\isatagproof
+\isakeywordONE{proof}\isamarkupfalse%
+\ {\isacharparenleft}{\kern0pt}induction\ rule{\isacharcolon}{\kern0pt}\ invariantI{\isacharparenright}{\kern0pt}\isanewline
+\ \ \isakeywordTHREE{case}\isamarkupfalse%
+\ {\isacharparenleft}{\kern0pt}{\isadigit{1}}\ s{\isacharparenright}{\kern0pt}\isanewline
+\ \ \isakeywordONE{then}\isamarkupfalse%
+\ \isakeywordTHREE{show}\isamarkupfalse%
+\ {\isacharquery}{\kern0pt}case\isanewline
+\ \ \isakeywordONE{proof}\isamarkupfalse%
+\ {\isacharparenleft}{\kern0pt}cases\ rule{\isacharcolon}{\kern0pt}\ starts{\isacharunderscore}{\kern0pt}of{\isacharunderscore}{\kern0pt}System{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \isakeywordTHREE{case}\isamarkupfalse%
+\ {\isacharparenleft}{\kern0pt}{\isadigit{1}}\ apps\ kmes\ bridges\ qkd\ net{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \isakeywordONE{then}\isamarkupfalse%
+\ \isakeywordTHREE{show}\isamarkupfalse%
+\ {\isacharquery}{\kern0pt}thesis\isanewline
+\ \ \ \ \ \ \isakeywordONE{unfolding}\isamarkupfalse%
+\ kme{\isacharunderscore}{\kern0pt}store{\isacharunderscore}{\kern0pt}key{\isacharunderscore}{\kern0pt}sent{\isacharunderscore}{\kern0pt}def\ \isakeywordONE{by}\isamarkupfalse%
+\ force\isanewline
+\ \ \isakeywordONE{qed}\isamarkupfalse%
+\isanewline
+\isakeywordONE{next}\isamarkupfalse%
+\isanewline
+\ \ \isakeywordTHREE{case}\isamarkupfalse%
+\ {\isacharparenleft}{\kern0pt}{\isadigit{2}}\ s\ t\ a{\isacharparenright}{\kern0pt}\isanewline
+\ \ \isakeywordONE{then}\isamarkupfalse%
+\ \isakeywordTHREE{show}\isamarkupfalse%
+\ {\isacharquery}{\kern0pt}case\isanewline
+\ \ \isakeywordONE{proof}\isamarkupfalse%
+\ {\isacharparenleft}{\kern0pt}induction\ rule{\isacharcolon}{\kern0pt}\ System{\isacharunderscore}{\kern0pt}step{\isacharunderscore}{\kern0pt}induct{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \isakeywordTHREE{case}\isamarkupfalse%
+\ {\isacharparenleft}{\kern0pt}Kme{\isacharunderscore}{\kern0pt}KMPost{\isacharunderscore}{\kern0pt}NewKeyVal\ apps\ kmes\ bridges\ qkd\ net\ kmes{\isacharprime}{\kern0pt}\ net{\isacharprime}{\kern0pt}\ n\ sender\ otherKme\ keyID\ keyVal\ store\ route\ saeToKme\ bridgeIDs{\isacharprime}{\kern0pt}\ kmeIDs\ msgs{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}network{\isacharunderscore}{\kern0pt}has{\isacharunderscore}{\kern0pt}msg\ s\ sender\ {\isacharparenleft}{\kern0pt}kmeID\ n{\isacharparenright}{\kern0pt}\ {\isacharparenleft}{\kern0pt}KMPost\ otherKme\ keyID\ keyVal{\isacharparenright}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ Kme{\isacharunderscore}{\kern0pt}KMPost{\isacharunderscore}{\kern0pt}NewKeyVal{\isacharparenleft}{\kern0pt}{\isadigit{2}}{\isacharcomma}{\kern0pt}{\isadigit{8}}{\isacharparenright}{\kern0pt}\ \isakeywordONE{by}\isamarkupfalse%
+\ {\isacharparenleft}{\kern0pt}metis\ list{\isachardot}{\kern0pt}set{\isacharunderscore}{\kern0pt}sel{\isacharparenleft}{\kern0pt}{\isadigit{1}}{\isacharparenright}{\kern0pt}\ snd{\isacharunderscore}{\kern0pt}conv{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \isakeywordONE{moreover}\isamarkupfalse%
+\ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}sender\ {\isasymin}\ {\isasymUnion}{\isacharparenleft}{\kern0pt}bridgeIDs\ {\isacharbackquote}{\kern0pt}\ nodes{\isacharparenright}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ Kme{\isacharunderscore}{\kern0pt}KMPost{\isacharunderscore}{\kern0pt}NewKeyVal{\isacharparenleft}{\kern0pt}{\isadigit{2}}{\isacharcomma}{\kern0pt}{\isadigit{4}}{\isacharcomma}{\kern0pt}{\isadigit{9}}{\isacharcomma}{\kern0pt}{\isadigit{1}}{\isadigit{0}}{\isacharparenright}{\kern0pt}\ {\isadigit{2}}{\isacharparenleft}{\kern0pt}{\isadigit{1}}{\isacharparenright}{\kern0pt}\ inv{\isacharunderscore}{\kern0pt}kme{\isacharunderscore}{\kern0pt}bridgeIDs{\isacharunderscore}{\kern0pt}field{\isacharunderscore}{\kern0pt}valid\ \isanewline
+\ \ \ \ \ \ \isakeywordONE{unfolding}\isamarkupfalse%
+\ invariant{\isacharunderscore}{\kern0pt}def\ kme{\isacharunderscore}{\kern0pt}bridgeIDs{\isacharunderscore}{\kern0pt}field{\isacharunderscore}{\kern0pt}valid{\isacharunderscore}{\kern0pt}def\ \isakeywordONE{by}\isamarkupfalse%
+\ fastforce\isanewline
+\ \ \ \ \isakeywordONE{ultimately}\isamarkupfalse%
+\ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}qkd{\isacharunderscore}{\kern0pt}has{\isacharunderscore}{\kern0pt}key\ s\ keyID\ keyVal{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ {\isadigit{2}}{\isacharparenleft}{\kern0pt}{\isadigit{1}}{\isacharparenright}{\kern0pt}\ inv{\isacharunderscore}{\kern0pt}bridge{\isacharunderscore}{\kern0pt}kme{\isacharunderscore}{\kern0pt}msg{\isacharunderscore}{\kern0pt}sent\ Kme{\isacharunderscore}{\kern0pt}KMPost{\isacharunderscore}{\kern0pt}NewKeyVal{\isacharparenleft}{\kern0pt}{\isadigit{4}}{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \ \ \isakeywordONE{unfolding}\isamarkupfalse%
+\ invariant{\isacharunderscore}{\kern0pt}def\ bridge{\isacharunderscore}{\kern0pt}kme{\isacharunderscore}{\kern0pt}msg{\isacharunderscore}{\kern0pt}sent{\isacharunderscore}{\kern0pt}def\ \isakeywordONE{by}\isamarkupfalse%
+\ blast\isanewline
+\ \ \ \ \isakeywordONE{then}\isamarkupfalse%
+\ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}qkd{\isacharunderscore}{\kern0pt}has{\isacharunderscore}{\kern0pt}key\ t\ keyID\ keyVal{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ Kme{\isacharunderscore}{\kern0pt}KMPost{\isacharunderscore}{\kern0pt}NewKeyVal{\isacharparenleft}{\kern0pt}{\isadigit{2}}{\isacharcomma}{\kern0pt}{\isadigit{3}}{\isacharparenright}{\kern0pt}\ \isakeywordONE{by}\isamarkupfalse%
+\ simp\isanewline
+\ \ \ \ \isakeywordONE{then}\isamarkupfalse%
+\ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}{\isasymforall}keyID\ keyVal{\isachardot}{\kern0pt}\ kme{\isacharunderscore}{\kern0pt}has{\isacharunderscore}{\kern0pt}key\ {\isacharparenleft}{\kern0pt}kme\ t\ n{\isacharparenright}{\kern0pt}\ keyID\ keyVal\ {\isasymlongrightarrow}\ qkd{\isacharunderscore}{\kern0pt}has{\isacharunderscore}{\kern0pt}key\ t\ keyID\ keyVal{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ {\isadigit{2}}{\isacharparenleft}{\kern0pt}{\isadigit{2}}{\isacharparenright}{\kern0pt}\ Kme{\isacharunderscore}{\kern0pt}KMPost{\isacharunderscore}{\kern0pt}NewKeyVal{\isacharparenleft}{\kern0pt}{\isadigit{2}}{\isacharcomma}{\kern0pt}{\isadigit{3}}{\isacharcomma}{\kern0pt}{\isadigit{4}}{\isacharcomma}{\kern0pt}{\isadigit{1}}{\isadigit{0}}{\isacharcomma}{\kern0pt}{\isadigit{1}}{\isadigit{1}}{\isacharparenright}{\kern0pt}\ \isakeywordONE{unfolding}\isamarkupfalse%
+\ kme{\isacharunderscore}{\kern0pt}store{\isacharunderscore}{\kern0pt}key{\isacharunderscore}{\kern0pt}sent{\isacharunderscore}{\kern0pt}def\ \ \isanewline
+\ \ \ \ \ \ \ \isakeywordONE{apply}\isamarkupfalse%
+\ {\isacharparenleft}{\kern0pt}auto\ split{\isacharcolon}{\kern0pt}\ option{\isachardot}{\kern0pt}splits\ if{\isacharunderscore}{\kern0pt}splits{\isacharparenright}{\kern0pt}\ \isakeywordONE{by}\isamarkupfalse%
+\ force{\isacharplus}{\kern0pt}\isanewline
+\ \ \ \ \isakeywordONE{moreover}\isamarkupfalse%
+\ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}{\isasymforall}n{\isacharprime}{\kern0pt}\ keyID\ keyVal{\isachardot}{\kern0pt}\ n{\isacharprime}{\kern0pt}\ {\isasymin}\ nodes\ {\isacharminus}{\kern0pt}\ {\isacharbraceleft}{\kern0pt}n{\isacharbraceright}{\kern0pt}\ {\isasymand}\ kme{\isacharunderscore}{\kern0pt}has{\isacharunderscore}{\kern0pt}key\ {\isacharparenleft}{\kern0pt}kme\ t\ n{\isacharprime}{\kern0pt}{\isacharparenright}{\kern0pt}\ keyID\ keyVal\ {\isasymlongrightarrow}\ qkd{\isacharunderscore}{\kern0pt}has{\isacharunderscore}{\kern0pt}key\ t\ keyID\ keyVal{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ {\isadigit{2}}{\isacharparenleft}{\kern0pt}{\isadigit{2}}{\isacharparenright}{\kern0pt}\ Kme{\isacharunderscore}{\kern0pt}KMPost{\isacharunderscore}{\kern0pt}NewKeyVal{\isacharparenleft}{\kern0pt}{\isadigit{2}}{\isacharcomma}{\kern0pt}{\isadigit{3}}{\isacharcomma}{\kern0pt}{\isadigit{1}}{\isadigit{1}}{\isacharparenright}{\kern0pt}\ \isakeywordONE{unfolding}\isamarkupfalse%
+\ kme{\isacharunderscore}{\kern0pt}store{\isacharunderscore}{\kern0pt}key{\isacharunderscore}{\kern0pt}sent{\isacharunderscore}{\kern0pt}def\ \isakeywordONE{by}\isamarkupfalse%
+\ auto\isanewline
+\ \ \ \ \isakeywordONE{ultimately}\isamarkupfalse%
+\ \isakeywordTHREE{show}\isamarkupfalse%
+\ {\isacharquery}{\kern0pt}case\isanewline
+\ \ \ \ \ \ \isakeywordONE{unfolding}\isamarkupfalse%
+\ kme{\isacharunderscore}{\kern0pt}store{\isacharunderscore}{\kern0pt}key{\isacharunderscore}{\kern0pt}sent{\isacharunderscore}{\kern0pt}def\ \isakeywordONE{by}\isamarkupfalse%
+\ blast\isanewline
+\ \ \isakeywordONE{next}\isamarkupfalse%
+\isanewline
+\ \ \ \ \isakeywordTHREE{case}\isamarkupfalse%
+\ {\isacharparenleft}{\kern0pt}Kme{\isacharunderscore}{\kern0pt}KMPut{\isacharunderscore}{\kern0pt}Confirm\ apps\ kmes\ bridges\ qkd\ net\ kmes{\isacharprime}{\kern0pt}\ net{\isacharprime}{\kern0pt}\ n\ sender\ otherKme\ keyID\ store\ route\ saeToKme\ bridgeIDs\ kmeIDs\ msgs{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}{\isasymAnd}keyID\ keyVal{\isachardot}{\kern0pt}\ qkd{\isacharunderscore}{\kern0pt}has{\isacharunderscore}{\kern0pt}key\ s\ keyID\ keyVal\ {\isasymlongleftrightarrow}\ qkd{\isacharunderscore}{\kern0pt}has{\isacharunderscore}{\kern0pt}key\ t\ keyID\ keyVal{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ Kme{\isacharunderscore}{\kern0pt}KMPut{\isacharunderscore}{\kern0pt}Confirm{\isacharparenleft}{\kern0pt}{\isadigit{2}}{\isacharcomma}{\kern0pt}{\isadigit{3}}{\isacharparenright}{\kern0pt}\ \isakeywordONE{by}\isamarkupfalse%
+\ force\isanewline
+\ \ \ \ \isakeywordONE{moreover}\isamarkupfalse%
+\ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}{\isasymAnd}keyID\ keyVal\ n{\isachardot}{\kern0pt}\ n\ {\isasymin}\ nodes\ \isanewline
+\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ {\isasymlongrightarrow}\ {\isacharparenleft}{\kern0pt}kme{\isacharunderscore}{\kern0pt}has{\isacharunderscore}{\kern0pt}key\ {\isacharparenleft}{\kern0pt}kme\ s\ n{\isacharparenright}{\kern0pt}\ keyID\ keyVal\ {\isasymlongleftrightarrow}\ kme{\isacharunderscore}{\kern0pt}has{\isacharunderscore}{\kern0pt}key\ {\isacharparenleft}{\kern0pt}kme\ t\ n{\isacharparenright}{\kern0pt}\ keyID\ keyVal{\isacharparenright}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ Kme{\isacharunderscore}{\kern0pt}KMPut{\isacharunderscore}{\kern0pt}Confirm{\isacharparenleft}{\kern0pt}{\isadigit{2}}{\isacharcomma}{\kern0pt}{\isadigit{3}}{\isacharcomma}{\kern0pt}{\isadigit{1}}{\isadigit{0}}{\isacharcomma}{\kern0pt}{\isadigit{1}}{\isadigit{1}}{\isacharparenright}{\kern0pt}\ \isakeywordONE{apply}\isamarkupfalse%
+\ simp\ \isakeywordONE{by}\isamarkupfalse%
+\ {\isacharparenleft}{\kern0pt}auto\ split{\isacharcolon}{\kern0pt}\ option{\isachardot}{\kern0pt}splits{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \isakeywordONE{ultimately}\isamarkupfalse%
+\ \isakeywordTHREE{show}\isamarkupfalse%
+\ {\isacharquery}{\kern0pt}case\ \isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ {\isadigit{2}}{\isacharparenleft}{\kern0pt}{\isadigit{2}}{\isacharparenright}{\kern0pt}\ \isakeywordONE{unfolding}\isamarkupfalse%
+\ kme{\isacharunderscore}{\kern0pt}store{\isacharunderscore}{\kern0pt}key{\isacharunderscore}{\kern0pt}sent{\isacharunderscore}{\kern0pt}def\ \isakeywordONE{by}\isamarkupfalse%
+\ meson\isanewline
+\ \ \isakeywordONE{next}\isamarkupfalse%
+\isanewline
+\ \ \ \ \isakeywordTHREE{case}\isamarkupfalse%
+\ {\isacharparenleft}{\kern0pt}Kme{\isacharunderscore}{\kern0pt}GetKey\ apps\ kmes\ bridges\ qkd\ net\ kmes{\isacharprime}{\kern0pt}\ net{\isacharprime}{\kern0pt}\ n\ sender\ host\ slaveSae\ store\ route\ saeToKme\ bridgeIDs\ kmeIDs\ msgs\ keyID\ val{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}{\isasymAnd}keyID\ keyVal{\isachardot}{\kern0pt}\ qkd{\isacharunderscore}{\kern0pt}has{\isacharunderscore}{\kern0pt}key\ s\ keyID\ keyVal\ {\isasymlongleftrightarrow}\ qkd{\isacharunderscore}{\kern0pt}has{\isacharunderscore}{\kern0pt}key\ t\ keyID\ keyVal{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ Kme{\isacharunderscore}{\kern0pt}GetKey{\isacharparenleft}{\kern0pt}{\isadigit{2}}{\isacharcomma}{\kern0pt}{\isadigit{3}}{\isacharparenright}{\kern0pt}\ \isakeywordONE{by}\isamarkupfalse%
+\ force\isanewline
+\ \ \ \ \isakeywordONE{moreover}\isamarkupfalse%
+\ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}{\isasymAnd}keyID\ keyVal\ n{\isachardot}{\kern0pt}\ n\ {\isasymin}\ nodes\ \isanewline
+\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ {\isasymlongrightarrow}\ {\isacharparenleft}{\kern0pt}kme{\isacharunderscore}{\kern0pt}has{\isacharunderscore}{\kern0pt}key\ {\isacharparenleft}{\kern0pt}kme\ s\ n{\isacharparenright}{\kern0pt}\ keyID\ keyVal\ {\isasymlongleftrightarrow}\ kme{\isacharunderscore}{\kern0pt}has{\isacharunderscore}{\kern0pt}key\ {\isacharparenleft}{\kern0pt}kme\ t\ n{\isacharparenright}{\kern0pt}\ keyID\ keyVal{\isacharparenright}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ Kme{\isacharunderscore}{\kern0pt}GetKey{\isacharparenleft}{\kern0pt}{\isadigit{2}}{\isacharcomma}{\kern0pt}{\isadigit{3}}{\isacharcomma}{\kern0pt}{\isadigit{1}}{\isadigit{0}}{\isacharcomma}{\kern0pt}{\isadigit{1}}{\isadigit{1}}{\isacharparenright}{\kern0pt}\ \isakeywordONE{by}\isamarkupfalse%
+\ auto\isanewline
+\ \ \ \ \isakeywordONE{ultimately}\isamarkupfalse%
+\ \isakeywordTHREE{show}\isamarkupfalse%
+\ {\isacharquery}{\kern0pt}case\ \isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ {\isadigit{2}}{\isacharparenleft}{\kern0pt}{\isadigit{2}}{\isacharparenright}{\kern0pt}\ \isakeywordONE{unfolding}\isamarkupfalse%
+\ kme{\isacharunderscore}{\kern0pt}store{\isacharunderscore}{\kern0pt}key{\isacharunderscore}{\kern0pt}sent{\isacharunderscore}{\kern0pt}def\ \isakeywordONE{by}\isamarkupfalse%
+\ meson\isanewline
+\ \ \isakeywordONE{next}\isamarkupfalse%
+\isanewline
+\ \ \ \ \isakeywordTHREE{case}\isamarkupfalse%
+\ {\isacharparenleft}{\kern0pt}Kme{\isacharunderscore}{\kern0pt}KMPut{\isacharunderscore}{\kern0pt}Reserve\ apps\ kmes\ bridges\ qkd\ net\ kmes{\isacharprime}{\kern0pt}\ net{\isacharprime}{\kern0pt}\ n\ sender\ otherKme\ slaveSae\ store\ route\ saeToKme\ bridgeIDs\ kmeIDs\ msgs\ keyID{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}{\isasymAnd}keyID\ keyVal{\isachardot}{\kern0pt}\ qkd{\isacharunderscore}{\kern0pt}has{\isacharunderscore}{\kern0pt}key\ s\ keyID\ keyVal\ {\isasymlongleftrightarrow}\ qkd{\isacharunderscore}{\kern0pt}has{\isacharunderscore}{\kern0pt}key\ t\ keyID\ keyVal{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ Kme{\isacharunderscore}{\kern0pt}KMPut{\isacharunderscore}{\kern0pt}Reserve{\isacharparenleft}{\kern0pt}{\isadigit{2}}{\isacharcomma}{\kern0pt}{\isadigit{3}}{\isacharparenright}{\kern0pt}\ \isakeywordONE{by}\isamarkupfalse%
+\ force\isanewline
+\ \ \ \ \isakeywordONE{moreover}\isamarkupfalse%
+\ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}{\isasymAnd}keyID\ keyVal\ n{\isachardot}{\kern0pt}\ n\ {\isasymin}\ nodes\ \isanewline
+\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ {\isasymlongrightarrow}\ {\isacharparenleft}{\kern0pt}kme{\isacharunderscore}{\kern0pt}has{\isacharunderscore}{\kern0pt}key\ {\isacharparenleft}{\kern0pt}kme\ s\ n{\isacharparenright}{\kern0pt}\ keyID\ keyVal\ {\isasymlongleftrightarrow}\ kme{\isacharunderscore}{\kern0pt}has{\isacharunderscore}{\kern0pt}key\ {\isacharparenleft}{\kern0pt}kme\ t\ n{\isacharparenright}{\kern0pt}\ keyID\ keyVal{\isacharparenright}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ Kme{\isacharunderscore}{\kern0pt}KMPut{\isacharunderscore}{\kern0pt}Reserve{\isacharparenleft}{\kern0pt}{\isadigit{2}}{\isacharcomma}{\kern0pt}{\isadigit{3}}{\isacharcomma}{\kern0pt}{\isadigit{1}}{\isadigit{0}}{\isacharcomma}{\kern0pt}{\isadigit{1}}{\isadigit{1}}{\isacharparenright}{\kern0pt}\ \isakeywordONE{apply}\isamarkupfalse%
+\ simp\ \isakeywordONE{by}\isamarkupfalse%
+\ {\isacharparenleft}{\kern0pt}auto\ split{\isacharcolon}{\kern0pt}\ option{\isachardot}{\kern0pt}splits{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \isakeywordONE{ultimately}\isamarkupfalse%
+\ \isakeywordTHREE{show}\isamarkupfalse%
+\ {\isacharquery}{\kern0pt}case\ \isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ {\isadigit{2}}{\isacharparenleft}{\kern0pt}{\isadigit{2}}{\isacharparenright}{\kern0pt}\ \isakeywordONE{unfolding}\isamarkupfalse%
+\ kme{\isacharunderscore}{\kern0pt}store{\isacharunderscore}{\kern0pt}key{\isacharunderscore}{\kern0pt}sent{\isacharunderscore}{\kern0pt}def\ \isakeywordONE{by}\isamarkupfalse%
+\ meson\isanewline
+\ \ \isakeywordONE{next}\isamarkupfalse%
+\isanewline
+\ \ \ \ \isakeywordTHREE{case}\isamarkupfalse%
+\ {\isacharparenleft}{\kern0pt}Kme{\isacharunderscore}{\kern0pt}GetKey{\isacharunderscore}{\kern0pt}Reserved\ apps\ kmes\ bridges\ qkd\ net\ kmes{\isacharprime}{\kern0pt}\ net{\isacharprime}{\kern0pt}\ n\ sender\ store\ keyID\ val\ conf\ res\ saeID\ route\ saeToKme\ bridgeIDs\ kmeIDs\ msgs{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}{\isasymAnd}keyID\ keyVal\ n{\isachardot}{\kern0pt}\ kme{\isacharunderscore}{\kern0pt}has{\isacharunderscore}{\kern0pt}key\ {\isacharparenleft}{\kern0pt}kme\ t\ n{\isacharparenright}{\kern0pt}\ keyID\ keyVal\ {\isasymlongrightarrow}\ kme{\isacharunderscore}{\kern0pt}has{\isacharunderscore}{\kern0pt}key\ {\isacharparenleft}{\kern0pt}kme\ s\ n{\isacharparenright}{\kern0pt}\ keyID\ keyVal{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ Kme{\isacharunderscore}{\kern0pt}GetKey{\isacharunderscore}{\kern0pt}Reserved{\isacharparenleft}{\kern0pt}{\isadigit{2}}{\isacharcomma}{\kern0pt}{\isadigit{3}}{\isacharcomma}{\kern0pt}{\isadigit{8}}{\isacharcomma}{\kern0pt}{\isadigit{1}}{\isadigit{0}}{\isacharcomma}{\kern0pt}{\isadigit{1}}{\isadigit{1}}{\isacharparenright}{\kern0pt}\ \isakeywordONE{by}\isamarkupfalse%
+\ auto\isanewline
+\ \ \ \ \isakeywordONE{moreover}\isamarkupfalse%
+\ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}{\isasymAnd}keyID\ keyVal{\isachardot}{\kern0pt}\ qkd{\isacharunderscore}{\kern0pt}has{\isacharunderscore}{\kern0pt}key\ s\ keyID\ keyVal\ {\isasymlongrightarrow}\ qkd{\isacharunderscore}{\kern0pt}has{\isacharunderscore}{\kern0pt}key\ t\ keyID\ keyVal{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ Kme{\isacharunderscore}{\kern0pt}GetKey{\isacharunderscore}{\kern0pt}Reserved{\isacharparenleft}{\kern0pt}{\isadigit{2}}{\isacharcomma}{\kern0pt}{\isadigit{3}}{\isacharparenright}{\kern0pt}\ \isakeywordONE{by}\isamarkupfalse%
+\ force\isanewline
+\ \ \ \ \isakeywordONE{ultimately}\isamarkupfalse%
+\ \isakeywordTHREE{show}\isamarkupfalse%
+\ {\isacharquery}{\kern0pt}case\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ {\isadigit{2}}{\isacharparenleft}{\kern0pt}{\isadigit{2}}{\isacharparenright}{\kern0pt}\ \isakeywordONE{unfolding}\isamarkupfalse%
+\ kme{\isacharunderscore}{\kern0pt}store{\isacharunderscore}{\kern0pt}key{\isacharunderscore}{\kern0pt}sent{\isacharunderscore}{\kern0pt}def\ \isakeywordONE{by}\isamarkupfalse%
+\ meson\isanewline
+\ \ \isakeywordONE{next}\isamarkupfalse%
+\isanewline
+\ \ \ \ \isakeywordTHREE{case}\isamarkupfalse%
+\ {\isacharparenleft}{\kern0pt}Kme{\isacharunderscore}{\kern0pt}GetKeyWithID{\isacharunderscore}{\kern0pt}IDFound\ apps\ kmes\ bridges\ qkd\ net\ kmes{\isacharprime}{\kern0pt}\ net{\isacharprime}{\kern0pt}\ n\ sender\ host\ store\ keyID\ val\ saeToKme\ bridgeIDs\ kmeIDs\ masterSae\ route\ msgs{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}{\isasymAnd}keyID\ keyVal\ n{\isachardot}{\kern0pt}\ kme{\isacharunderscore}{\kern0pt}has{\isacharunderscore}{\kern0pt}key\ {\isacharparenleft}{\kern0pt}kme\ t\ n{\isacharparenright}{\kern0pt}\ keyID\ keyVal\ {\isasymlongrightarrow}\ kme{\isacharunderscore}{\kern0pt}has{\isacharunderscore}{\kern0pt}key\ {\isacharparenleft}{\kern0pt}kme\ s\ n{\isacharparenright}{\kern0pt}\ keyID\ keyVal{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ Kme{\isacharunderscore}{\kern0pt}GetKeyWithID{\isacharunderscore}{\kern0pt}IDFound{\isacharparenleft}{\kern0pt}{\isadigit{2}}{\isacharcomma}{\kern0pt}{\isadigit{3}}{\isacharcomma}{\kern0pt}{\isadigit{8}}{\isacharcomma}{\kern0pt}{\isadigit{1}}{\isadigit{0}}{\isacharcomma}{\kern0pt}{\isadigit{1}}{\isadigit{1}}{\isacharparenright}{\kern0pt}\ \isakeywordONE{by}\isamarkupfalse%
+\ auto\isanewline
+\ \ \ \ \isakeywordONE{moreover}\isamarkupfalse%
+\ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}{\isasymAnd}keyID\ keyVal{\isachardot}{\kern0pt}\ qkd{\isacharunderscore}{\kern0pt}has{\isacharunderscore}{\kern0pt}key\ s\ keyID\ keyVal\ {\isasymlongrightarrow}\ qkd{\isacharunderscore}{\kern0pt}has{\isacharunderscore}{\kern0pt}key\ t\ keyID\ keyVal{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ Kme{\isacharunderscore}{\kern0pt}GetKeyWithID{\isacharunderscore}{\kern0pt}IDFound{\isacharparenleft}{\kern0pt}{\isadigit{2}}{\isacharcomma}{\kern0pt}{\isadigit{3}}{\isacharparenright}{\kern0pt}\ \isakeywordONE{by}\isamarkupfalse%
+\ force\isanewline
+\ \ \ \ \isakeywordONE{ultimately}\isamarkupfalse%
+\ \isakeywordTHREE{show}\isamarkupfalse%
+\ {\isacharquery}{\kern0pt}case\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ {\isadigit{2}}{\isacharparenleft}{\kern0pt}{\isadigit{2}}{\isacharparenright}{\kern0pt}\ \isakeywordONE{unfolding}\isamarkupfalse%
+\ kme{\isacharunderscore}{\kern0pt}store{\isacharunderscore}{\kern0pt}key{\isacharunderscore}{\kern0pt}sent{\isacharunderscore}{\kern0pt}def\ \isakeywordONE{by}\isamarkupfalse%
+\ meson\isanewline
+\ \ \isakeywordONE{next}\isamarkupfalse%
+\isanewline
+\ \ \ \ \isakeywordTHREE{case}\isamarkupfalse%
+\ {\isacharparenleft}{\kern0pt}Kme{\isacharunderscore}{\kern0pt}GetKeyWithID{\isacharunderscore}{\kern0pt}IDNotFound\ apps\ kmes\ bridges\ qkd\ net\ kmes{\isacharprime}{\kern0pt}\ net{\isacharprime}{\kern0pt}\ n\ sender\ host\ masterSae\ keyID\ store\ route\ nextKme\ keyID{\isadigit{2}}\ val{\isadigit{2}}\ saeToKme\ bridgeIDs\ kmeIDs\ msgs{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}{\isasymAnd}keyID\ keyVal{\isachardot}{\kern0pt}\ qkd{\isacharunderscore}{\kern0pt}has{\isacharunderscore}{\kern0pt}key\ s\ keyID\ keyVal\ {\isasymlongleftrightarrow}\ qkd{\isacharunderscore}{\kern0pt}has{\isacharunderscore}{\kern0pt}key\ t\ keyID\ keyVal{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ Kme{\isacharunderscore}{\kern0pt}GetKeyWithID{\isacharunderscore}{\kern0pt}IDNotFound{\isacharparenleft}{\kern0pt}{\isadigit{2}}{\isacharcomma}{\kern0pt}{\isadigit{3}}{\isacharparenright}{\kern0pt}\ \isakeywordONE{by}\isamarkupfalse%
+\ force\isanewline
+\ \ \ \ \isakeywordONE{moreover}\isamarkupfalse%
+\ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}{\isasymAnd}keyID\ keyVal\ n{\isachardot}{\kern0pt}\ n\ {\isasymin}\ nodes\ \isanewline
+\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ {\isasymlongrightarrow}\ {\isacharparenleft}{\kern0pt}kme{\isacharunderscore}{\kern0pt}has{\isacharunderscore}{\kern0pt}key\ {\isacharparenleft}{\kern0pt}kme\ s\ n{\isacharparenright}{\kern0pt}\ keyID\ keyVal\ {\isasymlongleftrightarrow}\ kme{\isacharunderscore}{\kern0pt}has{\isacharunderscore}{\kern0pt}key\ {\isacharparenleft}{\kern0pt}kme\ t\ n{\isacharparenright}{\kern0pt}\ keyID\ keyVal{\isacharparenright}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ Kme{\isacharunderscore}{\kern0pt}GetKeyWithID{\isacharunderscore}{\kern0pt}IDNotFound{\isacharparenleft}{\kern0pt}{\isadigit{2}}{\isacharcomma}{\kern0pt}{\isadigit{3}}{\isacharcomma}{\kern0pt}{\isadigit{1}}{\isadigit{2}}{\isacharcomma}{\kern0pt}{\isadigit{1}}{\isadigit{3}}{\isacharparenright}{\kern0pt}\ \isakeywordONE{by}\isamarkupfalse%
+\ auto\isanewline
+\ \ \ \ \isakeywordONE{ultimately}\isamarkupfalse%
+\ \isakeywordTHREE{show}\isamarkupfalse%
+\ {\isacharquery}{\kern0pt}case\ \isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ {\isadigit{2}}{\isacharparenleft}{\kern0pt}{\isadigit{2}}{\isacharparenright}{\kern0pt}\ \isakeywordONE{unfolding}\isamarkupfalse%
+\ kme{\isacharunderscore}{\kern0pt}store{\isacharunderscore}{\kern0pt}key{\isacharunderscore}{\kern0pt}sent{\isacharunderscore}{\kern0pt}def\ \isakeywordONE{by}\isamarkupfalse%
+\ meson\isanewline
+\ \ \isakeywordONE{next}\isamarkupfalse%
+\isanewline
+\ \ \ \ \isakeywordTHREE{case}\isamarkupfalse%
+\ {\isacharparenleft}{\kern0pt}Kme{\isacharunderscore}{\kern0pt}GetKeyWithID{\isacharunderscore}{\kern0pt}IDNotFound{\isacharunderscore}{\kern0pt}Reserved\ apps\ kmes\ bridges\ qkd\ net\ kmes{\isacharprime}{\kern0pt}\ net{\isacharprime}{\kern0pt}\ n\ nextKme\ masterSae\ slaveSae\ keyID\ keyID{\isadigit{2}}\ store\ route\ saeToKme\ bridgeIDs\ kmeIDs\ msgs{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}{\isasymAnd}keyID\ keyVal{\isachardot}{\kern0pt}\ qkd{\isacharunderscore}{\kern0pt}has{\isacharunderscore}{\kern0pt}key\ s\ keyID\ keyVal\ {\isasymlongleftrightarrow}\ qkd{\isacharunderscore}{\kern0pt}has{\isacharunderscore}{\kern0pt}key\ t\ keyID\ keyVal{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ Kme{\isacharunderscore}{\kern0pt}GetKeyWithID{\isacharunderscore}{\kern0pt}IDNotFound{\isacharunderscore}{\kern0pt}Reserved{\isacharparenleft}{\kern0pt}{\isadigit{2}}{\isacharcomma}{\kern0pt}{\isadigit{3}}{\isacharparenright}{\kern0pt}\ \isakeywordONE{by}\isamarkupfalse%
+\ force\isanewline
+\ \ \ \ \isakeywordONE{moreover}\isamarkupfalse%
+\ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}{\isasymAnd}keyID\ keyVal\ n{\isachardot}{\kern0pt}\ n\ {\isasymin}\ nodes\ \isanewline
+\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ {\isasymlongrightarrow}\ {\isacharparenleft}{\kern0pt}kme{\isacharunderscore}{\kern0pt}has{\isacharunderscore}{\kern0pt}key\ {\isacharparenleft}{\kern0pt}kme\ s\ n{\isacharparenright}{\kern0pt}\ keyID\ keyVal\ {\isasymlongleftrightarrow}\ kme{\isacharunderscore}{\kern0pt}has{\isacharunderscore}{\kern0pt}key\ {\isacharparenleft}{\kern0pt}kme\ t\ n{\isacharparenright}{\kern0pt}\ keyID\ keyVal{\isacharparenright}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ Kme{\isacharunderscore}{\kern0pt}GetKeyWithID{\isacharunderscore}{\kern0pt}IDNotFound{\isacharunderscore}{\kern0pt}Reserved{\isacharparenleft}{\kern0pt}{\isadigit{2}}{\isacharcomma}{\kern0pt}{\isadigit{3}}{\isacharcomma}{\kern0pt}{\isadigit{9}}{\isacharcomma}{\kern0pt}{\isadigit{1}}{\isadigit{0}}{\isacharparenright}{\kern0pt}\ \isakeywordONE{by}\isamarkupfalse%
+\ auto\isanewline
+\ \ \ \ \isakeywordONE{ultimately}\isamarkupfalse%
+\ \isakeywordTHREE{show}\isamarkupfalse%
+\ {\isacharquery}{\kern0pt}case\ \isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ {\isadigit{2}}{\isacharparenleft}{\kern0pt}{\isadigit{2}}{\isacharparenright}{\kern0pt}\ \isakeywordONE{unfolding}\isamarkupfalse%
+\ kme{\isacharunderscore}{\kern0pt}store{\isacharunderscore}{\kern0pt}key{\isacharunderscore}{\kern0pt}sent{\isacharunderscore}{\kern0pt}def\ \isakeywordONE{by}\isamarkupfalse%
+\ meson\isanewline
+\ \ \isakeywordONE{next}\isamarkupfalse%
+\isanewline
+\ \ \ \ \isakeywordTHREE{case}\isamarkupfalse%
+\ {\isacharparenleft}{\kern0pt}Kme{\isacharunderscore}{\kern0pt}KMGetKeyWithID{\isacharunderscore}{\kern0pt}IDFound\ apps\ kmes\ bridges\ qkd\ net\ kmes{\isacharprime}{\kern0pt}\ net{\isacharprime}{\kern0pt}\ n\ masterSae\ keyID\ keyID{\isadigit{2}}\ slaveSae\ store\ route\ saeToKme\ bridgeIDs\ kmeIDs\ sender\ msgs\ val\ val{\isadigit{2}}{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}{\isasymAnd}keyID\ keyVal\ n{\isachardot}{\kern0pt}\ kme{\isacharunderscore}{\kern0pt}has{\isacharunderscore}{\kern0pt}key\ {\isacharparenleft}{\kern0pt}kme\ t\ n{\isacharparenright}{\kern0pt}\ keyID\ keyVal\ {\isasymlongrightarrow}\ kme{\isacharunderscore}{\kern0pt}has{\isacharunderscore}{\kern0pt}key\ {\isacharparenleft}{\kern0pt}kme\ s\ n{\isacharparenright}{\kern0pt}\ keyID\ keyVal{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ Kme{\isacharunderscore}{\kern0pt}KMGetKeyWithID{\isacharunderscore}{\kern0pt}IDFound{\isacharparenleft}{\kern0pt}{\isadigit{2}}{\isacharcomma}{\kern0pt}{\isadigit{3}}{\isacharcomma}{\kern0pt}{\isadigit{8}}{\isacharcomma}{\kern0pt}{\isadigit{1}}{\isadigit{1}}{\isacharcomma}{\kern0pt}{\isadigit{1}}{\isadigit{2}}{\isacharparenright}{\kern0pt}\ \isakeywordONE{by}\isamarkupfalse%
+\ auto\isanewline
+\ \ \ \ \isakeywordONE{moreover}\isamarkupfalse%
+\ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}{\isasymAnd}keyID\ keyVal{\isachardot}{\kern0pt}\ qkd{\isacharunderscore}{\kern0pt}has{\isacharunderscore}{\kern0pt}key\ s\ keyID\ keyVal\ {\isasymlongrightarrow}\ qkd{\isacharunderscore}{\kern0pt}has{\isacharunderscore}{\kern0pt}key\ t\ keyID\ keyVal{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ Kme{\isacharunderscore}{\kern0pt}KMGetKeyWithID{\isacharunderscore}{\kern0pt}IDFound{\isacharparenleft}{\kern0pt}{\isadigit{2}}{\isacharcomma}{\kern0pt}{\isadigit{3}}{\isacharparenright}{\kern0pt}\ \isakeywordONE{by}\isamarkupfalse%
+\ force\isanewline
+\ \ \ \ \isakeywordONE{ultimately}\isamarkupfalse%
+\ \isakeywordTHREE{show}\isamarkupfalse%
+\ {\isacharquery}{\kern0pt}case\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ {\isadigit{2}}{\isacharparenleft}{\kern0pt}{\isadigit{2}}{\isacharparenright}{\kern0pt}\ \isakeywordONE{unfolding}\isamarkupfalse%
+\ kme{\isacharunderscore}{\kern0pt}store{\isacharunderscore}{\kern0pt}key{\isacharunderscore}{\kern0pt}sent{\isacharunderscore}{\kern0pt}def\ \isakeywordONE{by}\isamarkupfalse%
+\ meson\isanewline
+\ \ \isakeywordONE{next}\isamarkupfalse%
+\isanewline
+\ \ \ \ \isakeywordTHREE{case}\isamarkupfalse%
+\ {\isacharparenleft}{\kern0pt}Kme{\isacharunderscore}{\kern0pt}KMGetKeyWithID{\isacharunderscore}{\kern0pt}IDNotFound\ apps\ kmes\ bridges\ qkd\ net\ kmes{\isacharprime}{\kern0pt}\ net{\isacharprime}{\kern0pt}\ n\ nextKme\ masterSae\ keyID\ keyID{\isadigit{2}}\ slaveSae\ store\ val{\isadigit{2}}\ sender\ route\ keyID{\isadigit{3}}\ val{\isadigit{3}}\ saeToKme\ bridgeIDs\ kmeIDs\ msgs{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}{\isasymAnd}keyID\ keyVal{\isachardot}{\kern0pt}\ qkd{\isacharunderscore}{\kern0pt}has{\isacharunderscore}{\kern0pt}key\ s\ keyID\ keyVal\ {\isasymlongleftrightarrow}\ qkd{\isacharunderscore}{\kern0pt}has{\isacharunderscore}{\kern0pt}key\ t\ keyID\ keyVal{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ Kme{\isacharunderscore}{\kern0pt}KMGetKeyWithID{\isacharunderscore}{\kern0pt}IDNotFound{\isacharparenleft}{\kern0pt}{\isadigit{2}}{\isacharcomma}{\kern0pt}{\isadigit{3}}{\isacharparenright}{\kern0pt}\ \isakeywordONE{by}\isamarkupfalse%
+\ force\isanewline
+\ \ \ \ \isakeywordONE{moreover}\isamarkupfalse%
+\ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}{\isasymAnd}keyID\ keyVal\ n{\isachardot}{\kern0pt}\ n\ {\isasymin}\ nodes\ \isanewline
+\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ {\isasymlongrightarrow}\ {\isacharparenleft}{\kern0pt}kme{\isacharunderscore}{\kern0pt}has{\isacharunderscore}{\kern0pt}key\ {\isacharparenleft}{\kern0pt}kme\ s\ n{\isacharparenright}{\kern0pt}\ keyID\ keyVal\ {\isasymlongleftrightarrow}\ kme{\isacharunderscore}{\kern0pt}has{\isacharunderscore}{\kern0pt}key\ {\isacharparenleft}{\kern0pt}kme\ t\ n{\isacharparenright}{\kern0pt}\ keyID\ keyVal{\isacharparenright}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ Kme{\isacharunderscore}{\kern0pt}KMGetKeyWithID{\isacharunderscore}{\kern0pt}IDNotFound{\isacharparenleft}{\kern0pt}{\isadigit{2}}{\isacharcomma}{\kern0pt}{\isadigit{3}}{\isacharcomma}{\kern0pt}{\isadigit{1}}{\isadigit{4}}{\isacharcomma}{\kern0pt}{\isadigit{1}}{\isadigit{3}}{\isacharparenright}{\kern0pt}\ \isakeywordONE{by}\isamarkupfalse%
+\ auto\isanewline
+\ \ \ \ \isakeywordONE{ultimately}\isamarkupfalse%
+\ \isakeywordTHREE{show}\isamarkupfalse%
+\ {\isacharquery}{\kern0pt}case\ \isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ {\isadigit{2}}{\isacharparenleft}{\kern0pt}{\isadigit{2}}{\isacharparenright}{\kern0pt}\ \isakeywordONE{unfolding}\isamarkupfalse%
+\ kme{\isacharunderscore}{\kern0pt}store{\isacharunderscore}{\kern0pt}key{\isacharunderscore}{\kern0pt}sent{\isacharunderscore}{\kern0pt}def\ \isakeywordONE{by}\isamarkupfalse%
+\ meson\isanewline
+\ \ \isakeywordONE{next}\isamarkupfalse%
+\isanewline
+\ \ \ \ \isakeywordTHREE{case}\isamarkupfalse%
+\ {\isacharparenleft}{\kern0pt}Kme{\isacharunderscore}{\kern0pt}KMGetKeyWithID{\isacharunderscore}{\kern0pt}IDNotFound{\isacharunderscore}{\kern0pt}Reserved\ apps\ kmes\ bridges\ qkd\ net\ kmes{\isacharprime}{\kern0pt}\ net{\isacharprime}{\kern0pt}\ n\ nextKme\ prevKme\ masterSae\ keyID\ keyID{\isadigit{2}}\ slaveSae\ store\ route\ keyID{\isadigit{3}}\ saeToKme\ bridgeIDs\ kmeIDs\ msgs{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}{\isasymAnd}keyID\ keyVal{\isachardot}{\kern0pt}\ qkd{\isacharunderscore}{\kern0pt}has{\isacharunderscore}{\kern0pt}key\ s\ keyID\ keyVal\ {\isasymlongleftrightarrow}\ qkd{\isacharunderscore}{\kern0pt}has{\isacharunderscore}{\kern0pt}key\ t\ keyID\ keyVal{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ Kme{\isacharunderscore}{\kern0pt}KMGetKeyWithID{\isacharunderscore}{\kern0pt}IDNotFound{\isacharunderscore}{\kern0pt}Reserved{\isacharparenleft}{\kern0pt}{\isadigit{2}}{\isacharcomma}{\kern0pt}{\isadigit{3}}{\isacharparenright}{\kern0pt}\ \isakeywordONE{by}\isamarkupfalse%
+\ force\isanewline
+\ \ \ \ \isakeywordONE{moreover}\isamarkupfalse%
+\ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}{\isasymAnd}keyID\ keyVal\ n{\isachardot}{\kern0pt}\ n\ {\isasymin}\ nodes\ \isanewline
+\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ {\isasymlongrightarrow}\ {\isacharparenleft}{\kern0pt}kme{\isacharunderscore}{\kern0pt}has{\isacharunderscore}{\kern0pt}key\ {\isacharparenleft}{\kern0pt}kme\ s\ n{\isacharparenright}{\kern0pt}\ keyID\ keyVal\ {\isasymlongleftrightarrow}\ kme{\isacharunderscore}{\kern0pt}has{\isacharunderscore}{\kern0pt}key\ {\isacharparenleft}{\kern0pt}kme\ t\ n{\isacharparenright}{\kern0pt}\ keyID\ keyVal{\isacharparenright}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ Kme{\isacharunderscore}{\kern0pt}KMGetKeyWithID{\isacharunderscore}{\kern0pt}IDNotFound{\isacharunderscore}{\kern0pt}Reserved{\isacharparenleft}{\kern0pt}{\isadigit{2}}{\isacharcomma}{\kern0pt}{\isadigit{3}}{\isacharcomma}{\kern0pt}{\isadigit{9}}{\isacharcomma}{\kern0pt}{\isadigit{1}}{\isadigit{0}}{\isacharparenright}{\kern0pt}\ \isakeywordONE{by}\isamarkupfalse%
+\ auto\isanewline
+\ \ \ \ \isakeywordONE{ultimately}\isamarkupfalse%
+\ \isakeywordTHREE{show}\isamarkupfalse%
+\ {\isacharquery}{\kern0pt}case\ \isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ {\isadigit{2}}{\isacharparenleft}{\kern0pt}{\isadigit{2}}{\isacharparenright}{\kern0pt}\ \isakeywordONE{unfolding}\isamarkupfalse%
+\ kme{\isacharunderscore}{\kern0pt}store{\isacharunderscore}{\kern0pt}key{\isacharunderscore}{\kern0pt}sent{\isacharunderscore}{\kern0pt}def\ \isakeywordONE{by}\isamarkupfalse%
+\ meson\isanewline
+\ \ \isakeywordONE{next}\isamarkupfalse%
+\isanewline
+\ \ \ \ \isakeywordTHREE{case}\isamarkupfalse%
+\ {\isacharparenleft}{\kern0pt}Kme{\isacharunderscore}{\kern0pt}KMGetKeyWithID{\isacharunderscore}{\kern0pt}IDNotFound{\isacharunderscore}{\kern0pt}Return\ apps\ kmes\ bridges\ qkd\ net\ kmes{\isacharprime}{\kern0pt}\ net{\isacharprime}{\kern0pt}\ n\ nextKme\ prevKme\ keyID\ keyVal{\isacharprime}{\kern0pt}\ store\ keyID{\isadigit{2}}\ val{\isadigit{2}}\ keyID{\isadigit{3}}\ val{\isadigit{3}}\ masterSae\ route\ saeToKme\ bridgeIDs\ kmeIDs\ msgs\ slaveSae{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}{\isasymAnd}keyID\ keyVal\ n{\isachardot}{\kern0pt}\ kme{\isacharunderscore}{\kern0pt}has{\isacharunderscore}{\kern0pt}key\ {\isacharparenleft}{\kern0pt}kme\ t\ n{\isacharparenright}{\kern0pt}\ keyID\ keyVal\ {\isasymlongrightarrow}\ kme{\isacharunderscore}{\kern0pt}has{\isacharunderscore}{\kern0pt}key\ {\isacharparenleft}{\kern0pt}kme\ s\ n{\isacharparenright}{\kern0pt}\ keyID\ keyVal{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ Kme{\isacharunderscore}{\kern0pt}KMGetKeyWithID{\isacharunderscore}{\kern0pt}IDNotFound{\isacharunderscore}{\kern0pt}Return{\isacharparenleft}{\kern0pt}{\isadigit{2}}{\isacharcomma}{\kern0pt}{\isadigit{3}}{\isacharcomma}{\kern0pt}{\isadigit{8}}{\isacharcomma}{\kern0pt}{\isadigit{1}}{\isadigit{1}}{\isacharcomma}{\kern0pt}{\isadigit{1}}{\isadigit{2}}{\isacharparenright}{\kern0pt}\ \isakeywordONE{by}\isamarkupfalse%
+\ auto\isanewline
+\ \ \ \ \isakeywordONE{moreover}\isamarkupfalse%
+\ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}{\isasymAnd}keyID\ keyVal{\isachardot}{\kern0pt}\ qkd{\isacharunderscore}{\kern0pt}has{\isacharunderscore}{\kern0pt}key\ s\ keyID\ keyVal\ {\isasymlongrightarrow}\ qkd{\isacharunderscore}{\kern0pt}has{\isacharunderscore}{\kern0pt}key\ t\ keyID\ keyVal{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ Kme{\isacharunderscore}{\kern0pt}KMGetKeyWithID{\isacharunderscore}{\kern0pt}IDNotFound{\isacharunderscore}{\kern0pt}Return{\isacharparenleft}{\kern0pt}{\isadigit{2}}{\isacharcomma}{\kern0pt}{\isadigit{3}}{\isacharparenright}{\kern0pt}\ \isakeywordONE{by}\isamarkupfalse%
+\ force\isanewline
+\ \ \ \ \isakeywordONE{ultimately}\isamarkupfalse%
+\ \isakeywordTHREE{show}\isamarkupfalse%
+\ {\isacharquery}{\kern0pt}case\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ {\isadigit{2}}{\isacharparenleft}{\kern0pt}{\isadigit{2}}{\isacharparenright}{\kern0pt}\ \isakeywordONE{unfolding}\isamarkupfalse%
+\ kme{\isacharunderscore}{\kern0pt}store{\isacharunderscore}{\kern0pt}key{\isacharunderscore}{\kern0pt}sent{\isacharunderscore}{\kern0pt}def\ \isakeywordONE{by}\isamarkupfalse%
+\ meson\isanewline
+\ \ \isakeywordONE{next}\isamarkupfalse%
+\isanewline
+\ \ \ \ \isakeywordTHREE{case}\isamarkupfalse%
+\ {\isacharparenleft}{\kern0pt}Kme{\isacharunderscore}{\kern0pt}GetKeyWithID{\isacharunderscore}{\kern0pt}IDNotFound{\isacharunderscore}{\kern0pt}Return\ apps\ kmes\ bridges\ qkd\ net\ kmes{\isacharprime}{\kern0pt}\ net{\isacharprime}{\kern0pt}\ n\ nextKme\ keyID\ keyVal{\isacharprime}{\kern0pt}\ store\ keyID{\isadigit{2}}\ val{\isadigit{2}}\ masterSae\ sender\ route\ saeToKme\ bridgeIDs\ kmeIDs\ msgs{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}{\isasymAnd}keyID\ keyVal\ n{\isachardot}{\kern0pt}\ kme{\isacharunderscore}{\kern0pt}has{\isacharunderscore}{\kern0pt}key\ {\isacharparenleft}{\kern0pt}kme\ t\ n{\isacharparenright}{\kern0pt}\ keyID\ keyVal\ {\isasymlongrightarrow}\ kme{\isacharunderscore}{\kern0pt}has{\isacharunderscore}{\kern0pt}key\ {\isacharparenleft}{\kern0pt}kme\ s\ n{\isacharparenright}{\kern0pt}\ keyID\ keyVal{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ Kme{\isacharunderscore}{\kern0pt}GetKeyWithID{\isacharunderscore}{\kern0pt}IDNotFound{\isacharunderscore}{\kern0pt}Return{\isacharparenleft}{\kern0pt}{\isadigit{2}}{\isacharcomma}{\kern0pt}{\isadigit{3}}{\isacharcomma}{\kern0pt}{\isadigit{7}}{\isacharcomma}{\kern0pt}{\isadigit{9}}{\isacharcomma}{\kern0pt}{\isadigit{1}}{\isadigit{0}}{\isacharcomma}{\kern0pt}{\isadigit{1}}{\isadigit{1}}{\isacharparenright}{\kern0pt}\ \isakeywordONE{by}\isamarkupfalse%
+\ auto\isanewline
+\ \ \ \ \isakeywordONE{moreover}\isamarkupfalse%
+\ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}{\isasymAnd}keyID\ keyVal{\isachardot}{\kern0pt}\ qkd{\isacharunderscore}{\kern0pt}has{\isacharunderscore}{\kern0pt}key\ s\ keyID\ keyVal\ {\isasymlongrightarrow}\ qkd{\isacharunderscore}{\kern0pt}has{\isacharunderscore}{\kern0pt}key\ t\ keyID\ keyVal{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ Kme{\isacharunderscore}{\kern0pt}GetKeyWithID{\isacharunderscore}{\kern0pt}IDNotFound{\isacharunderscore}{\kern0pt}Return{\isacharparenleft}{\kern0pt}{\isadigit{2}}{\isacharcomma}{\kern0pt}{\isadigit{3}}{\isacharparenright}{\kern0pt}\ \isakeywordONE{by}\isamarkupfalse%
+\ force\isanewline
+\ \ \ \ \isakeywordONE{ultimately}\isamarkupfalse%
+\ \isakeywordTHREE{show}\isamarkupfalse%
+\ {\isacharquery}{\kern0pt}case\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ {\isadigit{2}}{\isacharparenleft}{\kern0pt}{\isadigit{2}}{\isacharparenright}{\kern0pt}\ \isakeywordONE{unfolding}\isamarkupfalse%
+\ kme{\isacharunderscore}{\kern0pt}store{\isacharunderscore}{\kern0pt}key{\isacharunderscore}{\kern0pt}sent{\isacharunderscore}{\kern0pt}def\ \isakeywordONE{by}\isamarkupfalse%
+\ meson\isanewline
+\ \ \isakeywordONE{next}\isamarkupfalse%
+\isanewline
+\ \ \ \ \isakeywordTHREE{case}\isamarkupfalse%
+\ {\isacharparenleft}{\kern0pt}Kme{\isacharunderscore}{\kern0pt}Send\ apps\ kmes\ bridges\ qkd\ net\ kmes{\isacharprime}{\kern0pt}\ net{\isacharprime}{\kern0pt}\ n\ msgs\ rcpt\ msg\ appState{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}{\isasymAnd}keyID\ keyVal{\isachardot}{\kern0pt}\ qkd{\isacharunderscore}{\kern0pt}has{\isacharunderscore}{\kern0pt}key\ s\ keyID\ keyVal\ {\isasymlongleftrightarrow}\ qkd{\isacharunderscore}{\kern0pt}has{\isacharunderscore}{\kern0pt}key\ t\ keyID\ keyVal{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ Kme{\isacharunderscore}{\kern0pt}Send{\isacharparenleft}{\kern0pt}{\isadigit{2}}{\isacharcomma}{\kern0pt}{\isadigit{3}}{\isacharcomma}{\kern0pt}{\isadigit{7}}{\isacharcomma}{\kern0pt}{\isadigit{9}}{\isacharcomma}{\kern0pt}{\isadigit{1}}{\isadigit{0}}{\isacharparenright}{\kern0pt}\ \isakeywordONE{by}\isamarkupfalse%
+\ force\isanewline
+\ \ \ \ \isakeywordONE{moreover}\isamarkupfalse%
+\ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}{\isasymAnd}keyID\ keyVal\ n{\isachardot}{\kern0pt}\ n\ {\isasymin}\ nodes\ \isanewline
+\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ {\isasymlongrightarrow}\ {\isacharparenleft}{\kern0pt}kme{\isacharunderscore}{\kern0pt}has{\isacharunderscore}{\kern0pt}key\ {\isacharparenleft}{\kern0pt}kme\ s\ n{\isacharparenright}{\kern0pt}\ keyID\ keyVal\ {\isasymlongleftrightarrow}\ kme{\isacharunderscore}{\kern0pt}has{\isacharunderscore}{\kern0pt}key\ {\isacharparenleft}{\kern0pt}kme\ t\ n{\isacharparenright}{\kern0pt}\ keyID\ keyVal{\isacharparenright}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ Kme{\isacharunderscore}{\kern0pt}Send{\isacharparenleft}{\kern0pt}{\isadigit{2}}{\isacharcomma}{\kern0pt}{\isadigit{3}}{\isacharcomma}{\kern0pt}{\isadigit{9}}{\isacharcomma}{\kern0pt}{\isadigit{1}}{\isadigit{0}}{\isacharparenright}{\kern0pt}\ kme{\isacharunderscore}{\kern0pt}has{\isacharunderscore}{\kern0pt}key{\isachardot}{\kern0pt}elims{\isacharparenleft}{\kern0pt}{\isadigit{2}}{\isacharparenright}{\kern0pt}\ \isakeywordONE{apply}\isamarkupfalse%
+\ auto\ \isakeywordONE{by}\isamarkupfalse%
+\ force{\isacharplus}{\kern0pt}\isanewline
+\ \ \ \ \isakeywordONE{ultimately}\isamarkupfalse%
+\ \isakeywordTHREE{show}\isamarkupfalse%
+\ {\isacharquery}{\kern0pt}case\ \isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ {\isadigit{2}}{\isacharparenleft}{\kern0pt}{\isadigit{2}}{\isacharparenright}{\kern0pt}\ \isakeywordONE{unfolding}\isamarkupfalse%
+\ kme{\isacharunderscore}{\kern0pt}store{\isacharunderscore}{\kern0pt}key{\isacharunderscore}{\kern0pt}sent{\isacharunderscore}{\kern0pt}def\ \isakeywordONE{by}\isamarkupfalse%
+\ meson\isanewline
+\ \ \isakeywordONE{next}\isamarkupfalse%
+\isanewline
+\ \ \ \ \isakeywordTHREE{case}\isamarkupfalse%
+\ {\isacharparenleft}{\kern0pt}Qkd{\isacharunderscore}{\kern0pt}Send\ apps\ kmes\ bridges\ qkd\ net\ qkd{\isacharprime}{\kern0pt}\ net{\isacharprime}{\kern0pt}\ pid\ gen\ sent\ rcpt\ keyID\ keyVal{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}{\isasymAnd}keyID\ keyVal{\isachardot}{\kern0pt}\ qkd{\isacharunderscore}{\kern0pt}has{\isacharunderscore}{\kern0pt}key\ s\ keyID\ keyVal\ {\isasymlongleftrightarrow}\ qkd{\isacharunderscore}{\kern0pt}has{\isacharunderscore}{\kern0pt}key\ t\ keyID\ keyVal{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ Qkd{\isacharunderscore}{\kern0pt}Send{\isacharparenleft}{\kern0pt}{\isadigit{2}}{\isacharcomma}{\kern0pt}{\isadigit{3}}{\isacharcomma}{\kern0pt}{\isadigit{7}}{\isacharcomma}{\kern0pt}{\isadigit{9}}{\isacharcomma}{\kern0pt}{\isadigit{1}}{\isadigit{0}}{\isacharparenright}{\kern0pt}\ \isakeywordONE{by}\isamarkupfalse%
+\ force\isanewline
+\ \ \ \ \isakeywordONE{then}\isamarkupfalse%
+\ \isakeywordTHREE{show}\isamarkupfalse%
+\ {\isacharquery}{\kern0pt}case\ \isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ {\isadigit{2}}{\isacharparenleft}{\kern0pt}{\isadigit{2}}{\isacharparenright}{\kern0pt}\ Qkd{\isacharunderscore}{\kern0pt}Send{\isacharparenleft}{\kern0pt}{\isadigit{2}}{\isacharcomma}{\kern0pt}{\isadigit{3}}{\isacharparenright}{\kern0pt}\ \isakeywordONE{unfolding}\isamarkupfalse%
+\ kme{\isacharunderscore}{\kern0pt}store{\isacharunderscore}{\kern0pt}key{\isacharunderscore}{\kern0pt}sent{\isacharunderscore}{\kern0pt}def\ \isakeywordONE{by}\isamarkupfalse%
+\ simp\isanewline
+\ \ \isakeywordONE{qed}\isamarkupfalse%
+\isanewline
+\ \ {\isacharparenleft}{\kern0pt}use\ {\isadigit{2}}{\isacharparenleft}{\kern0pt}{\isadigit{2}}{\isacharparenright}{\kern0pt}\ \isakeywordTWO{in}\ {\isacartoucheopen}auto\ simp{\isacharcolon}{\kern0pt}\ kme{\isacharunderscore}{\kern0pt}store{\isacharunderscore}{\kern0pt}key{\isacharunderscore}{\kern0pt}sent{\isacharunderscore}{\kern0pt}def{\isacartoucheclose}{\isacharparenright}{\kern0pt}\isanewline
+\isakeywordONE{qed}\isamarkupfalse%
+%
+\endisatagproof
+{\isafoldproof}%
+%
+\isadelimproof
+\isanewline
+%
+\endisadelimproof
+\isanewline
+\isakeywordTWO{end}\isamarkupfalse%
+\isanewline
+%
+\isadelimtheory
+\isanewline
+%
+\endisadelimtheory
+%
+\isatagtheory
+\isakeywordTWO{end}\isamarkupfalse%
+%
+\endisatagtheory
+{\isafoldtheory}%
+%
+\isadelimtheory
+%
+\endisadelimtheory
+%
+\end{isabellebody}%
+\endinput
+%:%file=~/source/repos/Bachelor/QKD/HOLCF/QKD_inv_kme_store_key_sent.thy%:%
+%:%10=1%:%
+%:%11=1%:%
+%:%12=2%:%
+%:%13=3%:%
+%:%14=4%:%
+%:%15=5%:%
+%:%20=5%:%
+%:%23=6%:%
+%:%24=7%:%
+%:%25=7%:%
+%:%26=8%:%
+%:%27=9%:%
+%:%28=10%:%
+%:%29=10%:%
+%:%30=11%:%
+%:%33=12%:%
+%:%37=12%:%
+%:%38=12%:%
+%:%43=12%:%
+%:%46=13%:%
+%:%47=14%:%
+%:%48=14%:%
+%:%49=15%:%
+%:%52=16%:%
+%:%56=16%:%
+%:%57=16%:%
+%:%62=16%:%
+%:%65=17%:%
+%:%66=18%:%
+%:%67=18%:%
+%:%68=19%:%
+%:%75=20%:%
+%:%76=20%:%
+%:%77=21%:%
+%:%78=21%:%
+%:%79=22%:%
+%:%80=22%:%
+%:%81=22%:%
+%:%82=23%:%
+%:%83=23%:%
+%:%84=24%:%
+%:%85=24%:%
+%:%86=25%:%
+%:%87=25%:%
+%:%88=25%:%
+%:%89=26%:%
+%:%90=26%:%
+%:%91=26%:%
+%:%92=27%:%
+%:%93=27%:%
+%:%94=28%:%
+%:%95=28%:%
+%:%96=29%:%
+%:%97=29%:%
+%:%98=30%:%
+%:%99=30%:%
+%:%100=30%:%
+%:%101=31%:%
+%:%102=31%:%
+%:%103=32%:%
+%:%104=32%:%
+%:%105=33%:%
+%:%106=33%:%
+%:%107=34%:%
+%:%108=34%:%
+%:%109=34%:%
+%:%110=35%:%
+%:%111=35%:%
+%:%112=35%:%
+%:%113=36%:%
+%:%114=36%:%
+%:%115=37%:%
+%:%116=37%:%
+%:%117=37%:%
+%:%118=38%:%
+%:%119=38%:%
+%:%120=38%:%
+%:%121=39%:%
+%:%122=39%:%
+%:%123=40%:%
+%:%124=40%:%
+%:%125=40%:%
+%:%126=41%:%
+%:%127=41%:%
+%:%128=41%:%
+%:%129=42%:%
+%:%130=42%:%
+%:%131=42%:%
+%:%132=43%:%
+%:%133=43%:%
+%:%134=43%:%
+%:%135=44%:%
+%:%136=44%:%
+%:%137=44%:%
+%:%138=45%:%
+%:%139=45%:%
+%:%140=45%:%
+%:%141=46%:%
+%:%142=46%:%
+%:%143=46%:%
+%:%144=47%:%
+%:%145=47%:%
+%:%146=47%:%
+%:%147=47%:%
+%:%148=48%:%
+%:%149=48%:%
+%:%150=48%:%
+%:%151=49%:%
+%:%152=49%:%
+%:%153=49%:%
+%:%154=50%:%
+%:%155=50%:%
+%:%156=51%:%
+%:%157=51%:%
+%:%158=52%:%
+%:%159=52%:%
+%:%160=53%:%
+%:%161=53%:%
+%:%162=53%:%
+%:%163=54%:%
+%:%164=54%:%
+%:%165=54%:%
+%:%166=55%:%
+%:%167=56%:%
+%:%168=56%:%
+%:%169=56%:%
+%:%170=56%:%
+%:%171=57%:%
+%:%172=57%:%
+%:%173=57%:%
+%:%174=58%:%
+%:%175=58%:%
+%:%176=58%:%
+%:%177=58%:%
+%:%178=59%:%
+%:%179=59%:%
+%:%180=60%:%
+%:%181=60%:%
+%:%182=61%:%
+%:%183=61%:%
+%:%184=62%:%
+%:%185=62%:%
+%:%186=62%:%
+%:%187=63%:%
+%:%188=63%:%
+%:%189=63%:%
+%:%190=64%:%
+%:%191=65%:%
+%:%192=65%:%
+%:%193=65%:%
+%:%194=66%:%
+%:%195=66%:%
+%:%196=66%:%
+%:%197=67%:%
+%:%198=67%:%
+%:%199=67%:%
+%:%200=67%:%
+%:%201=68%:%
+%:%202=68%:%
+%:%203=69%:%
+%:%204=69%:%
+%:%205=70%:%
+%:%206=70%:%
+%:%207=71%:%
+%:%208=71%:%
+%:%209=71%:%
+%:%210=72%:%
+%:%211=72%:%
+%:%212=72%:%
+%:%213=73%:%
+%:%214=74%:%
+%:%215=74%:%
+%:%216=74%:%
+%:%217=74%:%
+%:%218=75%:%
+%:%219=75%:%
+%:%220=75%:%
+%:%221=76%:%
+%:%222=76%:%
+%:%223=76%:%
+%:%224=76%:%
+%:%225=77%:%
+%:%226=77%:%
+%:%227=78%:%
+%:%228=78%:%
+%:%229=79%:%
+%:%230=79%:%
+%:%231=80%:%
+%:%232=80%:%
+%:%233=80%:%
+%:%234=81%:%
+%:%235=81%:%
+%:%236=81%:%
+%:%237=82%:%
+%:%238=82%:%
+%:%239=82%:%
+%:%240=83%:%
+%:%241=83%:%
+%:%242=83%:%
+%:%243=84%:%
+%:%244=84%:%
+%:%245=84%:%
+%:%246=84%:%
+%:%247=85%:%
+%:%248=85%:%
+%:%249=86%:%
+%:%250=86%:%
+%:%251=87%:%
+%:%252=87%:%
+%:%253=88%:%
+%:%254=88%:%
+%:%255=88%:%
+%:%256=89%:%
+%:%257=89%:%
+%:%258=89%:%
+%:%259=90%:%
+%:%260=90%:%
+%:%261=90%:%
+%:%262=91%:%
+%:%263=91%:%
+%:%264=91%:%
+%:%265=92%:%
+%:%266=92%:%
+%:%267=92%:%
+%:%268=92%:%
+%:%269=93%:%
+%:%270=93%:%
+%:%271=94%:%
+%:%272=94%:%
+%:%273=95%:%
+%:%274=95%:%
+%:%275=96%:%
+%:%276=96%:%
+%:%277=96%:%
+%:%278=97%:%
+%:%279=97%:%
+%:%280=97%:%
+%:%281=98%:%
+%:%282=99%:%
+%:%283=99%:%
+%:%284=99%:%
+%:%285=100%:%
+%:%286=100%:%
+%:%287=100%:%
+%:%288=101%:%
+%:%289=101%:%
+%:%290=101%:%
+%:%291=101%:%
+%:%292=102%:%
+%:%293=102%:%
+%:%294=103%:%
+%:%295=103%:%
+%:%296=104%:%
+%:%297=104%:%
+%:%298=105%:%
+%:%299=105%:%
+%:%300=105%:%
+%:%301=106%:%
+%:%302=106%:%
+%:%303=106%:%
+%:%304=107%:%
+%:%305=108%:%
+%:%306=108%:%
+%:%307=108%:%
+%:%308=109%:%
+%:%309=109%:%
+%:%310=109%:%
+%:%311=110%:%
+%:%312=110%:%
+%:%313=110%:%
+%:%314=110%:%
+%:%315=111%:%
+%:%316=111%:%
+%:%317=112%:%
+%:%318=112%:%
+%:%319=113%:%
+%:%320=113%:%
+%:%321=114%:%
+%:%322=114%:%
+%:%323=114%:%
+%:%324=115%:%
+%:%325=115%:%
+%:%326=115%:%
+%:%327=116%:%
+%:%328=116%:%
+%:%329=116%:%
+%:%330=117%:%
+%:%331=117%:%
+%:%332=117%:%
+%:%333=118%:%
+%:%334=118%:%
+%:%335=118%:%
+%:%336=118%:%
+%:%337=119%:%
+%:%338=119%:%
+%:%339=120%:%
+%:%340=120%:%
+%:%341=121%:%
+%:%342=121%:%
+%:%343=122%:%
+%:%344=122%:%
+%:%345=122%:%
+%:%346=123%:%
+%:%347=123%:%
+%:%348=123%:%
+%:%349=124%:%
+%:%350=125%:%
+%:%351=125%:%
+%:%352=125%:%
+%:%353=126%:%
+%:%354=126%:%
+%:%355=126%:%
+%:%356=127%:%
+%:%357=127%:%
+%:%358=127%:%
+%:%359=127%:%
+%:%360=128%:%
+%:%361=128%:%
+%:%362=129%:%
+%:%363=129%:%
+%:%364=130%:%
+%:%365=130%:%
+%:%366=131%:%
+%:%367=131%:%
+%:%368=131%:%
+%:%369=132%:%
+%:%370=132%:%
+%:%371=132%:%
+%:%372=133%:%
+%:%373=134%:%
+%:%374=134%:%
+%:%375=134%:%
+%:%376=135%:%
+%:%377=135%:%
+%:%378=135%:%
+%:%379=136%:%
+%:%380=136%:%
+%:%381=136%:%
+%:%382=136%:%
+%:%383=137%:%
+%:%384=137%:%
+%:%385=138%:%
+%:%386=138%:%
+%:%387=139%:%
+%:%388=139%:%
+%:%389=140%:%
+%:%390=140%:%
+%:%391=140%:%
+%:%392=141%:%
+%:%393=141%:%
+%:%394=141%:%
+%:%395=142%:%
+%:%396=142%:%
+%:%397=142%:%
+%:%398=143%:%
+%:%399=143%:%
+%:%400=143%:%
+%:%401=144%:%
+%:%402=144%:%
+%:%403=144%:%
+%:%404=144%:%
+%:%405=145%:%
+%:%406=145%:%
+%:%407=146%:%
+%:%408=146%:%
+%:%409=147%:%
+%:%410=147%:%
+%:%411=148%:%
+%:%412=148%:%
+%:%413=148%:%
+%:%414=149%:%
+%:%415=149%:%
+%:%416=149%:%
+%:%417=150%:%
+%:%418=150%:%
+%:%419=150%:%
+%:%420=151%:%
+%:%421=151%:%
+%:%422=151%:%
+%:%423=152%:%
+%:%424=152%:%
+%:%425=152%:%
+%:%426=152%:%
+%:%427=153%:%
+%:%428=153%:%
+%:%429=154%:%
+%:%430=154%:%
+%:%431=155%:%
+%:%432=155%:%
+%:%433=156%:%
+%:%434=156%:%
+%:%435=156%:%
+%:%436=157%:%
+%:%437=157%:%
+%:%438=157%:%
+%:%439=158%:%
+%:%440=159%:%
+%:%441=159%:%
+%:%442=159%:%
+%:%443=159%:%
+%:%444=160%:%
+%:%445=160%:%
+%:%446=160%:%
+%:%447=161%:%
+%:%448=161%:%
+%:%449=161%:%
+%:%450=161%:%
+%:%451=162%:%
+%:%452=162%:%
+%:%453=163%:%
+%:%454=163%:%
+%:%455=164%:%
+%:%456=164%:%
+%:%457=165%:%
+%:%458=165%:%
+%:%459=165%:%
+%:%460=166%:%
+%:%461=166%:%
+%:%462=166%:%
+%:%463=167%:%
+%:%464=167%:%
+%:%465=167%:%
+%:%466=167%:%
+%:%467=168%:%
+%:%468=168%:%
+%:%469=169%:%
+%:%470=170%:%
+%:%476=170%:%
+%:%479=171%:%
+%:%480=172%:%
+%:%481=172%:%
+%:%484=173%:%
+%:%489=174%:%

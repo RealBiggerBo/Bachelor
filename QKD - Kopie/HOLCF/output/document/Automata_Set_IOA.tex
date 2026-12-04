@@ -1,0 +1,316 @@
+%
+\begin{isabellebody}%
+\setisabellecontext{Automata{\isacharunderscore}{\kern0pt}Set{\isacharunderscore}{\kern0pt}IOA}%
+%
+\isadelimtheory
+%
+\endisadelimtheory
+%
+\isatagtheory
+\isakeywordONE{theory}\isamarkupfalse%
+\ Automata{\isacharunderscore}{\kern0pt}Set{\isacharunderscore}{\kern0pt}IOA\isanewline
+\ \ \isakeywordTWO{imports}\ Automata{\isacharunderscore}{\kern0pt}IOA\ Automata{\isacharunderscore}{\kern0pt}Set{\isacharunderscore}{\kern0pt}Ext\isanewline
+\isakeywordTWO{begin}%
+\endisatagtheory
+{\isafoldtheory}%
+%
+\isadelimtheory
+\isanewline
+%
+\endisadelimtheory
+\isanewline
+\isakeywordONE{locale}\isamarkupfalse%
+\ Set{\isacharunderscore}{\kern0pt}IOA\ {\isacharequal}{\kern0pt}\isanewline
+\ \ \isakeywordTWO{fixes}\ I\ {\isacharcolon}{\kern0pt}{\isacharcolon}{\kern0pt}\ {\isachardoublequoteopen}{\isacharprime}{\kern0pt}i\ set{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordTWO{and}\ g\ {\isacharcolon}{\kern0pt}{\isacharcolon}{\kern0pt}\ {\isachardoublequoteopen}{\isacharprime}{\kern0pt}i\ {\isasymRightarrow}\ {\isacharparenleft}{\kern0pt}{\isacharprime}{\kern0pt}a{\isacharcomma}{\kern0pt}\ {\isacharprime}{\kern0pt}s{\isacharparenright}{\kern0pt}\ ioa{\isachardoublequoteclose}\isanewline
+\ \ \isakeywordTWO{assumes}\ compatible{\isacharcolon}{\kern0pt}\ {\isachardoublequoteopen}pairwise{\isacharunderscore}{\kern0pt}compatible\ I\ g{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordTWO{and}\ valid{\isacharunderscore}{\kern0pt}components{\isacharcolon}{\kern0pt}\ {\isachardoublequoteopen}{\isasymAnd}i{\isachardot}{\kern0pt}\ i\ {\isasymin}\ I\ {\isasymLongrightarrow}\ Automata{\isachardot}{\kern0pt}IOA\ {\isacharparenleft}{\kern0pt}g\ i{\isacharparenright}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\isakeywordTWO{begin}\isanewline
+\isanewline
+\isakeywordONE{sublocale}\isamarkupfalse%
+\ IOA\ {\isachardoublequoteopen}set{\isacharunderscore}{\kern0pt}to{\isacharunderscore}{\kern0pt}ioa\ I\ g{\isachardoublequoteclose}\isanewline
+\ \ \isanewline
+%
+\isadelimproof
+\ \ %
+\endisadelimproof
+%
+\isatagproof
+\isakeywordONE{apply}\isamarkupfalse%
+{\isacharparenleft}{\kern0pt}unfold{\isacharunderscore}{\kern0pt}locales{\isacharparenright}{\kern0pt}\isanewline
+\isakeywordONE{proof}\isamarkupfalse%
+\ {\isacharminus}{\kern0pt}\isanewline
+\ \ \isakeywordTHREE{show}\isamarkupfalse%
+\ {\isachardoublequoteopen}is{\isacharunderscore}{\kern0pt}asig{\isacharunderscore}{\kern0pt}of\ {\isacharparenleft}{\kern0pt}set{\isacharunderscore}{\kern0pt}to{\isacharunderscore}{\kern0pt}ioa\ I\ g{\isacharparenright}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordONE{unfolding}\isamarkupfalse%
+\ is{\isacharunderscore}{\kern0pt}asig{\isacharunderscore}{\kern0pt}of{\isacharunderscore}{\kern0pt}def\ is{\isacharunderscore}{\kern0pt}asig{\isacharunderscore}{\kern0pt}def\ asig{\isacharunderscore}{\kern0pt}projections\ \isakeywordONE{apply}\isamarkupfalse%
+\ simp\isanewline
+\ \ \ \ \isakeywordONE{unfolding}\isamarkupfalse%
+\ family{\isacharunderscore}{\kern0pt}asig{\isacharunderscore}{\kern0pt}def\ family{\isacharunderscore}{\kern0pt}inputs{\isacharunderscore}{\kern0pt}def\ family{\isacharunderscore}{\kern0pt}outputs{\isacharunderscore}{\kern0pt}def\ family{\isacharunderscore}{\kern0pt}internals{\isacharunderscore}{\kern0pt}def\ \isanewline
+\ \ \ \ \ \ asig{\isacharunderscore}{\kern0pt}projections\ asig{\isacharunderscore}{\kern0pt}of{\isacharunderscore}{\kern0pt}def\ \isakeywordONE{apply}\isamarkupfalse%
+\ auto\isanewline
+\ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ compatible\ valid{\isacharunderscore}{\kern0pt}components\isanewline
+\ \ \ \ \isakeywordONE{unfolding}\isamarkupfalse%
+\ pairwise{\isacharunderscore}{\kern0pt}compatible{\isacharunderscore}{\kern0pt}def\ Automata{\isachardot}{\kern0pt}IOA{\isacharunderscore}{\kern0pt}def\ is{\isacharunderscore}{\kern0pt}asig{\isacharunderscore}{\kern0pt}of{\isacharunderscore}{\kern0pt}def\ is{\isacharunderscore}{\kern0pt}asig{\isacharunderscore}{\kern0pt}def\ asig{\isacharunderscore}{\kern0pt}of{\isacharunderscore}{\kern0pt}def\ \isakeywordONE{apply}\isamarkupfalse%
+\ auto\isanewline
+\ \ \ \ \isakeywordONE{unfolding}\isamarkupfalse%
+\ compatible{\isacharunderscore}{\kern0pt}def\ asig{\isacharunderscore}{\kern0pt}projections\ asig{\isacharunderscore}{\kern0pt}of{\isacharunderscore}{\kern0pt}def\ actions{\isacharunderscore}{\kern0pt}def\ \isakeywordONE{apply}\isamarkupfalse%
+\ {\isacharparenleft}{\kern0pt}auto{\isacharsemicolon}{\kern0pt}\ fast{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \isakeywordONE{by}\isamarkupfalse%
+\ {\isacharparenleft}{\kern0pt}metis\ asig{\isacharunderscore}{\kern0pt}inputs{\isacharunderscore}{\kern0pt}def\ asig{\isacharunderscore}{\kern0pt}internals{\isacharunderscore}{\kern0pt}def\ asig{\isacharunderscore}{\kern0pt}of{\isacharunderscore}{\kern0pt}def\ comp{\isacharunderscore}{\kern0pt}eq{\isacharunderscore}{\kern0pt}dest{\isacharunderscore}{\kern0pt}lhs\ compatible\ disjoint{\isacharunderscore}{\kern0pt}iff\ inp{\isacharunderscore}{\kern0pt}is{\isacharunderscore}{\kern0pt}act\isanewline
+\ \ \ \ \ \ \ \ intA{\isacharunderscore}{\kern0pt}is{\isacharunderscore}{\kern0pt}not{\isacharunderscore}{\kern0pt}actB\ pairwise{\isacharunderscore}{\kern0pt}compatible{\isacharunderscore}{\kern0pt}def{\isacharparenright}{\kern0pt}\isanewline
+\isakeywordONE{next}\isamarkupfalse%
+\isanewline
+\ \ \isakeywordTHREE{show}\isamarkupfalse%
+\ {\isachardoublequoteopen}is{\isacharunderscore}{\kern0pt}starts{\isacharunderscore}{\kern0pt}of\ {\isacharparenleft}{\kern0pt}set{\isacharunderscore}{\kern0pt}to{\isacharunderscore}{\kern0pt}ioa\ I\ g{\isacharparenright}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordONE{unfolding}\isamarkupfalse%
+\ is{\isacharunderscore}{\kern0pt}starts{\isacharunderscore}{\kern0pt}of{\isacharunderscore}{\kern0pt}def\ \isakeywordONE{apply}\isamarkupfalse%
+\ simp\isanewline
+\ \ \isakeywordONE{proof}\isamarkupfalse%
+\ {\isacharminus}{\kern0pt}\isanewline
+\ \ \ \ \isakeywordONE{have}\isamarkupfalse%
+\ {\isachardoublequoteopen}{\isasymAnd}i{\isachardot}{\kern0pt}\ i\ {\isasymin}\ I\ {\isasymLongrightarrow}\ starts{\isacharunderscore}{\kern0pt}of\ {\isacharparenleft}{\kern0pt}g\ i{\isacharparenright}{\kern0pt}\ {\isasymnoteq}\ {\isacharbraceleft}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ valid{\isacharunderscore}{\kern0pt}components\ \isakeywordONE{by}\isamarkupfalse%
+\ {\isacharparenleft}{\kern0pt}simp\ add{\isacharcolon}{\kern0pt}\ Automata{\isachardot}{\kern0pt}IOA{\isacharunderscore}{\kern0pt}def\ is{\isacharunderscore}{\kern0pt}starts{\isacharunderscore}{\kern0pt}of{\isacharunderscore}{\kern0pt}def{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \isakeywordTHREE{obtain}\isamarkupfalse%
+\ {\isasymsigma}\ \isakeywordTWO{where}\ sigma{\isacharunderscore}{\kern0pt}def{\isacharcolon}{\kern0pt}\ {\isachardoublequoteopen}{\isasymsigma}\ {\isacharequal}{\kern0pt}\ {\isacharparenleft}{\kern0pt}{\isasymlambda}i{\isachardot}{\kern0pt}\ SOME\ s{\isachardot}{\kern0pt}\ s\ {\isasymin}\ starts{\isacharunderscore}{\kern0pt}of\ {\isacharparenleft}{\kern0pt}g\ i{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{by}\isamarkupfalse%
+\ simp\isanewline
+\ \ \ \ \isakeywordONE{then}\isamarkupfalse%
+\ \isakeywordONE{have}\isamarkupfalse%
+\ sigma{\isacharunderscore}{\kern0pt}is{\isacharunderscore}{\kern0pt}start{\isacharcolon}{\kern0pt}\ {\isachardoublequoteopen}{\isasymforall}i{\isasymin}I{\isachardot}{\kern0pt}\ {\isasymsigma}\ i\ {\isasymin}\ starts{\isacharunderscore}{\kern0pt}of\ {\isacharparenleft}{\kern0pt}g\ i{\isacharparenright}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{by}\isamarkupfalse%
+\ {\isacharparenleft}{\kern0pt}simp\ add{\isacharcolon}{\kern0pt}\ {\isacartoucheopen}{\isasymAnd}i{\isachardot}{\kern0pt}\ i\ {\isasymin}\ I\ {\isasymLongrightarrow}\ starts{\isacharunderscore}{\kern0pt}of\ {\isacharparenleft}{\kern0pt}g\ i{\isacharparenright}{\kern0pt}\ {\isasymnoteq}\ {\isacharbraceleft}{\kern0pt}{\isacharbraceright}{\kern0pt}{\isacartoucheclose}\ some{\isacharunderscore}{\kern0pt}in{\isacharunderscore}{\kern0pt}eq{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \isakeywordONE{then}\isamarkupfalse%
+\ \isakeywordTHREE{show}\isamarkupfalse%
+\ {\isachardoublequoteopen}{\isasymexists}x{\isachardot}{\kern0pt}\ {\isasymforall}i{\isasymin}I{\isachardot}{\kern0pt}\ x\ i\ {\isasymin}\ starts{\isacharunderscore}{\kern0pt}of\ {\isacharparenleft}{\kern0pt}g\ i{\isacharparenright}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \isakeywordONE{by}\isamarkupfalse%
+\ blast\isanewline
+\ \ \isakeywordONE{qed}\isamarkupfalse%
+\isanewline
+\isakeywordONE{next}\isamarkupfalse%
+\isanewline
+\ \ \isakeywordTHREE{show}\isamarkupfalse%
+\ {\isachardoublequoteopen}is{\isacharunderscore}{\kern0pt}trans{\isacharunderscore}{\kern0pt}of\ {\isacharparenleft}{\kern0pt}set{\isacharunderscore}{\kern0pt}to{\isacharunderscore}{\kern0pt}ioa\ I\ g{\isacharparenright}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordONE{unfolding}\isamarkupfalse%
+\ is{\isacharunderscore}{\kern0pt}trans{\isacharunderscore}{\kern0pt}of{\isacharunderscore}{\kern0pt}def\ set{\isacharunderscore}{\kern0pt}to{\isacharunderscore}{\kern0pt}ioa{\isacharunderscore}{\kern0pt}def\ trans{\isacharunderscore}{\kern0pt}of{\isacharunderscore}{\kern0pt}def\ \isakeywordONE{by}\isamarkupfalse%
+\ {\isacharparenleft}{\kern0pt}simp\ add{\isacharcolon}{\kern0pt}\ ioa{\isacharunderscore}{\kern0pt}triple{\isacharunderscore}{\kern0pt}proj{\isacharparenright}{\kern0pt}\isanewline
+\isakeywordONE{next}\isamarkupfalse%
+\isanewline
+\ \ \isakeywordTHREE{show}\isamarkupfalse%
+\ {\isachardoublequoteopen}input{\isacharunderscore}{\kern0pt}enabled\ {\isacharparenleft}{\kern0pt}set{\isacharunderscore}{\kern0pt}to{\isacharunderscore}{\kern0pt}ioa\ I\ g{\isacharparenright}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordONE{unfolding}\isamarkupfalse%
+\ input{\isacharunderscore}{\kern0pt}enabled{\isacharunderscore}{\kern0pt}def\isanewline
+\ \ \isakeywordONE{proof}\isamarkupfalse%
+\ {\isacharparenleft}{\kern0pt}intro\ allI\ impI{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \isakeywordTHREE{fix}\isamarkupfalse%
+\ a\ s{\isadigit{1}}\isanewline
+\ \ \ \ \isakeywordTHREE{assume}\isamarkupfalse%
+\ a{\isacharunderscore}{\kern0pt}inp{\isacharcolon}{\kern0pt}\ {\isachardoublequoteopen}a\ {\isasymin}\ inputs\ {\isacharparenleft}{\kern0pt}asig{\isacharunderscore}{\kern0pt}of\ {\isacharparenleft}{\kern0pt}set{\isacharunderscore}{\kern0pt}to{\isacharunderscore}{\kern0pt}ioa\ I\ g{\isacharparenright}{\kern0pt}{\isacharparenright}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordONE{let}\isamarkupfalse%
+\ {\isacharquery}{\kern0pt}s{\isadigit{2}}\ {\isacharequal}{\kern0pt}\ {\isachardoublequoteopen}{\isasymlambda}i{\isachardot}{\kern0pt}\ if\ i\ {\isasymin}\ I\ {\isasymand}\ a\ {\isasymin}\ act\ {\isacharparenleft}{\kern0pt}g\ i{\isacharparenright}{\kern0pt}\ then\ SOME\ s{\isadigit{2}}{\isachardot}{\kern0pt}\ s{\isadigit{1}}\ i\ {\isasymmidarrow}a{\isasymmidarrow}g\ i{\isasymrightarrow}\ s{\isadigit{2}}\ else\ s{\isadigit{1}}\ i{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordTHREE{show}\isamarkupfalse%
+\ {\isachardoublequoteopen}{\isasymexists}s{\isadigit{2}}{\isachardot}{\kern0pt}\ s{\isadigit{1}}\ {\isasymmidarrow}a{\isasymmidarrow}{\isacharparenleft}{\kern0pt}set{\isacharunderscore}{\kern0pt}to{\isacharunderscore}{\kern0pt}ioa\ I\ g{\isacharparenright}{\kern0pt}{\isasymrightarrow}\ s{\isadigit{2}}{\isachardoublequoteclose}\isanewline
+\ \ \ \ \isakeywordONE{proof}\isamarkupfalse%
+\ {\isacharparenleft}{\kern0pt}rule\ exI{\isacharbrackleft}{\kern0pt}\isakeywordTWO{where}\ x\ {\isacharequal}{\kern0pt}\ {\isacharquery}{\kern0pt}s{\isadigit{2}}{\isacharbrackright}{\kern0pt}{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \ \ \isakeywordONE{have}\isamarkupfalse%
+\ trans{\isacharcolon}{\kern0pt}\ {\isachardoublequoteopen}{\isasymAnd}i{\isachardot}{\kern0pt}\ i\ {\isasymin}\ I\ {\isasymLongrightarrow}\ a\ {\isasymin}\ act\ {\isacharparenleft}{\kern0pt}g\ i{\isacharparenright}{\kern0pt}\ {\isasymLongrightarrow}\ {\isacharparenleft}{\kern0pt}s{\isadigit{1}}\ i{\isacharcomma}{\kern0pt}\ a{\isacharcomma}{\kern0pt}\ {\isacharquery}{\kern0pt}s{\isadigit{2}}\ i{\isacharparenright}{\kern0pt}\ {\isasymin}\ trans{\isacharunderscore}{\kern0pt}of\ {\isacharparenleft}{\kern0pt}g\ i{\isacharparenright}{\kern0pt}{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ act{\isacharunderscore}{\kern0pt}in{\isacharunderscore}{\kern0pt}set{\isacharunderscore}{\kern0pt}is{\isacharunderscore}{\kern0pt}inp{\isacharbrackleft}{\kern0pt}of\ I\ g\ a{\isacharbrackright}{\kern0pt}\ valid{\isacharunderscore}{\kern0pt}components\ compatible\ a{\isacharunderscore}{\kern0pt}inp\isanewline
+\ \ \ \ \ \ \ \ \isakeywordONE{unfolding}\isamarkupfalse%
+\ Automata{\isachardot}{\kern0pt}IOA{\isacharunderscore}{\kern0pt}def\ input{\isacharunderscore}{\kern0pt}enabled{\isacharunderscore}{\kern0pt}def\isanewline
+\ \ \ \ \ \ \ \ \isakeywordONE{by}\isamarkupfalse%
+\ {\isacharparenleft}{\kern0pt}auto\ intro{\isacharcolon}{\kern0pt}\ someI{\isacharunderscore}{\kern0pt}ex{\isacharparenright}{\kern0pt}\isanewline
+\ \ \ \ \ \ \isakeywordTHREE{show}\isamarkupfalse%
+\ {\isachardoublequoteopen}s{\isadigit{1}}\ {\isasymmidarrow}a{\isasymmidarrow}{\isacharparenleft}{\kern0pt}set{\isacharunderscore}{\kern0pt}to{\isacharunderscore}{\kern0pt}ioa\ I\ g{\isacharparenright}{\kern0pt}{\isasymrightarrow}\ {\isacharquery}{\kern0pt}s{\isadigit{2}}{\isachardoublequoteclose}\isanewline
+\ \ \ \ \ \ \ \ \isakeywordONE{using}\isamarkupfalse%
+\ a{\isacharunderscore}{\kern0pt}inp\ trans\ inp{\isacharunderscore}{\kern0pt}is{\isacharunderscore}{\kern0pt}act\isanewline
+\ \ \ \ \ \ \ \ \isakeywordONE{unfolding}\isamarkupfalse%
+\ set{\isacharunderscore}{\kern0pt}to{\isacharunderscore}{\kern0pt}ioa{\isacharunderscore}{\kern0pt}def\ trans{\isacharunderscore}{\kern0pt}of{\isacharunderscore}{\kern0pt}def\ \isakeywordONE{apply}\isamarkupfalse%
+\ auto\isanewline
+\ \ \ \ \ \ \ \ \isakeywordONE{unfolding}\isamarkupfalse%
+\ family{\isacharunderscore}{\kern0pt}actions{\isacharunderscore}{\kern0pt}def\ family{\isacharunderscore}{\kern0pt}asig{\isacharunderscore}{\kern0pt}def\isanewline
+\ \ \ \ \ \ \ \ \isakeywordONE{unfolding}\isamarkupfalse%
+\ family{\isacharunderscore}{\kern0pt}inputs{\isacharunderscore}{\kern0pt}def\ family{\isacharunderscore}{\kern0pt}outputs{\isacharunderscore}{\kern0pt}def\ family{\isacharunderscore}{\kern0pt}internals{\isacharunderscore}{\kern0pt}def\ \isakeywordONE{apply}\isamarkupfalse%
+\ auto\isanewline
+\ \ \ \ \ \ \ \ \isakeywordONE{unfolding}\isamarkupfalse%
+\ asig{\isacharunderscore}{\kern0pt}projections\ asig{\isacharunderscore}{\kern0pt}of{\isacharunderscore}{\kern0pt}def\ \isakeywordONE{apply}\isamarkupfalse%
+\ auto\isanewline
+\ \ \ \ \ \ \ \ \isakeywordONE{unfolding}\isamarkupfalse%
+\ actions{\isacharunderscore}{\kern0pt}def\ asig{\isacharunderscore}{\kern0pt}projections\ \isakeywordONE{by}\isamarkupfalse%
+\ auto\isanewline
+\ \ \ \ \isakeywordONE{qed}\isamarkupfalse%
+\isanewline
+\ \ \isakeywordONE{qed}\isamarkupfalse%
+\isanewline
+\ \ \isanewline
+\isakeywordONE{qed}\isamarkupfalse%
+%
+\endisatagproof
+{\isafoldproof}%
+%
+\isadelimproof
+\isanewline
+%
+\endisadelimproof
+\isanewline
+\isakeywordTWO{end}\isamarkupfalse%
+\isanewline
+%
+\isadelimtheory
+\isanewline
+%
+\endisadelimtheory
+%
+\isatagtheory
+\isakeywordTWO{end}\isamarkupfalse%
+%
+\endisatagtheory
+{\isafoldtheory}%
+%
+\isadelimtheory
+%
+\endisadelimtheory
+%
+\end{isabellebody}%
+\endinput
+%:%file=~/source/repos/Bachelor/QKD/HOLCF/Automata_Set_IOA.thy%:%
+%:%10=1%:%
+%:%11=1%:%
+%:%12=2%:%
+%:%13=3%:%
+%:%18=3%:%
+%:%21=4%:%
+%:%22=5%:%
+%:%23=5%:%
+%:%24=6%:%
+%:%25=7%:%
+%:%26=8%:%
+%:%27=9%:%
+%:%28=10%:%
+%:%29=11%:%
+%:%30=12%:%
+%:%31=12%:%
+%:%32=13%:%
+%:%32=22%:%
+%:%35=23%:%
+%:%39=23%:%
+%:%40=23%:%
+%:%41=24%:%
+%:%42=24%:%
+%:%43=25%:%
+%:%44=25%:%
+%:%45=26%:%
+%:%46=26%:%
+%:%47=26%:%
+%:%48=27%:%
+%:%49=27%:%
+%:%50=28%:%
+%:%51=28%:%
+%:%52=29%:%
+%:%53=29%:%
+%:%54=30%:%
+%:%55=30%:%
+%:%56=30%:%
+%:%57=31%:%
+%:%58=31%:%
+%:%59=31%:%
+%:%60=32%:%
+%:%61=32%:%
+%:%62=33%:%
+%:%63=34%:%
+%:%64=34%:%
+%:%65=35%:%
+%:%66=35%:%
+%:%67=36%:%
+%:%68=36%:%
+%:%69=36%:%
+%:%70=37%:%
+%:%71=37%:%
+%:%72=38%:%
+%:%73=38%:%
+%:%74=39%:%
+%:%75=39%:%
+%:%76=39%:%
+%:%77=40%:%
+%:%78=40%:%
+%:%79=41%:%
+%:%80=41%:%
+%:%81=42%:%
+%:%82=42%:%
+%:%83=42%:%
+%:%84=43%:%
+%:%85=43%:%
+%:%86=44%:%
+%:%87=44%:%
+%:%88=44%:%
+%:%89=45%:%
+%:%90=45%:%
+%:%91=46%:%
+%:%92=46%:%
+%:%93=47%:%
+%:%94=47%:%
+%:%95=48%:%
+%:%96=48%:%
+%:%97=49%:%
+%:%98=49%:%
+%:%99=49%:%
+%:%100=50%:%
+%:%101=50%:%
+%:%102=51%:%
+%:%103=51%:%
+%:%104=52%:%
+%:%105=52%:%
+%:%106=53%:%
+%:%107=53%:%
+%:%108=54%:%
+%:%109=54%:%
+%:%110=55%:%
+%:%111=55%:%
+%:%112=56%:%
+%:%113=56%:%
+%:%114=57%:%
+%:%115=57%:%
+%:%116=58%:%
+%:%117=58%:%
+%:%118=59%:%
+%:%119=59%:%
+%:%120=60%:%
+%:%121=60%:%
+%:%122=61%:%
+%:%123=61%:%
+%:%124=62%:%
+%:%125=62%:%
+%:%126=63%:%
+%:%127=63%:%
+%:%128=64%:%
+%:%129=64%:%
+%:%130=65%:%
+%:%131=65%:%
+%:%132=65%:%
+%:%133=66%:%
+%:%134=66%:%
+%:%135=67%:%
+%:%136=67%:%
+%:%137=67%:%
+%:%138=68%:%
+%:%139=68%:%
+%:%140=68%:%
+%:%141=69%:%
+%:%142=69%:%
+%:%143=69%:%
+%:%144=70%:%
+%:%145=70%:%
+%:%146=71%:%
+%:%147=71%:%
+%:%148=72%:%
+%:%148=81%:%
+%:%149=82%:%
+%:%155=82%:%
+%:%158=83%:%
+%:%159=84%:%
+%:%160=84%:%
+%:%163=85%:%
+%:%168=86%:%
