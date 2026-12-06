@@ -1,8 +1,36 @@
 \babel@toc {ngerman}{}\relax 
 \contentsline {section}{\numberline {1}Abstract}{3}{section.1}%
 \contentsline {section}{\numberline {2}Einleitung}{3}{section.2}%
-\contentsline {section}{\numberline {3}Grundlegende Konstrukte in Isabelle}{4}{section.3}%
-\contentsline {section}{\numberline {4}Selbstständigkeitserklärung}{4}{section.4}%
-\contentsline {section}{\numberline {5}Erklärung zur Nutzung von KI}{4}{section.5}%
-\contentsline {section}{\numberline {6}Quellen}{5}{section.6}%
+\contentsline {section}{\numberline {3}Einordnung früherer Arbeiten}{3}{section.3}%
+\contentsline {section}{\numberline {4}Modell}{3}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Darstellung von IO-Automaten im Framework}{3}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Komposition}{4}{subsection.4.2}%
+\contentsline {subsubsection}{\numberline {4.2.1}Parallele Komposition}{4}{subsubsection.4.2.1}%
+\contentsline {subsubsection}{\numberline {4.2.2}Menegenkomposition}{4}{subsubsection.4.2.2}%
+\contentsline {subsection}{\numberline {4.3}Locales}{4}{subsection.4.3}%
+\contentsline {subsubsection}{\numberline {4.3.1}IOA Locale}{4}{subsubsection.4.3.1}%
+\contentsline {subsubsection}{\numberline {4.3.2}Par-IOA Locale}{4}{subsubsection.4.3.2}%
+\contentsline {subsubsection}{\numberline {4.3.3}Set-IOA Locale}{4}{subsubsection.4.3.3}%
+\contentsline {section}{\numberline {5}Protokollmodellierung}{4}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Netzwerk}{5}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Teilnehmer}{5}{subsection.5.2}%
+\contentsline {subsubsection}{\numberline {5.2.1}App}{5}{subsubsection.5.2.1}%
+\contentsline {subsubsection}{\numberline {5.2.2}Kme}{5}{subsubsection.5.2.2}%
+\contentsline {subsubsection}{\numberline {5.2.3}Bridge}{5}{subsubsection.5.2.3}%
+\contentsline {subsubsection}{\numberline {5.2.4}Qkdm}{5}{subsubsection.5.2.4}%
+\contentsline {subsection}{\numberline {5.3}Komposition}{5}{subsection.5.3}%
+\contentsline {section}{\numberline {6}Beweis der Schlüsselkonsistenz}{5}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Hilfslemmas}{5}{subsection.6.1}%
+\contentsline {subsubsection}{\numberline {6.1.1}Apps-Trans-Elim}{6}{subsubsection.6.1.1}%
+\contentsline {subsubsection}{\numberline {6.1.2}System-step-induct}{6}{subsubsection.6.1.2}%
+\contentsline {subsubsection}{\numberline {6.1.3}starts-of-System}{6}{subsubsection.6.1.3}%
+\contentsline {subsection}{\numberline {6.2}Invarianten}{6}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}qkdlayer-consistent}{6}{subsection.6.3}%
+\contentsline {subsection}{\numberline {6.4}kme-kme-sent}{6}{subsection.6.4}%
+\contentsline {subsection}{\numberline {6.5}key-consistent}{6}{subsection.6.5}%
+\contentsline {section}{\numberline {7}Erweiterungsmöglichkeiten (Future Work)}{6}{section.7}%
+\contentsline {section}{\numberline {8}Schluss}{6}{section.8}%
+\contentsline {section}{\numberline {9}Selbstständigkeitserklärung}{6}{section.9}%
+\contentsline {section}{\numberline {10}Erklärung zur Nutzung von KI}{6}{section.10}%
+\contentsline {section}{\numberline {11}Quellen}{7}{section.11}%
 \providecommand \tocbasic@end@toc@file {}\tocbasic@end@toc@file 

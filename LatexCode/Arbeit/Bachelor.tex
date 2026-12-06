@@ -121,9 +121,9 @@
 	\thy{#1}{#2}{Hauptseminar/IOA/HOLCF/Automata_ac.thy}
 }
 
-\author{\\\\Sepp Stage (Matrikelnummer: 791122)\\Technische Universität Chemnitz\\Hauptseminar\\Sommersemester 2026\\Betreuer: M. Sc. Jonas Henschel}
+\author{\\\\Sepp Stage (Matrikelnummer: 791122)\\Technische Universität Chemnitz\\Bachelorarbeit\\Wintersemester 2026/27\\Betreuer: M. Sc. Jonas Henschel}
 
-\title{Irgendwas mit ITU und QKD}
+\title{Nachweis der Schlüsselkonsistenz in QKD-Netzwerken am Beispiel der \linebreak ITU-T Y.3800}
 
 \begin{document}
 	\justifying
@@ -132,18 +132,100 @@
 	\tableofcontents	
 	\newpage
 	\section{Abstract}
+	Im Rahmen dieser Arbeit wird ein Protokoll in dem Beweisassistenten Isabelle modelliert und anschließend die Eigenschaft der Schlüsselkonsistenz nachgewiesen.
+	
+	-ITU? \\
+	-Squirrl? \\
 	
 	\section{Einleitung}
+	-Mithilfe von KI lassen sich Sicherheitslücken deutlich schneller finden \\
+	->Formale Verifikation wird durch KI immer wichtiger \\
+	->Gleichzeitig Quantencomputer werden immer besser \\
+	->Irgendwann 'normale' Protokolle geknackt \\
+	->Quantennetzwerke zum Austausch sicherer Schlüssel aufgrund von physikalischen Gesetzen \\
 	
-	\newpage
-	\section{Grundlegende Konstrukte in Isabelle}
-	Isabelle ist ein interaktiver Theorembeweiser zur formalen Verifikation mathematischer Beweise. Ebenfalls können Modelle und Programme spezifiziert werden \cite{kleppmannblog}. Dieses Kapitel führt die notwendigen Isabellekonzepte ein.
+	-Was wird in dieser Arbeit alles gemacht? \\
 	
-	Funktionen können auf drei verschiedene Weisen definiert werden. Isabelle unterstützt die Lambda Notation
+	\section{Einordnung früherer Arbeiten}
+	-sel4 Kernel? \\
+	-dieses Telegram protokoll in Lean? \\
+	
+	\section{Modell}
+	In diesem Kapitel wird das zur späteren Modellierung verwendete Framework in Isabelle vorgestellt.
+	
+	Das in dieser Arbeit verwendete Framework stammt von Nipkow.... und implementiert die von Nancy Lynch vorgestellten IO-Automaten in Isabelle.
+		\subsection{Darstellung von IO-Automaten im Framework}
+		Das Framework stellt IO-Automaten als 5-Tupel dar: [ISABELLECODE]...
+		-einzelnen Einträge erklären \\
+			-asig \\
+			-starts \\
+			-trans \\
+			-wfair \\
+			-sfair \\
+		-IOA eigenschaft \\
+		\subsection{Komposition}
+		-mächtiges Werkzeug zur modellierung komplexer Systeme
+			\subsubsection{Parallele Komposition}
+			-erklärung || Operator
+			\subsubsection{Menegenkomposition}
+			-eigenständige? Erweiterung um unendlich viele IOA miteinander zu verknüpfen
+		\subsection{Locales}
+		-Erlaubt Kapselung von Theoremen, Eigenschaften \\
+		-erlaubt art Vererbung
+			\subsubsection{IOA Locale}
+			-aufzeigen des IOA-Locales
+			\subsubsection{Par-IOA Locale}
+			-aufzeigen des Par-IOA
+			\subsubsection{Set-IOA Locale}
+			-aufzeigen des Set-IOA
+	
+	\section{Protokollmodellierung}
+	-Squirrl \\
+	-ITU? \\
+	-Leicht verändert, da so Beweisführung vereinfacht \\
+		\subsection{Netzwerk}
+		-Annahme im Netzwerk \\
+		-Netzwerk Locale \\
+		\subsection{Teilnehmer}
+		-Organisation in Schichten
+			\subsubsection{App}
+			-App Locale
+			\subsubsection{Kme}
+			-Kme Locale
+			\subsubsection{Bridge}
+			-Bridge locale
+			\subsubsection{Qkdm}
+			-QKD-Layer locale
+		\subsection{Komposition}
+		-schrittweise Komposition zum System ioa
+	
+	\section{Beweis der Schlüsselkonsistenz}
+	-Generelle Beweisidee + Verweis auf die jeweiligen Kapitel \\
+	-was ist key-consistency? \\
+		\subsection{Hilfslemmas}
+		-Warum werden Hilfslemmas benötigt?
+			\subsubsection{Apps-Trans-Elim}
+			\subsubsection{System-step-induct}
+			\subsubsection{starts-of-System}
+		\subsection{Invarianten}
+		-Darstellung der Invarianten schematisch
+			\subsection{qkdlayer-consistent}
+			\subsection{kme-kme-sent}
+		\subsection{key-consistent}
+		-Beweisführung der letzendlichen Schlüsselkonsistenz mithilfe von Invarianten
+		
+	\section{Erweiterungsmöglichkeiten (Future Work)}
+	-Protokoll musste verändert werden -> evtl ohne Veränderung key-consistency beweisen \\
+	-Protokoll + Modell erweitern, um Fehler zu erlauben -> Verlässlichkeit erhöhen
+	
+	\section{Schluss}
+	-Was wurde gemacht? \\
 	
 	\section{Selbstständigkeitserklärung}
 	
 	\section{Erklärung zur Nutzung von KI}
+	-Framework wurde zu großen Teilen mit KI erweitert \\
+	-grober Ablauf bei der Hilfe von KI in der Beweisführung \\
 	
 	\newpage
 	\section{Quellen}
