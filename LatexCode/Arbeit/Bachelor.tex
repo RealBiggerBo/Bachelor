@@ -2,7 +2,7 @@
 
 \usepackage[ngerman]{babel}
 \usepackage[backend=biber, sorting=none]{biblatex}
-\addbibresource{Hauptseminar.bib}
+\addbibresource{Bachelor.bib}
 \usepackage[hidelinks]{hyperref}
 \usepackage{graphicx}
 \usepackage{float}
@@ -22,6 +22,7 @@
 \DeclareUnicodeCharacter{2203}{$\exists$}
 \DeclareUnicodeCharacter{2260}{$\neq$}
 \DeclareUnicodeCharacter{2227}{$\land$}
+\DeclareUnicodeCharacter{2229}{$\cap$}
 \DeclareUnicodeCharacter{27F6}{$\longrightarrow$}
 \DeclareUnicodeCharacter{2208}{$\in$}
 \DeclareUnicodeCharacter{27F7}{$\longleftrightarrow$}
@@ -38,42 +39,42 @@
 \DeclareUnicodeCharacter{2225}{$\parallel$}
 \DeclareUnicodeCharacter{22C0}{$\bigwedge$}
 
-\lstset{
-	basicstyle=\ttfamily\small,
-	keywordstyle=\color{blue},
-	commentstyle=\color{gray},
-	stringstyle=\color{green!50!black},
-	numberstyle=\tiny,
-	breaklines=true,
-}
-\lstset{
-	basicstyle=\ttfamily\small,
-	columns=fullflexible,
-	keepspaces=true,
-	breaklines=true,
-	frame=single,
-	framesep=0pt,
-	numbers=left,
-	numberstyle=\tiny,
-	numbersep=3pt,
-	xleftmargin=0pt,
-	xrightmargin=0pt,
-	aboveskip=1pt,
-	belowskip=1pt,
-	showstringspaces=false
-}
+%\lstset{
+%	basicstyle=\ttfamily\small,
+%	keywordstyle=\color{blue},
+%	commentstyle=\color{gray},
+%	stringstyle=\color{green!50!black},
+%	numberstyle=\tiny,
+%	breaklines=true,
+%}
+%\lstset{
+%	basicstyle=\ttfamily\small,
+%	columns=fullflexible,
+%	keepspaces=true,
+%	breaklines=true,
+%	frame=single,
+%	framesep=0pt,
+%	numbers=left,
+%	numberstyle=\tiny,
+%	numbersep=3pt,
+%	xleftmargin=0pt,
+%	xrightmargin=0pt,
+%	aboveskip=1pt,
+%	belowskip=1pt,
+%	showstringspaces=false
+%}
 
-\lstdefinelanguage{Isabelle}{
-	keywords={lemma, theorem, proof, assume, show, have, thus, qed, by, definition, fun, where, assumes, and, shows, datatype, if, then, else, case, of, type_synonym, inductive, using, rule, moreover, ultimately, next, obtain, hence},
-	sensitive=true,
-	comment=[l]{--},
-	morecomment=[s]{(*}{*)},
-	mathescape=true,
-	morestring=[b]",        % "..."
-	morestring=[s]{<<}{>>}, % <<...>>
-	stringstyle=\color{green!50!black}
-}
-\lstset{language=Isabelle}
+%\lstdefinelanguage{Isabelle}{
+%	keywords={lemma, theorem, proof, assume, show, have, thus, qed, by, definition, fun, where, assumes, and, shows, datatype, if, then, else, case, of, type_synonym, inductive, using, rule, moreover, ultimately, next, obtain, hence},
+%	sensitive=true,
+%	comment=[l]{--},
+%	morecomment=[s]{(*}{*)},
+%	mathescape=true,
+%	morestring=[b]",        % "..."
+%	morestring=[s]{<<}{>>}, % <<...>>
+%	stringstyle=\color{green!50!black}
+%}
+%\lstset{language=Isabelle}
 
 \newcommand{\isabelle}[1]{\mintinline{isabelle}{#1}}
 
@@ -86,39 +87,11 @@
 	lastline=#2
 	]{isabelle}{#3}
 }
-\newcommand{\thyKleppNetw}[2]{
-	\thy{#1}{#2}{Hauptseminar/Kleppmann/Network.thy}
+\newcommand{\thyAsig}[2]{
+	\thy{#1}{#2}{IsabelleCode/Asig.thy}
 }
-\newcommand{\thyKleppTupac}[2]{
-	\thy{#1}{#2}{Hauptseminar/Kleppmann/Kleppmann_2PC.thy}
-}
-\newcommand{\thyKleppInv}[2]{
-	\thy{#1}{#2}{Hauptseminar/Kleppmann/Kleppmann_inv_def.thy}
-}
-\newcommand{\thyKleppInvOne}[2]{
-	\thy{#1}{#2}{Hauptseminar/Kleppmann/Kleppmann_inv_1.thy}
-}
-\newcommand{\thyKleppAc}[2]{
-	\thy{#1}{#2}{Hauptseminar/Kleppmann/Kleppmann_ac.thy}
-}
-
-\newcommand{\thyIoaAsig}[2]{
-	\thy{#1}{#2}{Hauptseminar/IOA/HOLCF/Asig.thy}
-}
-\newcommand{\thyIoaAutomata}[2]{
-	\thy{#1}{#2}{Hauptseminar/IOA/HOLCF/Automata.thy}
-}
-\newcommand{\thyIoaTupac}[2]{
-	\thy{#1}{#2}{Hauptseminar/IOA/HOLCF/Automata_2PC.thy}
-}
-\newcommand{\thyIoaInv}[2]{
-	\thy{#1}{#2}{Hauptseminar/IOA/HOLCF/Automata_inv_def.thy}
-}
-\newcommand{\thyIoaInvOne}[2]{
-	\thy{#1}{#2}{Hauptseminar/IOA/HOLCF/Automata_inv_1.thy}
-}
-\newcommand{\thyIoaAc}[2]{
-	\thy{#1}{#2}{Hauptseminar/IOA/HOLCF/Automata_ac.thy}
+\newcommand{\thyAutomata}[2]{
+	\thy{#1}{#2}{IsabelleCode/Automata.thy}
 }
 
 \author{\\\\Sepp Stage (Matrikelnummer: 791122)\\Technische Universität Chemnitz\\Bachelorarbeit\\Wintersemester 2026/27\\Betreuer: M. Sc. Jonas Henschel}
@@ -138,45 +111,66 @@
 	-Squirrl? \\
 	
 	\section{Einleitung}
-	-Mithilfe von KI lassen sich Sicherheitslücken deutlich schneller finden \\
-	->Formale Verifikation wird durch KI immer wichtiger \\
-	->Gleichzeitig Quantencomputer werden immer besser \\
-	->Irgendwann 'normale' Protokolle geknackt \\
-	->Quantennetzwerke zum Austausch sicherer Schlüssel aufgrund von physikalischen Gesetzen \\
+	Die Fortschritte moderner KI-Modelle wird immer deutlicher. Sicherheitslücken werden immer schneller gefunden \cite{cve}. Besonders kritisch sind Fehler, wenn sie nicht erst durch eine falsche Implementierung, sondern bereits durch eine fehlerhafte zugrunde liegende Logik entstehen. Wenn diese Logik, also das Protokoll oder die Systembeschreibung, fehlerhaft ist, kann potentiell jede Implementierung dessen diesen Fehler enthalten. Das sorgt dafür, dass diese Art von Problemen kann schon durch kleinste logische Fehlschlüsse entstehen und ist daher im Allgemeinen schwer im Nachhinein auffindbar. \\
+	Um solche Sicherheitslücken von Beginn der Produktentwicklung an zu verhindern, kann man mithilfe formaler Verifikation ein System auf bestimmte Eigenschaften untersuchen. Am Ende dieser formalen Verifikation steht ein mathematischer Beweis, eine Art Zertifikat, das die Gültigkeit dieser untersuchten Eigenschaft unter bestimmten Annahmen garantiert. Dabei muss allerdings gewährleistet sein, dass dieser Beweis mathematisch korrekt ist. Schon bei kleinen, einfachen Systemen kann diese Beweisführung schnell unübersichtlich werden. Um dem entgegen zu wirken, nutzt man computergestützte Beweise, welche dabei helfen die formale Korrektheit zu überprüfen. \\
+	QKD-Netzwerke nutzen physikalische Gesetze um kryptografisch sichere Schlüssel zwischen Teilnehmern auszutauschen. Sie eignen sich besonders dort, wo größtmögliche Sicherheit benötigt wird. Solche Netzwerke bestehen aus verschiedenen Komponenten, welche alle perfekt miteinander zusammenarbeiten müssen. Dafür muss nicht nur die Hardware, sondern auch die Software und das verwendete Protokoll korrekt funktionieren. Besonders letzteres ist grundlegend für ein funktionierendes QKD-Netzwerk. \\
+	In dieser Arbeit wird ein Protokoll zum Austausch von Schlüsseln in einem QKD-Netzwerk in dem Beweisassistenten Isabelle modelliert und anschließend die Eigenschaft der Schlüsselkonsistenz nachgewiesen. Als Protokollvorlage dient dabei eine Implementierung aus dem SQuIRRL Projekt, welches sich wiederum an der Empfehlung der ITU-T Y.3800, einem Standard für Netzwerke mit Verteilung von Quantenschlüsseln, orientiert. \\
+	Dafür wird zuerst ein QKD-Netzwerk, nach Vorbild der ITU, mithilfe von IO-Automaten in Isabelle modelliert. Anschließend wird das Protokoll zur Verteilung der Schlüssel in Isabelle übertragen. Zum Schluss folgt der Beweis der Schlüsselkonsistenz.
 	
-	-Was wird in dieser Arbeit alles gemacht? \\
+	
 	
 	\section{Einordnung früherer Arbeiten}
 	-sel4 Kernel? \\
 	-dieses Telegram protokoll in Lean? \\
 	
 	\section{Modell}
-	In diesem Kapitel wird das zur späteren Modellierung verwendete Framework in Isabelle vorgestellt.
+	Das in dieser Arbeit verwendete Framework zur Modellierung des QKD-Netzwerks stammt von Olaf Müller, Konrad Slind und Tobias Nipkow und implementiert die von Nancy Lynch vorgestellten IO-Automaten in Isabelle. \\
+	In diesem Kapitel werden zuerst die wichtigsten Konzepte des Framework eingeführt, wobei gleichzeitig die grobe Funktionsweise von IO-Automaten vermittelt wird. Anschließend wird eine eigene Erweiterung dessen vorgestellt, die es erlaubt eine Menge an IO-Automaten miteinander zu verknüpfen. Zum Schluss werden Locales eingeführt, um einfacher mit den IO-Automaten aus dem Framework arbeiten zu können. Locales stellen dabei Möglichkeiten zur Kapselung und Vererbung bereit, womit der Isabelle Code wiederverwendbarer und modularer gestaltet werden kann.
 	
-	Das in dieser Arbeit verwendete Framework stammt von Nipkow.... und implementiert die von Nancy Lynch vorgestellten IO-Automaten in Isabelle.
 		\subsection{Darstellung von IO-Automaten im Framework}
-		Das Framework stellt IO-Automaten als 5-Tupel dar: [ISABELLECODE]...
-		-einzelnen Einträge erklären \\
-			-asig \\
-			-starts \\
-			-trans \\
-			-wfair \\
-			-sfair \\
-		-IOA eigenschaft \\
+		IO-Automaten wurden von Nancy Lynch und Mark Tuttle im Jahr 1987 eingeführt. Mit ihnen können Komponenten eines verteilten Systems dargestellt werden \cite{WikipIOA}. Sie eignen sich deswegen besonders um das QKD-Netzwerk zu modellieren. \\
+		Zuerst muss für einen IO-Automaten die sogenannte Aktionssignatur definiert werden. Sie gibt an, welche Eingaben der IO-Automat verarbeiten kann, wobei eine Aktion ein benannter Übergang des Automaten ist \cite{WikipIOA}. Die Aktionssignatur ist ein Tripel bestehend aus drei Mengen:
+		\thyAsig{11}{11}
+		Der Eigentliche Datentyp einer Aktion wird abstrakt durch die Variable \isabelle{'a} dargestellt. Die erste Menge enthält Eingabeaktionen. Diese Aktionen gehen von der Umwelt aus in den Automaten \cite{DS}. Die zweite Menge enthält Ausgabeaktionen. Sie gehen vom Automaten selbst in die Umwelt \cite{DS}. Die letzte Menge enthält interne Aktionen. Sie gehen ebenfalls vom Automaten aus, sind aber für die Umwelt nicht sichtbar \cite{DS}.
+		Eine wichtige Eigenschaft von gültigen Aktionssignaturen ist dabei, dass die drei Aktionsmengen disjunkt sein müssen \cite{DS}:
+		\thyAsig{31}{35}
+		Dabei stehen die Funktionen \isabelle{inputs}, \isabelle{outputs}, \isabelle{internals} für Projektionen, welche eine Aktionssignatur auf die jeweilige Aktionsmenge abbildet. \\
+		Ein weiterer wichtiger Bestandteil eines jeden IO-Automaten ist die Übergangsrelation. Sie bestimmt das eigentliche Verhalten. Dargestellt wird sie als Tripel, wobei jeder Eintrag in dieser Relation angibt, von welchem Zustand und durch welche Aktion der Automat in welchem Zustand landet:
+		\thyAutomata{13}{13}
+		Dabei gibt \isabelle{'a} wieder den Datentypen der Aktion und \isabelle{'s} den Datentypen der Zustände an.
+		Mit diesen Beiden wichtigen Bestandteilen wird nun im Framework ein IO-Automat als fünf-Tupel dargestellt:
+		\thyAutomata{14}{15}
+		Wieder stehen \isabelle{'a} und \isabelle{'s} jeweils für den Datentypen der Aktionen und Zustände. Der erste Eintrag in diesem Tupel steht für die Aktionssignatur. Der zweite Eintrag steht für die Menge aller Startzustände. Die letzten Beiden Mengen werden für fairness Eigenschaften benutzt und werden in dieser Arbeit nicht weiter betrachtet. \\
+		Um einen nach Nancy Lynch korrekten IO-Automaten definieren zu können werden weitere Eigenschaften eingeführt, die die einzelnen Komponenten des Automaten erfüllen müssen.
+		Die angegebene Aktionssignatur muss wie bereits angegeben gültig sein:
+		\thyAutomata{38}{39}
+		Hier und im folgenden steht \isabelle{A} für den Automaten, für den die Eigenschaft überprüft wird. Die Funktion \isabelle{asig\_of} ist eine Projektion, welche die Aktionssignatur des angegebenen Automaten extrahiert.
+		Weiterhin darf die Menge der Startzustände nicht leer sein:
+		\thyAutomata{41}{42}
+		Die Funktion \isabelle{starts\_of} projiziert dabei auf die Menge der Startzustände.
+		Die letzten beiden Eigenschaften, die hier betrachtet werden, betreffen die Übergangsrelation. Eine solche gültige Relation darf nur Aktionen beinhalten, die Teil der Aktionssignatur des Automaten sind:
+		\thyAutomata{44}{46}
+		Dabei steht \isabelle{trans\_of} für die Projektion auf die Übergangsrelation. Die Funktion \isabelle{actions} ist die Vereinigung der Eingabe-, Ausgabe- und internen Aktionen. Zuletzt muss ein IO-Automat immer auf eine Eingabeaktion reagieren können. Egal in welchem Zustand er sich also im Moment befindet, für jede dieser Aktionen muss es einen passenden Übergang in der Übergangsrelation geben:
+		\thyAutomata{48}{50}
+		
+		Damit man diese Eigenschaften nicht immer getrennt aufführen muss, fasst sie das Framework als eine Eigenschaft zusammen:
+		\thyAutomata{52}{57}
+		Mithilfe dieser Definition kann später überprüft werden, dass jeder definierte Automat auch gültig ist.
+
 		\subsection{Komposition}
 		-mächtiges Werkzeug zur modellierung komplexer Systeme
-			\subsubsection{Parallele Komposition}
+			\subsubsection*{Parallele Komposition}
 			-erklärung || Operator
-			\subsubsection{Menegenkomposition}
+			\subsubsection*{Menegenkomposition}
 			-eigenständige? Erweiterung um unendlich viele IOA miteinander zu verknüpfen
 		\subsection{Locales}
 		-Erlaubt Kapselung von Theoremen, Eigenschaften \\
 		-erlaubt art Vererbung
-			\subsubsection{IOA Locale}
+			\subsubsection*{IOA Locale}
 			-aufzeigen des IOA-Locales
-			\subsubsection{Par-IOA Locale}
+			\subsubsection*{Par-IOA Locale}
 			-aufzeigen des Par-IOA
-			\subsubsection{Set-IOA Locale}
+			\subsubsection*{Set-IOA Locale}
 			-aufzeigen des Set-IOA
 	
 	\section{Protokollmodellierung}
@@ -188,13 +182,13 @@
 		-Netzwerk Locale \\
 		\subsection{Teilnehmer}
 		-Organisation in Schichten
-			\subsubsection{App}
+			\subsubsection*{App}
 			-App Locale
-			\subsubsection{Kme}
+			\subsubsection*{Kme}
 			-Kme Locale
-			\subsubsection{Bridge}
+			\subsubsection*{Bridge}
 			-Bridge locale
-			\subsubsection{Qkdm}
+			\subsubsection*{Qkdm}
 			-QKD-Layer locale
 		\subsection{Komposition}
 		-schrittweise Komposition zum System ioa
@@ -202,15 +196,15 @@
 	\section{Beweis der Schlüsselkonsistenz}
 	-Generelle Beweisidee + Verweis auf die jeweiligen Kapitel \\
 	-was ist key-consistency? \\
-		\subsection{Hilfslemmas}
+		\subsection{Hilfslemmas}*
 		-Warum werden Hilfslemmas benötigt?
-			\subsubsection{Apps-Trans-Elim}
-			\subsubsection{System-step-induct}
-			\subsubsection{starts-of-System}
+			\subsubsection*{Apps-Trans-Elim}
+			\subsubsection*{System-step-induct}
+			\subsubsection*{starts-of-System}
 		\subsection{Invarianten}
 		-Darstellung der Invarianten schematisch
-			\subsection{qkdlayer-consistent}
-			\subsection{kme-kme-sent}
+			\subsubsection*{qkdlayer-consistent}
+			\subsubsection*{kme-kme-sent}
 		\subsection{key-consistent}
 		-Beweisführung der letzendlichen Schlüsselkonsistenz mithilfe von Invarianten
 		

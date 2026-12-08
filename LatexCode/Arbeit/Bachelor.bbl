@@ -1,0 +1,84 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{none/global//global/global/global}
+    \entry{cve}{online}{}{}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labeltitlesource}{title}
+      \field{title}{CVE Statistics 2026}
+      \verb{urlraw}
+      \verb https://cvetodo.com/cve-statistics
+      \endverb
+      \verb{url}
+      \verb https://cvetodo.com/cve-statistics
+      \endverb
+      \warn{\item online entry 'cve' (Bachelor.bib): Invalid format 'date' of date field 'date' - ignoring}
+      \warn{\item online entry 'cve' (Bachelor.bib): Invalid format '7.12.2026; 17:42' of date field 'urldate' - ignoring}
+    \endentry
+    \entry{WikipIOA}{online}{}{}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labeltitlesource}{title}
+      \field{title}{Input/output automaton}
+      \verb{urlraw}
+      \verb https://en.wikipedia.org/wiki/Input/output_automaton
+      \endverb
+      \verb{url}
+      \verb https://en.wikipedia.org/wiki/Input/output_automaton
+      \endverb
+      \warn{\item online entry 'WikipIOA' (Bachelor.bib): Invalid format 'date' of date field 'date' - ignoring}
+      \warn{\item online entry 'WikipIOA' (Bachelor.bib): Invalid format '8.12.2026; 21:20' of date field 'urldate' - ignoring}
+    \endentry
+    \entry{DS}{book}{}{}
+      \name{author}{1}{}{%
+        {{hash=6613a6fcc0482e691a0e8d84039b9458}{%
+           family={Lynch},
+           familyi={L\bibinitperiod},
+           given={Nancy},
+           giveni={N\bibinitperiod}}}%
+      }
+      \strng{namehash}{6613a6fcc0482e691a0e8d84039b9458}
+      \strng{fullhash}{6613a6fcc0482e691a0e8d84039b9458}
+      \strng{fullhashraw}{6613a6fcc0482e691a0e8d84039b9458}
+      \strng{bibnamehash}{6613a6fcc0482e691a0e8d84039b9458}
+      \strng{authorbibnamehash}{6613a6fcc0482e691a0e8d84039b9458}
+      \strng{authornamehash}{6613a6fcc0482e691a0e8d84039b9458}
+      \strng{authorfullhash}{6613a6fcc0482e691a0e8d84039b9458}
+      \strng{authorfullhashraw}{6613a6fcc0482e691a0e8d84039b9458}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Distributed algorithms}
+      \field{year}{1996}
+      \field{dateera}{ce}
+      \verb{urlraw}
+      \verb https://archive.org/details/distributedalgor0000lync/page/200/mode/2up
+      \endverb
+      \verb{url}
+      \verb https://archive.org/details/distributedalgor0000lync/page/200/mode/2up
+      \endverb
+      \warn{\item book entry 'DS' (Bachelor.bib): Invalid format '8.12.2026; 21:45' of date field 'urldate' - ignoring}
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

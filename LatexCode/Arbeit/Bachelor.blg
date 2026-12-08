@@ -1,9 +1,21 @@
 [0] Config.pm:328> INFO - This is Biber 2.21
 [0] Config.pm:331> INFO - Logfile is 'Bachelor.blg'
-[122] biber-MSWIN64:342> INFO - === 
-[165] Biber.pm:421> INFO - Reading 'Bachelor.bcf'
-[288] Biber.pm:1002> INFO - Found 1 citekeys in bib section 0
-[305] Biber.pm:4487> INFO - Processing section 0
-[317] Biber.pm:4678> INFO - Looking for bibtex file 'Hauptseminar.bib' for section 0
-[611] Utils.pm:479> ERROR - Cannot find 'Hauptseminar.bib'!
-[611] Biber.pm:137> INFO - ERRORS: 1
+[71] biber-MSWIN64:342> INFO - === 
+[102] Biber.pm:421> INFO - Reading 'Bachelor.bcf'
+[185] Biber.pm:1002> INFO - Found 3 citekeys in bib section 0
+[193] Biber.pm:4487> INFO - Processing section 0
+[200] Biber.pm:4678> INFO - Looking for bibtex file 'Bachelor.bib' for section 0
+[247] bibtex.pm:1713> INFO - LaTeX decoding ...
+[253] bibtex.pm:1519> INFO - Found BibTeX data source 'Bachelor.bib'
+[283] UCollate.pm:68> INFO - Overriding locale 'de-DE' defaults 'variable = shifted' with 'variable = non-ignorable'
+[283] UCollate.pm:68> INFO - Overriding locale 'de-DE' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[283] Biber.pm:4307> INFO - Sorting list 'none/global//global/global/global' of type 'entry' with template 'none' and locale 'de-DE'
+[283] Biber.pm:4313> INFO - No sort tailoring available for locale 'de-DE'
+[287] bbl.pm:676> INFO - Writing 'Bachelor.bbl' with encoding 'UTF-8'
+[288] bbl.pm:779> INFO - Output to Bachelor.bbl
+[288] Biber.pm:132> WARN - online entry 'cve' (Bachelor.bib): Invalid format 'date' of date field 'date' - ignoring
+[288] Biber.pm:132> WARN - online entry 'cve' (Bachelor.bib): Invalid format '7.12.2026; 17:42' of date field 'urldate' - ignoring
+[288] Biber.pm:132> WARN - online entry 'WikipIOA' (Bachelor.bib): Invalid format 'date' of date field 'date' - ignoring
+[288] Biber.pm:132> WARN - online entry 'WikipIOA' (Bachelor.bib): Invalid format '8.12.2026; 21:20' of date field 'urldate' - ignoring
+[288] Biber.pm:132> WARN - book entry 'DS' (Bachelor.bib): Invalid format '8.12.2026; 21:45' of date field 'urldate' - ignoring
+[288] Biber.pm:134> INFO - WARNINGS: 5
