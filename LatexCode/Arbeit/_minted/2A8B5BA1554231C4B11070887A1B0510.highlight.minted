@@ -1,0 +1,181 @@
+\begin{MintedVerbatim}[commandchars=\\\{\}]
+\PYG{k}{theory}\PYG{+w}{ }\PYG{n}{Automata\PYGZus{}Set\PYGZus{}Ext}
+\PYG{+w}{  }\PYG{k+kp}{imports}\PYG{+w}{ }\PYG{n}{Automata}
+\PYG{k}{begin}
+
+\PYG{k}{definition}\PYG{+w}{ }\PYG{n}{family\PYGZus{}inputs}\PYG{o}{::}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}\PYGZsq{}i set ⇒ (\PYGZsq{}i ⇒ (\PYGZsq{}a, \PYGZsq{}s) ioa) ⇒ \PYGZsq{}a set\PYGZdq{}}\PYG{+w}{ }\PYG{k+kp}{where}
+\PYG{l+s}{\PYGZdq{}family\PYGZus{}inputs I g = (⋃i∈I. inputs (asig\PYGZus{}of (g i)))\PYGZdq{}}
+
+\PYG{k}{definition}\PYG{+w}{ }\PYG{n}{family\PYGZus{}outputs}\PYG{o}{::}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}\PYGZsq{}i set ⇒ (\PYGZsq{}i ⇒ (\PYGZsq{}a, \PYGZsq{}s) ioa) ⇒ \PYGZsq{}a set\PYGZdq{}}\PYG{+w}{ }\PYG{k+kp}{where}
+\PYG{l+s}{\PYGZdq{}family\PYGZus{}outputs I g = (⋃i∈I. outputs (asig\PYGZus{}of (g i)))\PYGZdq{}}
+
+\PYG{k}{definition}\PYG{+w}{ }\PYG{n}{family\PYGZus{}internals}\PYG{o}{::}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}\PYGZsq{}i set ⇒ (\PYGZsq{}i ⇒ (\PYGZsq{}a, \PYGZsq{}s) ioa) ⇒ \PYGZsq{}a set\PYGZdq{}}\PYG{+w}{ }\PYG{k+kp}{where}
+\PYG{l+s}{\PYGZdq{}family\PYGZus{}internals I g = (⋃i∈I. internals (asig\PYGZus{}of (g i)))\PYGZdq{}}
+
+\PYG{k}{definition}\PYG{+w}{ }\PYG{n}{family\PYGZus{}actions}\PYG{o}{::}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}\PYGZsq{}i set ⇒ (\PYGZsq{}i ⇒ (\PYGZsq{}a, \PYGZsq{}s) ioa) ⇒ \PYGZsq{}a set\PYGZdq{}}\PYG{+w}{ }\PYG{k+kp}{where}
+\PYG{l+s}{\PYGZdq{}family\PYGZus{}actions I g = (⋃i∈I. actions (asig\PYGZus{}of (g i)))\PYGZdq{}}
+
+\PYG{k}{definition}\PYG{+w}{ }\PYG{n}{family\PYGZus{}asig}\PYG{o}{::}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}\PYGZsq{}i set ⇒ (\PYGZsq{}i ⇒ (\PYGZsq{}a, \PYGZsq{}s) ioa) ⇒ \PYGZsq{}a signature\PYGZdq{}}\PYG{+w}{ }\PYG{k+kp}{where}
+\PYG{l+s}{\PYGZdq{}family\PYGZus{}asig I g = ( family\PYGZus{}inputs I g \PYGZhy{} family\PYGZus{}outputs I g,}
+\PYG{l+s}{                     family\PYGZus{}outputs I g, }
+\PYG{l+s}{                     family\PYGZus{}internals I g)\PYGZdq{}}
+
+\PYG{k}{lemmas}\PYG{+w}{ }\PYG{n}{family}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{family\PYGZus{}inputs\PYGZus{}def}\PYG{+w}{ }\PYG{n}{family\PYGZus{}outputs\PYGZus{}def}\PYG{+w}{ }\PYG{n}{family\PYGZus{}internals\PYGZus{}def}\PYG{+w}{ }\PYG{n}{family\PYGZus{}actions\PYGZus{}def}\PYG{+w}{ }\PYG{n}{family\PYGZus{}asig\PYGZus{}def}
+
+\PYG{k}{definition}\PYG{+w}{ }\PYG{n}{pairwise\PYGZus{}compatible}\PYG{o}{::}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}\PYGZsq{}i set ⇒ (\PYGZsq{}i ⇒ (\PYGZsq{}a, \PYGZsq{}s) ioa) ⇒ bool\PYGZdq{}}\PYG{+w}{ }\PYG{k+kp}{where}
+\PYG{l+s}{\PYGZdq{}pairwise\PYGZus{}compatible I g ⟷ (∀i∈I. ∀j∈I. i ≠ j ⟶ compatible (g i) (g j))\PYGZdq{}}
+
+\PYG{c}{(*Lynch\PYGZsq{}s condition: action may only occur in finitely many components *)}
+
+\PYG{k}{definition}\PYG{+w}{ }\PYG{n}{finite\PYGZus{}action\PYGZus{}participation}\PYG{o}{::}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}\PYGZsq{}i set ⇒ (\PYGZsq{}i ⇒ (\PYGZsq{}a, \PYGZsq{}s) ioa) ⇒ bool\PYGZdq{}}\PYG{+w}{ }\PYG{k+kp}{where}
+\PYG{l+s}{\PYGZdq{}finite\PYGZus{}action\PYGZus{}participation I g ⟷ (∀a. finite \PYGZob{}i ∈ I. a ∈ actions (asig\PYGZus{}of (g i))\PYGZcb{})\PYGZdq{}}
+
+\PYG{k}{definition}\PYG{+w}{ }\PYG{n}{lynch\PYGZus{}compatible}\PYG{o}{::}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}\PYGZsq{}i set ⇒ (\PYGZsq{}i ⇒ (\PYGZsq{}a, \PYGZsq{}s) ioa) ⇒ bool\PYGZdq{}}\PYG{+w}{ }\PYG{k+kp}{where}
+\PYG{l+s}{\PYGZdq{}lynch\PYGZus{}compatible I g ⟷ pairwise\PYGZus{}compatible I g ∧ finite\PYGZus{}action\PYGZus{}participation I g\PYGZdq{}}
+
+
+\PYG{k}{definition}\PYG{+w}{ }\PYG{n}{set\PYGZus{}to\PYGZus{}ioa}\PYG{o}{::}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}\PYGZsq{}i set ⇒ (\PYGZsq{}i ⇒ (\PYGZsq{}a, \PYGZsq{}s) ioa) ⇒ (\PYGZsq{}a, \PYGZsq{}i ⇒ \PYGZsq{}s) ioa\PYGZdq{}}\PYG{+w}{ }\PYG{k+kp}{where}
+\PYG{l+s}{\PYGZdq{}set\PYGZus{}to\PYGZus{}ioa I g = (family\PYGZus{}asig I g,}
+\PYG{l+s}{                    \PYGZob{}σ. ∀i∈I. σ i ∈ starts\PYGZus{}of (g i)\PYGZcb{},}
+\PYG{l+s}{                    \PYGZob{}(σ, a, τ).}
+\PYG{l+s}{                      a ∈ family\PYGZus{}actions I g ∧}
+\PYG{l+s}{                          (∀i.}
+\PYG{l+s}{                             if i ∈ I ∧ a ∈ actions (asig\PYGZus{}of (g i))}
+\PYG{l+s}{                             then (σ i, a, τ i) ∈ trans\PYGZus{}of (g i)}
+\PYG{l+s}{                             else τ i = σ i)\PYGZcb{},}
+\PYG{l+s}{                    (⋃i∈I. wfair\PYGZus{}of (g i)),}
+\PYG{l+s}{                    (⋃i∈I. sfair\PYGZus{}of (g i)))\PYGZdq{}}
+
+
+
+
+\PYG{g+gu}{section}\PYG{+w}{ }\PYG{n}{Lemmas}
+
+\PYG{k+kn}{lemma}\PYG{+w}{ }\PYG{n}{family\PYGZus{}actions\PYGZus{}asig}\PYG{+w}{ }\PYG{o}{[}\PYG{n}{simp}\PYG{o}{]:}
+\PYG{l+s}{\PYGZdq{}actions (family\PYGZus{}asig I g) = family\PYGZus{}actions I g\PYGZdq{}}
+\PYG{+w}{  }\PYG{k}{unfolding}\PYG{+w}{ }\PYG{n}{family\PYGZus{}asig\PYGZus{}def}
+\PYG{+w}{            }\PYG{n}{family\PYGZus{}inputs\PYGZus{}def}
+\PYG{+w}{            }\PYG{n}{family\PYGZus{}outputs\PYGZus{}def}
+\PYG{+w}{            }\PYG{n}{family\PYGZus{}internals\PYGZus{}def}
+\PYG{+w}{            }\PYG{n}{family\PYGZus{}actions\PYGZus{}def}
+\PYG{+w}{            }\PYG{n}{actions\PYGZus{}def}
+\PYG{+w}{            }\PYG{n}{asig\PYGZus{}inputs\PYGZus{}def}
+\PYG{+w}{            }\PYG{n}{asig\PYGZus{}outputs\PYGZus{}def}
+\PYG{+w}{            }\PYG{n}{asig\PYGZus{}internals\PYGZus{}def}
+\PYG{+w}{  }\PYG{k}{by}\PYG{+w}{ }\PYG{n}{auto}
+
+\PYG{k+kn}{lemma}\PYG{+w}{ }\PYG{n}{asig\PYGZus{}of\PYGZus{}set\PYGZus{}ioa}\PYG{+w}{ }\PYG{o}{[}\PYG{n}{simp}\PYG{o}{]:}
+\PYG{l+s}{\PYGZdq{}asig\PYGZus{}of (set\PYGZus{}to\PYGZus{}ioa I g) = family\PYGZus{}asig I g\PYGZdq{}}
+\PYG{+w}{  }\PYG{k}{by}\PYG{+w}{ }\PYG{o}{(}\PYG{n}{simp}\PYG{+w}{ }\PYG{n}{add}\PYG{o}{:}\PYG{+w}{ }\PYG{n}{set\PYGZus{}to\PYGZus{}ioa\PYGZus{}def}\PYG{+w}{ }\PYG{n}{ioa\PYGZus{}projections}\PYG{o}{)}
+
+\PYG{k+kn}{lemma}\PYG{+w}{ }\PYG{n}{inputs\PYGZus{}of\PYGZus{}set\PYGZus{}ioa}\PYG{o}{:}
+\PYG{l+s}{\PYGZdq{}inp (set\PYGZus{}to\PYGZus{}ioa I g) = (⋃i∈I. inp (g i)) \PYGZhy{} (⋃i∈I. out (g i))\PYGZdq{}}
+\PYG{+w}{  }\PYG{k}{unfolding}\PYG{+w}{ }\PYG{n}{asig\PYGZus{}of\PYGZus{}set\PYGZus{}ioa}
+\PYG{+w}{  }\PYG{k}{unfolding}\PYG{+w}{ }\PYG{n}{family\PYGZus{}asig\PYGZus{}def}\PYG{+w}{ }\PYG{n}{asig\PYGZus{}inputs\PYGZus{}def}\PYG{+w}{ }\PYG{n}{family}\PYG{+w}{ }\PYG{k}{by}\PYG{+w}{ }\PYG{n}{force}
+
+\PYG{k+kn}{lemma}\PYG{+w}{ }\PYG{n}{outputs\PYGZus{}of\PYGZus{}set\PYGZus{}ioa}\PYG{o}{:}
+\PYG{l+s}{\PYGZdq{}out (set\PYGZus{}to\PYGZus{}ioa I g) = (⋃i∈I. out (g i))\PYGZdq{}}
+\PYG{+w}{  }\PYG{k}{unfolding}\PYG{+w}{ }\PYG{n}{asig\PYGZus{}of\PYGZus{}set\PYGZus{}ioa}
+\PYG{+w}{  }\PYG{k}{unfolding}\PYG{+w}{ }\PYG{n}{family\PYGZus{}asig\PYGZus{}def}\PYG{+w}{ }\PYG{n}{asig\PYGZus{}outputs\PYGZus{}def}\PYG{+w}{ }\PYG{n}{family}\PYG{+w}{ }\PYG{k}{by}\PYG{+w}{ }\PYG{n}{auto}
+
+\PYG{k+kn}{lemma}\PYG{+w}{ }\PYG{n}{internals\PYGZus{}of\PYGZus{}set\PYGZus{}ioa}\PYG{o}{:}
+\PYG{l+s}{\PYGZdq{}int (set\PYGZus{}to\PYGZus{}ioa I g) = (⋃i∈I. int (g i))\PYGZdq{}}
+\PYG{+w}{  }\PYG{k}{unfolding}\PYG{+w}{ }\PYG{n}{asig\PYGZus{}of\PYGZus{}set\PYGZus{}ioa}
+\PYG{+w}{  }\PYG{k}{unfolding}\PYG{+w}{ }\PYG{n}{family\PYGZus{}asig\PYGZus{}def}\PYG{+w}{ }\PYG{n}{asig\PYGZus{}internals\PYGZus{}def}\PYG{+w}{ }\PYG{n}{family}\PYG{+w}{ }\PYG{k}{by}\PYG{+w}{ }\PYG{n}{auto}
+
+\PYG{k+kn}{lemma}\PYG{+w}{ }\PYG{n}{actions\PYGZus{}of\PYGZus{}set\PYGZus{}ioa}\PYG{o}{:}
+\PYG{l+s}{\PYGZdq{}act (set\PYGZus{}to\PYGZus{}ioa I g) = (⋃i∈I. act (g i))\PYGZdq{}}
+\PYG{+w}{  }\PYG{k}{unfolding}\PYG{+w}{ }\PYG{n}{asig\PYGZus{}of\PYGZus{}set\PYGZus{}ioa}
+\PYG{+w}{  }\PYG{k}{unfolding}\PYG{+w}{ }\PYG{n}{family\PYGZus{}asig\PYGZus{}def}\PYG{+w}{ }\PYG{n}{family}\PYG{+w}{ }\PYG{n}{actions\PYGZus{}def}\PYG{+w}{ }\PYG{n}{asig\PYGZus{}projections}\PYG{+w}{ }\PYG{k}{by}\PYG{+w}{ }\PYG{n}{auto}
+
+\PYG{k+kn}{lemma}\PYG{+w}{ }\PYG{n}{starts\PYGZus{}of\PYGZus{}set\PYGZus{}ioa}\PYG{+w}{ }\PYG{o}{[}\PYG{n}{simp}\PYG{o}{]:}
+\PYG{l+s}{\PYGZdq{}starts\PYGZus{}of (set\PYGZus{}to\PYGZus{}ioa I g) = \PYGZob{}σ. ∀i∈I. σ i ∈ starts\PYGZus{}of (g i)\PYGZcb{}\PYGZdq{}}
+\PYG{+w}{  }\PYG{k}{by}\PYG{+w}{ }\PYG{o}{(}\PYG{n}{simp}\PYG{+w}{ }\PYG{n}{add}\PYG{o}{:}\PYG{+w}{ }\PYG{n}{set\PYGZus{}to\PYGZus{}ioa\PYGZus{}def}\PYG{+w}{ }\PYG{n}{ioa\PYGZus{}projections}\PYG{o}{)}
+
+\PYG{k+kn}{lemma}\PYG{+w}{ }\PYG{n}{trans\PYGZus{}of\PYGZus{}set\PYGZus{}ioa}\PYG{+w}{ }\PYG{o}{[}\PYG{n}{simp}\PYG{o}{]:}
+\PYG{l+s}{\PYGZdq{}trans\PYGZus{}of (set\PYGZus{}to\PYGZus{}ioa I g) =}
+\PYG{l+s}{   \PYGZob{}(σ, a, τ).}
+\PYG{l+s}{      a ∈ family\PYGZus{}actions I g ∧}
+\PYG{l+s}{      (∀i.}
+\PYG{l+s}{         if i ∈ I ∧ a ∈ actions (asig\PYGZus{}of (g i))}
+\PYG{l+s}{         then (σ i, a, τ i) ∈ trans\PYGZus{}of (g i)}
+\PYG{l+s}{         else τ i = σ i)\PYGZcb{}\PYGZdq{}}
+\PYG{+w}{  }\PYG{k}{by}\PYG{+w}{ }\PYG{o}{(}\PYG{n}{simp}\PYG{+w}{ }\PYG{n}{add}\PYG{o}{:}\PYG{+w}{ }\PYG{n}{set\PYGZus{}to\PYGZus{}ioa\PYGZus{}def}\PYG{+w}{ }\PYG{n}{ioa\PYGZus{}projections}\PYG{o}{)}
+
+\PYG{k+kn}{lemma}\PYG{+w}{ }\PYG{n}{wfair\PYGZus{}of\PYGZus{}set\PYGZus{}ioa}\PYG{+w}{ }\PYG{o}{[}\PYG{n}{simp}\PYG{o}{]:}
+\PYG{l+s}{\PYGZdq{}wfair\PYGZus{}of (set\PYGZus{}to\PYGZus{}ioa I g) = (⋃i∈I. wfair\PYGZus{}of (g i))\PYGZdq{}}
+\PYG{+w}{  }\PYG{k}{by}\PYG{+w}{ }\PYG{o}{(}\PYG{n}{simp}\PYG{+w}{ }\PYG{n}{add}\PYG{o}{:}\PYG{+w}{ }\PYG{n}{set\PYGZus{}to\PYGZus{}ioa\PYGZus{}def}\PYG{+w}{ }\PYG{n}{ioa\PYGZus{}projections}\PYG{o}{)}
+
+\PYG{k+kn}{lemma}\PYG{+w}{ }\PYG{n}{sfair\PYGZus{}of\PYGZus{}set\PYGZus{}ioa}\PYG{+w}{ }\PYG{o}{[}\PYG{n}{simp}\PYG{o}{]:}
+\PYG{l+s}{\PYGZdq{}sfair\PYGZus{}of (set\PYGZus{}to\PYGZus{}ioa I g) = (⋃i∈I. sfair\PYGZus{}of (g i))\PYGZdq{}}
+\PYG{+w}{  }\PYG{k}{by}\PYG{+w}{ }\PYG{o}{(}\PYG{n}{simp}\PYG{+w}{ }\PYG{n}{add}\PYG{o}{:}\PYG{+w}{ }\PYG{n}{set\PYGZus{}to\PYGZus{}ioa\PYGZus{}def}\PYG{+w}{ }\PYG{n}{ioa\PYGZus{}projections}\PYG{o}{)}
+
+\PYG{k+kn}{lemma}\PYG{+w}{ }\PYG{n}{act\PYGZus{}in\PYGZus{}set\PYGZus{}is\PYGZus{}inp}\PYG{o}{:}
+\PYG{+w}{  }\PYG{k+kp}{assumes}\PYG{+w}{ }\PYG{n}{compatible}\PYG{o}{:}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}pairwise\PYGZus{}compatible I g\PYGZdq{}}
+\PYG{+w}{    }\PYG{k+kp}{and}\PYG{+w}{ }\PYG{n}{valid\PYGZus{}components}\PYG{o}{:}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}⋀i. i ∈ I ⟹ IOA (g i)\PYGZdq{}}
+\PYG{+w}{    }\PYG{k+kp}{and}\PYG{+w}{ }\PYG{n}{a\PYGZus{}inp}\PYG{o}{:}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}a ∈ inputs (asig\PYGZus{}of (set\PYGZus{}to\PYGZus{}ioa I g))\PYGZdq{}}
+\PYG{+w}{    }\PYG{k+kp}{and}\PYG{+w}{ }\PYG{n}{iI}\PYG{o}{:}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}i ∈ I\PYGZdq{}}\PYG{+w}{ }
+\PYG{+w}{    }\PYG{k+kp}{and}\PYG{+w}{ }\PYG{n}{a\PYGZus{}act}\PYG{o}{:}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}a ∈ act (g i)\PYGZdq{}}
+\PYG{+w}{  }\PYG{k+kp}{shows}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}a ∈ inp (g i)\PYGZdq{}}
+\PYG{k}{proof}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}
+\PYG{+w}{  }\PYG{k}{have}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}a ∉ out (g i)\PYGZdq{}}
+\PYG{+w}{    }\PYG{k}{using}\PYG{+w}{ }\PYG{n}{assms}\PYG{+w}{ }\PYG{k+kp}{apply}\PYG{+w}{ }\PYG{n}{simp}
+\PYG{+w}{    }\PYG{k}{unfolding}\PYG{+w}{ }\PYG{n}{asig\PYGZus{}projections}\PYG{+w}{ }\PYG{n}{family\PYGZus{}asig\PYGZus{}def}\PYG{+w}{ }\PYG{n}{family\PYGZus{}inputs\PYGZus{}def}\PYG{+w}{ }\PYG{n}{family\PYGZus{}outputs\PYGZus{}def}\PYG{+w}{ }\PYG{n}{asig\PYGZus{}of\PYGZus{}def}\PYG{+w}{ }\PYG{k}{by}\PYG{+w}{ }\PYG{n}{auto}
+\PYG{+w}{  }\PYG{k}{moreover}\PYG{+w}{ }\PYG{k}{have}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}a ∉ int (g i)\PYGZdq{}}
+\PYG{+w}{    }\PYG{k}{using}\PYG{+w}{ }\PYG{n}{assms}\PYG{+w}{ }\PYG{n}{compatible}\PYG{+w}{ }\PYG{n}{valid\PYGZus{}components}\PYG{+w}{ }
+\PYG{+w}{    }\PYG{k}{unfolding}\PYG{+w}{ }\PYG{n}{set\PYGZus{}to\PYGZus{}ioa\PYGZus{}def}\PYG{+w}{ }\PYG{n}{family\PYGZus{}asig\PYGZus{}def}\PYG{+w}{ }\PYG{n}{family\PYGZus{}inputs\PYGZus{}def}\PYG{+w}{ }\PYG{n}{asig\PYGZus{}projections}\PYG{+w}{ }\PYG{k+kp}{apply}\PYG{+w}{ }\PYG{n}{auto}
+\PYG{+w}{    }\PYG{k}{unfolding}\PYG{+w}{ }\PYG{n}{asig\PYGZus{}of\PYGZus{}def}\PYG{+w}{ }\PYG{n}{family\PYGZus{}outputs\PYGZus{}def}\PYG{+w}{ }\PYG{n}{family\PYGZus{}inputs\PYGZus{}def}\PYG{+w}{ }\PYG{n}{pairwise\PYGZus{}compatible\PYGZus{}def}\PYG{+w}{ }\PYG{k+kp}{apply}\PYG{+w}{ }\PYG{n}{auto}
+\PYG{+w}{    }\PYG{k}{unfolding}\PYG{+w}{ }\PYG{n}{asig\PYGZus{}projections}\PYG{+w}{ }\PYG{n}{actions\PYGZus{}def}\PYG{+w}{ }\PYG{k+kp}{apply}\PYG{+w}{ }\PYG{n}{auto}
+\PYG{+w}{    }\PYG{k}{unfolding}\PYG{+w}{ }\PYG{n}{compatible\PYGZus{}def}\PYG{+w}{ }\PYG{n}{asig\PYGZus{}projections}\PYG{+w}{ }\PYG{n}{asig\PYGZus{}of\PYGZus{}def}\PYG{+w}{ }\PYG{n}{actions\PYGZus{}def}\PYG{+w}{ }\PYG{k+kp}{apply}\PYG{+w}{ }\PYG{n}{auto}
+\PYG{+w}{    }\PYG{k}{unfolding}\PYG{+w}{ }\PYG{n}{Automata.IOA\PYGZus{}def}\PYG{+w}{ }\PYG{n}{is\PYGZus{}asig\PYGZus{}of\PYGZus{}def}\PYG{+w}{ }\PYG{n}{is\PYGZus{}asig\PYGZus{}def}\PYG{+w}{ }\PYG{n}{asig\PYGZus{}of\PYGZus{}def}\PYG{+w}{ }\PYG{n}{asig\PYGZus{}projections}\PYG{+w}{ }\PYG{k+kp}{apply}\PYG{+w}{ }\PYG{n}{auto}
+\PYG{+w}{    }\PYG{k}{unfolding}\PYG{+w}{ }\PYG{n}{input\PYGZus{}enabled\PYGZus{}def}\PYG{+w}{ }\PYG{n}{asig\PYGZus{}projections}\PYG{+w}{ }\PYG{n}{trans\PYGZus{}of\PYGZus{}def}\PYG{+w}{ }\PYG{n}{asig\PYGZus{}of\PYGZus{}def}\PYG{+w}{ }\PYG{n}{is\PYGZus{}trans\PYGZus{}of\PYGZus{}def}\PYG{+w}{ }\PYG{k+kp}{apply}\PYG{+w}{ }\PYG{n}{auto}
+\PYG{+w}{    }\PYG{k}{unfolding}\PYG{+w}{ }\PYG{n}{is\PYGZus{}starts\PYGZus{}of\PYGZus{}def}\PYG{+w}{ }\PYG{n}{starts\PYGZus{}of\PYGZus{}def}\PYG{+w}{ }\PYG{n}{actions\PYGZus{}def}\PYG{+w}{ }\PYG{n}{asig\PYGZus{}projections}\PYG{+w}{ }\PYG{k+kp}{apply}\PYG{+w}{ }\PYG{n}{auto}
+\PYG{+w}{    }\PYG{k}{by}\PYG{+w}{ }\PYG{o}{(}\PYG{n}{metis}\PYG{+w}{ }\PYG{n}{Int\PYGZus{}iff}\PYG{+w}{ }\PYG{n}{inf\PYGZus{}sup\PYGZus{}absorb}\PYG{o}{)}
+\PYG{+w}{  }\PYG{k}{ultimately}\PYG{+w}{ }\PYG{k}{show}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}a ∈ inp (g i)\PYGZdq{}}
+\PYG{+w}{    }\PYG{k}{using}\PYG{+w}{ }\PYG{n}{a\PYGZus{}act}\PYG{+w}{ }\PYG{k}{unfolding}\PYG{+w}{ }\PYG{n}{actions\PYGZus{}def}\PYG{+w}{ }\PYG{k}{by}\PYG{+w}{ }\PYG{n}{blast}
+\PYG{k}{qed}
+
+\PYG{k+kn}{lemma}\PYG{+w}{ }\PYG{n}{set\PYGZus{}trans\PYGZus{}dest}\PYG{o}{:}\PYG{+w}{ }
+\PYG{+w}{  }\PYG{k+kp}{assumes}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}(s, a, t) ∈ trans\PYGZus{}of (set\PYGZus{}to\PYGZus{}ioa I g)\PYGZdq{}}
+\PYG{+w}{  }\PYG{k+kp}{shows}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}∃i ∈ I. a ∈ act (g i)\PYGZdq{}}
+\PYG{+w}{  }\PYG{k}{using}\PYG{+w}{ }\PYG{n}{assms}
+\PYG{+w}{  }\PYG{k}{unfolding}\PYG{+w}{ }\PYG{n}{trans\PYGZus{}of\PYGZus{}def}\PYG{+w}{ }\PYG{n}{set\PYGZus{}to\PYGZus{}ioa\PYGZus{}def}\PYG{+w}{ }\PYG{k+kp}{apply}\PYG{+w}{ }\PYG{n}{simp}
+\PYG{+w}{  }\PYG{k}{by}\PYG{+w}{ }\PYG{o}{(}\PYG{n}{simp}\PYG{+w}{ }\PYG{n}{add}\PYG{o}{:}\PYG{+w}{ }\PYG{n}{family\PYGZus{}actions\PYGZus{}def}\PYG{o}{)}
+
+\PYG{k+kn}{lemma}\PYG{+w}{ }\PYG{n}{trans\PYGZus{}set\PYGZus{}ioa\PYGZus{}induct}\PYG{o}{:}
+\PYG{+w}{  }\PYG{k+kp}{assumes}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}k ∈ I\PYGZdq{}}
+\PYG{+w}{    }\PYG{k+kp}{and}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}a ∈ act (g k)\PYGZdq{}}
+\PYG{+w}{    }\PYG{k+kp}{and}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}(σ k, a, t\PYGZus{}k) ∈ trans\PYGZus{}of (g k)\PYGZdq{}}
+\PYG{+w}{    }\PYG{k+kp}{and}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}∀i ∈ I. i ≠ k ⟶ a ∉ act (g i)\PYGZdq{}}
+\PYG{+w}{    }\PYG{k+kp}{and}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}τ = σ(k := t\PYGZus{}k)\PYGZdq{}}
+\PYG{+w}{  }\PYG{k+kp}{shows}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}(σ, a, τ) ∈ trans\PYGZus{}of (set\PYGZus{}to\PYGZus{}ioa I g)\PYGZdq{}}
+\PYG{+w}{  }\PYG{k}{unfolding}\PYG{+w}{ }\PYG{n}{trans\PYGZus{}of\PYGZus{}set\PYGZus{}ioa}\PYG{+w}{ }\PYG{n}{family\PYGZus{}actions\PYGZus{}def}
+\PYG{+w}{  }\PYG{k}{using}\PYG{+w}{ }\PYG{n}{assms}\PYG{+w}{ }\PYG{k}{by}\PYG{+w}{ }\PYG{n}{auto}
+
+\PYG{k+kn}{lemma}\PYG{+w}{ }\PYG{n}{no\PYGZus{}set\PYGZus{}ioa\PYGZus{}act}\PYG{o}{:}
+\PYG{+w}{  }\PYG{k+kp}{assumes}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}∀i ∈ I. a ∉ act (g i)\PYGZdq{}}
+\PYG{+w}{  }\PYG{k+kp}{shows}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}a ∉ act (set\PYGZus{}to\PYGZus{}ioa I g)\PYGZdq{}}
+\PYG{+w}{  }\PYG{k}{unfolding}\PYG{+w}{ }\PYG{n}{actions\PYGZus{}of\PYGZus{}set\PYGZus{}ioa}
+\PYG{+w}{  }\PYG{k}{using}\PYG{+w}{ }\PYG{n}{assms}\PYG{+w}{ }\PYG{k}{by}\PYG{+w}{ }\PYG{n}{simp}
+
+\PYG{k+kn}{lemma}\PYG{+w}{ }\PYG{n}{set\PYGZus{}ioa\PYGZus{}actI}\PYG{o}{:}
+\PYG{+w}{  }\PYG{k+kp}{assumes}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}k ∈ I\PYGZdq{}}
+\PYG{+w}{    }\PYG{k+kp}{and}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}a ∈ act (g k)\PYGZdq{}}
+\PYG{+w}{  }\PYG{k+kp}{shows}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}a ∈ act (set\PYGZus{}to\PYGZus{}ioa I g)\PYGZdq{}}
+\PYG{+w}{  }\PYG{k}{unfolding}\PYG{+w}{ }\PYG{n}{actions\PYGZus{}of\PYGZus{}set\PYGZus{}ioa}
+\PYG{+w}{  }\PYG{k}{using}\PYG{+w}{ }\PYG{n}{assms}\PYG{+w}{ }\PYG{k}{by}\PYG{+w}{ }\PYG{n}{auto}
+
+\PYG{k+kn}{lemma}\PYG{+w}{ }\PYG{n}{set\PYGZus{}ioa\PYGZus{}actInverse}\PYG{o}{:}
+\PYG{+w}{  }\PYG{k+kp}{assumes}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}a ∈ act (set\PYGZus{}to\PYGZus{}ioa I g)\PYGZdq{}}
+\PYG{+w}{  }\PYG{k+kp}{shows}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}∃k ∈ I. a ∈ act (g k)\PYGZdq{}}
+\PYG{+w}{  }\PYG{k}{using}\PYG{+w}{ }\PYG{n}{assms}
+\PYG{+w}{  }\PYG{k}{unfolding}\PYG{+w}{ }\PYG{n}{actions\PYGZus{}of\PYGZus{}set\PYGZus{}ioa}\PYG{+w}{ }\PYG{k}{by}\PYG{+w}{ }\PYG{n}{blast}
+
+\PYG{k+kn}{lemma}\PYG{+w}{ }\PYG{n}{set\PYGZus{}ioa\PYGZus{}trans\PYGZus{}elim}\PYG{+w}{ }\PYG{o}{[}\PYG{n}{elim}\PYG{o}{]:}
+\PYG{+w}{  }\PYG{k+kp}{assumes}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}s ─a─set\PYGZus{}to\PYGZus{}ioa I g→ t\PYGZdq{}}
+\PYG{+w}{  }\PYG{k+kp}{shows}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}(a ∈ act (g i) ∧ i ∈ I ⟶ s i ─a─g i→ t i) ∧}
+\PYG{l+s}{         (a ∉ act (g i) ∨ i ∉ I ⟶ s i = t i)\PYGZdq{}}
+\PYG{+w}{  }\PYG{k}{using}\PYG{+w}{ }\PYG{n}{assms}\PYG{+w}{ }\PYG{k}{by}\PYG{+w}{ }\PYG{n}{auto}
+
+\PYG{k}{end}
+\end{MintedVerbatim}

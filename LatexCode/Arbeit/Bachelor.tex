@@ -9,6 +9,7 @@
 \usepackage{ragged2e}
 \usepackage{listings}
 \usepackage{xcolor}
+\usepackage{abstract}
 
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
@@ -31,6 +32,8 @@
 \DeclareUnicodeCharacter{222A}{$\cup$}
 \DeclareUnicodeCharacter{27E6}{$\llbracket$}
 \DeclareUnicodeCharacter{03BB}{$\lambda$}
+\DeclareUnicodeCharacter{03C3}{$\sigma$}
+\DeclareUnicodeCharacter{03C4}{$\tau$}
 \DeclareUnicodeCharacter{27E7}{$\rrbracket$}
 \DeclareUnicodeCharacter{27F9}{$\Longrightarrow$}
 \DeclareUnicodeCharacter{2218}{$\circ$}
@@ -38,6 +41,7 @@
 \DeclareUnicodeCharacter{2261}{$\equiv$}
 \DeclareUnicodeCharacter{2225}{$\parallel$}
 \DeclareUnicodeCharacter{22C0}{$\bigwedge$}
+\DeclareUnicodeCharacter{22C3}{$\bigcup$}
 
 %\lstset{
 %	basicstyle=\ttfamily\small,
@@ -93,37 +97,91 @@
 \newcommand{\thyAutomata}[2]{
 	\thy{#1}{#2}{IsabelleCode/Automata.thy}
 }
+\newcommand{\thySetExt}[2]{
+	\thy{#1}{#2}{IsabelleCode/Automata_Set_Ext.thy}
+}
 
-\author{\\\\Sepp Stage (Matrikelnummer: 791122)\\Technische Universität Chemnitz\\Bachelorarbeit\\Wintersemester 2026/27\\Betreuer: M. Sc. Jonas Henschel}
+
+
+\author{\\\\Sepp Stage (Matrikelnummer: 791122)\\Technische Universität Chemnitz\\Bachelorarbeit\\Wintersemester 2026/27\\Betreuer: Jonas Henschel\\Prüfer: Prof. Dr.-Ing. habil. Matthias Werner}
 
 \title{Nachweis der Schlüsselkonsistenz in QKD-Netzwerken am Beispiel der \linebreak ITU-T Y.3800}
 
 \begin{document}
 	\justifying
 	\maketitle
+	
+	\newpage
+	
+	\begin{abstract}
+		-- NEEDS REWORK --
+		
+		Im Rahmen dieser Arbeit wird ein Protokoll, zur Verteilung von Schlüsseln in einem QKD-Netzwerk, in dem Beweisassistenten Isabelle modelliert und anschließend die Eigenschaft der Schlüsselkonsistenz nachgewiesen. Ein Schlüssel in einem solchen Netzwerk besteht im wesentlichen, neben Verwaltungsinformationen, aus einer global eindeutigen ID und dem eigentlichen Wert. Schlüsselkonsistenz meint hier, dass wenn zwei Applikationen aus dem QKD-Netzwerk einen Schlüssel mit der gleichen Schlüssel-ID besitzen, dass dann auch die Schlüsselwerte übereinstimmen.
+	\end{abstract}
+	
 	\newpage
 	\tableofcontents	
 	\newpage
-	\section{Abstract}
-	Im Rahmen dieser Arbeit wird ein Protokoll in dem Beweisassistenten Isabelle modelliert und anschließend die Eigenschaft der Schlüsselkonsistenz nachgewiesen.
-	
-	-ITU? \\
-	-Squirrl? \\
 	
 	\section{Einleitung}
-	Die Fortschritte moderner KI-Modelle wird immer deutlicher. Sicherheitslücken werden immer schneller gefunden \cite{cve}. Besonders kritisch sind Fehler, wenn sie nicht erst durch eine falsche Implementierung, sondern bereits durch eine fehlerhafte zugrunde liegende Logik entstehen. Wenn diese Logik, also das Protokoll oder die Systembeschreibung, fehlerhaft ist, kann potentiell jede Implementierung dessen diesen Fehler enthalten. Das sorgt dafür, dass diese Art von Problemen kann schon durch kleinste logische Fehlschlüsse entstehen und ist daher im Allgemeinen schwer im Nachhinein auffindbar. \\
-	Um solche Sicherheitslücken von Beginn der Produktentwicklung an zu verhindern, kann man mithilfe formaler Verifikation ein System auf bestimmte Eigenschaften untersuchen. Am Ende dieser formalen Verifikation steht ein mathematischer Beweis, eine Art Zertifikat, das die Gültigkeit dieser untersuchten Eigenschaft unter bestimmten Annahmen garantiert. Dabei muss allerdings gewährleistet sein, dass dieser Beweis mathematisch korrekt ist. Schon bei kleinen, einfachen Systemen kann diese Beweisführung schnell unübersichtlich werden. Um dem entgegen zu wirken, nutzt man computergestützte Beweise, welche dabei helfen die formale Korrektheit zu überprüfen. \\
-	QKD-Netzwerke nutzen physikalische Gesetze um kryptografisch sichere Schlüssel zwischen Teilnehmern auszutauschen. Sie eignen sich besonders dort, wo größtmögliche Sicherheit benötigt wird. Solche Netzwerke bestehen aus verschiedenen Komponenten, welche alle perfekt miteinander zusammenarbeiten müssen. Dafür muss nicht nur die Hardware, sondern auch die Software und das verwendete Protokoll korrekt funktionieren. Besonders letzteres ist grundlegend für ein funktionierendes QKD-Netzwerk. \\
-	In dieser Arbeit wird ein Protokoll zum Austausch von Schlüsseln in einem QKD-Netzwerk in dem Beweisassistenten Isabelle modelliert und anschließend die Eigenschaft der Schlüsselkonsistenz nachgewiesen. Als Protokollvorlage dient dabei eine Implementierung aus dem SQuIRRL Projekt, welches sich wiederum an der Empfehlung der ITU-T Y.3800, einem Standard für Netzwerke mit Verteilung von Quantenschlüsseln, orientiert. \\
-	Dafür wird zuerst ein QKD-Netzwerk, nach Vorbild der ITU, mithilfe von IO-Automaten in Isabelle modelliert. Anschließend wird das Protokoll zur Verteilung der Schlüssel in Isabelle übertragen. Zum Schluss folgt der Beweis der Schlüsselkonsistenz.
+	Sichere Kommunikation ist in der modernen Welt nicht mehr wegzudenken. Solch eine sichere Kommunikation zur Verfügung ist alles andere als trivial. Es gibt verschiedene Möglichkeiten mit denen man eine solche Kommunikation erreichen kann. Alle mit Vor- und Nachteilen. \\
+	Eine Möglichkeit bietet die Quantenphysik. Mithilfe physikalischer Gesetze ist es möglich festzustellen ob eine Nachricht in einem Quantenkanal abgehört oder verändert wurde. Dies erlaubt den sicheren Austausch von Nachrichten. Diese Kanäle sind jedoch in ihrer geographischen Ausbreitung gegenüber klassischen Kanälen stark begrenzt. Um diese Technologie dennoch auch für größere Entfernungen nutzbar zu machen, kann man mehrere solcher Quantenkanäle hintereinander schalten. Ein Hauptverwendungszweck von Netzwerken dieser Art besteht in dem Austausch von kryptografisch sicheren Schlüsseln. Kryptografisch sicher heißt hier, dass aufgrund der physikalischen Eigenschaften der zugrundeliegenden Quanten entdeckt wird, falls eine unbefugte Partei einen Schlüssel abhört. So kann garantiert werden, dass nur die vorhergesehen Parteien von dem Schlüssel erfahren. Solche Netzwerke nennt man Quantenschlüsselverteilungsnetzwerke (QKD-Netzwerke).\\
+	Diese Netzwerke kommen in verschiedenster Form und Ausführung. Die Empfehlung ITU-T Y.3800 der internationalen Fernmeldeunion (ITU) versucht solche Netzwerke zu klassifizieren und hinsichtlich ihres schematischen Aufbaus ihrer grundlegenden Funktionen zu standardisieren. Teil davon ist der Austausch von Schlüsseln innerhalb dieses Netzwerkes. Für praktische Nutzbarkeit ist es von höchster Bedeutung diese Schlüssel korrekt weitergeleitet werden, da mit falschen Schlüsseln eine Kommunikation nicht aufgebaut werden kann. Die Eigenschaft, das Schlüssel korrekt weitergeleitet werden, wird auch Schlüsselkonsistenz genannt.\\
+	Ziel dieser Arbeit es den Nachweis der Schlüsselkonsistenz in einem ITU-T Y.3800 konformen QKD-Netzwerk zu erbringen.
 	
 	
 	
-	\section{Einordnung früherer Arbeiten}
+	%Die Fortschritte moderner KI-Modelle wird immer deutlicher. Sicherheitslücken werden immer schneller gefunden \cite{cve}. Besonders kritisch sind Fehler, wenn sie nicht erst durch eine falsche Implementierung, sondern bereits durch eine fehlerhafte zugrunde liegende Logik entstehen. Wenn diese Logik, also das Protokoll oder die Systembeschreibung, fehlerhaft ist, kann potentiell jede Implementierung dessen diesen Fehler enthalten. Das sorgt dafür, dass diese Art von Problemen kann schon durch kleinste logische Fehlschlüsse entstehen und ist daher im Allgemeinen schwer im Nachhinein auffindbar. \\
+	%Um solche Sicherheitslücken von Beginn der Produktentwicklung an zu verhindern, kann man mithilfe formaler Verifikation ein System auf bestimmte Eigenschaften untersuchen. Am Ende dieser formalen Verifikation steht ein mathematischer Beweis, eine Art Zertifikat, das die Gültigkeit dieser untersuchten Eigenschaft unter bestimmten Annahmen garantiert. Dabei muss allerdings gewährleistet sein, dass dieser Beweis mathematisch korrekt ist. Schon bei kleinen, einfachen Systemen kann diese Beweisführung schnell unübersichtlich werden. Um dem entgegen zu wirken, nutzt man computergestützte Beweise, welche dabei helfen die formale Korrektheit zu überprüfen. \\
+	%QKD-Netzwerke nutzen physikalische Gesetze um kryptografisch sichere Schlüssel zwischen Teilnehmern auszutauschen. Sie eignen sich besonders dort, wo größtmögliche Sicherheit benötigt wird. Solche Netzwerke bestehen aus verschiedenen Komponenten, welche alle perfekt miteinander zusammenarbeiten müssen. Dafür muss nicht nur die Hardware, sondern auch die Software und das verwendete Protokoll korrekt funktionieren. Besonders Letzteres ist grundlegend für ein funktionierendes QKD-Netzwerk. Ein solches Protokoll muss unter anderem Sicherstellen, dass das Netzwerk Schlüsselkonsistenz ist und bleibt.\\
+	%Ziel dieser Arbeit ist es genau diese Eigenschaft an einem solchen Protokoll nachzuweisen. Dazu wird es in dem Beweisassistenten Isabelle modelliert und anschließend die Eigenschaft der Schlüsselkonsistenz nachgewiesen. Als Protokollvorlage dient dabei eine Implementierung aus dem SQuIRRL Projekt, welches sich wiederum an der Empfehlung der ITU-T Y.3800, einem Standard für Netzwerke mit Verteilung von Quantenschlüsseln, orientiert. \\
+	%Dafür wird zuerst ein QKD-Netzwerk, nach Vorbild der ITU, mithilfe von IO-Automaten in Isabelle modelliert. Anschließend wird das Protokoll zur Verteilung der Schlüssel in Isabelle übertragen. Zum Schluss folgt der Beweis der Schlüsselkonsistenz.
+	
+	\section{QKD-Netzwerke}
+		-Quantenkryptographie und qkd
+		-Schlüsselkonsistenz in QKD-Netzwerken
+		
+	\section{ITU standardtisierte QKD-Netzwerke}
+		\subsection{ITU-T Y.3800}
+		\subsection{QKD-Netzwerke nach ITU-T Y.3800}
+		\subsection{Komponenten und deren Zusammenspiel}
+		\subsection{Einordnung des SQuIRRL-Stacks}
+		
+	\section{Modellierung des QKD-Netzwerks}
+		\subsection{Abstraktion des SquIRRL-Stacks}
+		\subsection{Input/Output-Automaten}
+		\subsection{Modellierung der Netzwerkkomponenten}
+		\subsection{Komposition des Gesamtsystems}
+		\subsection{Annahmen und Vereinfachungen}
+		-kann man vielleicht kombinieren mit erstem Kapitel?
+		
+	\section{Formale Verifikation der Schlüsselkonsistenz}
+		\subsection{Definition der Schlüsselkonsistenz}
+		\subsection{Beweisstrategie}
+		\subsection{Hilfslemmata}
+		\subsection{Invarianten}
+		\subsection{Nachweis der Schlüsselkonsistenz}
+		
+	\section{Technische Umsetzung}
+		\subsection{Isabelle und das IOA-Framework}
+		\subsection{Erweiterung der Mengenkomposition}
+		\subsection{Umsetzung der Modellierung in Isabelle}
+		\subsection{Beweisführung mit Isabelle}
+		
+	\section{Diskussion}
+		\subsection{Bewertung des Modells}
+		\subsection{Einschränkung und getroffene Annahmen}
+		\subsection{Übertragbarkeit auf reale QKD-Netzwerke}
+		
+	\section{Fazit und Ausblick}
+	
+	\section{Einordnung früherer Arbeiten (Ab hier alt)}
 	-sel4 Kernel? \\
 	-dieses Telegram protokoll in Lean? \\
 	
 	\section{Modell}
+	-- NEEDS REWORK --
+	
 	Das in dieser Arbeit verwendete Framework zur Modellierung des QKD-Netzwerks stammt von Olaf Müller, Konrad Slind und Tobias Nipkow und implementiert die von Nancy Lynch vorgestellten IO-Automaten in Isabelle. \\
 	In diesem Kapitel werden zuerst die wichtigsten Konzepte des Framework eingeführt, wobei gleichzeitig die grobe Funktionsweise von IO-Automaten vermittelt wird. Anschließend wird eine eigene Erweiterung dessen vorgestellt, die es erlaubt eine Menge an IO-Automaten miteinander zu verknüpfen. Zum Schluss werden Locales eingeführt, um einfacher mit den IO-Automaten aus dem Framework arbeiten zu können. Locales stellen dabei Möglichkeiten zur Kapselung und Vererbung bereit, womit der Isabelle Code wiederverwendbarer und modularer gestaltet werden kann.
 	
@@ -158,11 +216,18 @@
 		Mithilfe dieser Definition kann später überprüft werden, dass jeder definierte Automat auch gültig ist.
 
 		\subsection{Komposition}
-		-mächtiges Werkzeug zur modellierung komplexer Systeme
+		Ein wichtiges Werkzeug beim Arbeiten mit IO-Automaten ist die Komposition. Sie erlaubt es mehrere IO-Automaten zu einem IO-Automaten zu verbinden. Dadurch können komplexe Systeme durch Komposition ihrer einzelnen Komponenten dargestellt werden \cite{DS}. \\
+		In diesem Kapitel wird zuerst die binäre Komposition zweier IO-Automaten vorgestellt, wie sie das Framework mitliefert. Da zur Modellierung von Netzwerken mit potenziell unendlich vielen Teilnehmern eine solche binäre Komposition nicht mehr ausreicht, wurde das Framework erweitert, um eine solche Komposition zu ermöglichen. Diese Erweiterung wird zum Schluss eingeführt.
 			\subsubsection*{Parallele Komposition}
-			-erklärung || Operator
+			Das Framework stellt die parallele Komposition von zwei IO-Automaten über den \isabelle{||}-Operator wie folgt zur Verfügung:
+			\thyAutomata{94}{110}
+			Das Ergebnis dieser binären Komposition ist ein IO-Automat, dessen Zustände \isabelle{'a * 't} Tupel sind. Die Funktion \isabelle{asig\_comp} vereinigt die Aktionssignaturen der beiden Eingabeautomaten so, dass die neuen Eingabeaktionen keine ursprünglichen Ausgabeaktion enthält.:
+			\thyAutomata{88}{92}
+			Die neue Übergangsrelation sorgt dafür, dass jeder der beiden ursprünglichen Automaten einen Übergang macht, sobald eine ihm bekannte Aktion eingeht.
 			\subsubsection*{Menegenkomposition}
-			-eigenständige? Erweiterung um unendlich viele IOA miteinander zu verknüpfen
+			Komposition zweier Automaten reicht nicht aus um ein IO-Automaten aus unendlich vielen Teilautomaten zu bauen. Damit wäre man auf endliche Netzwerke beschränkt. Um die Modellierung des QKD-Netzwerks möglichst allgemein zu halten wurde das Framework erweitert um die Komposition einer (unendlich) Menge an IO-Automaten zu erlauben. Dabei wurden die von Lynch beschriebenen Anforderungen an eine solche Komposition umgesetzt:
+			\thySetExt{36}{46}
+			Dabei nimmt die Komposition eine Indexmenge und eine Funktion an, die jedem Element aus dieser Indexmenge einen IO-Automaten zuordnet. Daraus wird analog zur binären Komposition ein neuer IO-Automat erstellt. Die Generierung der neuen Aktionssignatur übernimmt \isabelle{family\_asig} ähnlich zum binären Fall. Die neue Übergangsrelation verhält sich ebenfalls gleich zur binären Komposition. Jeder Automat zu dem diese Aktion gehört macht seinen entsprechenden Übergang. Alle anderen bleiben in ihrem aktuellen Zustand.
 		\subsection{Locales}
 		-Erlaubt Kapselung von Theoremen, Eigenschaften \\
 		-erlaubt art Vererbung
@@ -177,19 +242,20 @@
 	-Squirrl \\
 	-ITU? \\
 	-Leicht verändert, da so Beweisführung vereinfacht \\
-		\subsection{Netzwerk}
-		-Annahme im Netzwerk \\
-		-Netzwerk Locale \\
 		\subsection{Teilnehmer}
 		-Organisation in Schichten
-			\subsubsection*{App}
-			-App Locale
-			\subsubsection*{Kme}
-			-Kme Locale
-			\subsubsection*{Bridge}
-			-Bridge locale
-			\subsubsection*{Qkdm}
-			-QKD-Layer locale
+		-kann evtl weg?
+		\subsection{Netzwerk IO-Automat}
+		-Annahmen im Netzwerk \\
+		-Netzwerk Locale \\
+		\subsection{Qkdm IO-Automat}
+		-QKD-Layer locale
+		\subsection{Bridge IO-Automat}
+		-Bridge locale
+		\subsection{Kme IO-Automat}
+		-Kme Locale
+		\subsection{App IO-Automat}
+		-App Locale
 		\subsection{Komposition}
 		-schrittweise Komposition zum System ioa
 	
@@ -208,16 +274,31 @@
 		\subsection{key-consistent}
 		-Beweisführung der letzendlichen Schlüsselkonsistenz mithilfe von Invarianten
 		
+	\section{Fazit}
+	-Was wurde gemacht? \\
+	
+	Außerdem:
+	
+	Kritische Auseinandersetzung mit deinem Modell. Wurden alle relvanten Eigenschaften abgebildet? Hätte ein anderer Ansatz ermöglicht die Beweise über Liveness zu zeigen? Hätte man die Eigenschaft auch ohne Transaktions-ID zeigen können? usw. Quasi so eine Art qualitative Evaluation deines Modells.
+	
+	Ringschluss zur anfangs aufgeworfenen Forschungsfrage. Wie kann man sie beantworten? Welche Einschränkungen muss man treffen? usw.  
+	
+		
 	\section{Erweiterungsmöglichkeiten (Future Work)}
 	-Protokoll musste verändert werden -> evtl ohne Veränderung key-consistency beweisen \\
 	-Protokoll + Modell erweitern, um Fehler zu erlauben -> Verlässlichkeit erhöhen
 	
-	\section{Schluss}
-	-Was wurde gemacht? \\
-	
 	\section{Selbstständigkeitserklärung}
 	
 	\section{Erklärung zur Nutzung von KI}
+	Wenn Code oder Text generiert wurde: Genaue Angabe des generierten Teils mit Angabe des Tools/Modells. 
+	
+	Wenn Sparing (Chat Mode) mit einem Agenten betrieben wurde: Angabe des Themas und Modells; Behandlung wie jede andere Quelle. D. h. Aufnahme in das Quellenverzeichnis und Verweis im Text. 
+	
+	Überprüfung von Rechtschreibung, Grammtik und Stil: Angabe des Tools und Modells ist ausreichend.
+	
+	Jeder weitere Einsatz, der sich nicht in dieses Schema einordnen lässt, muss dokumentiert werden. Die Art und Weise der Dokumentation muss mit dem Betreuer abgesprochen werden.
+	
 	-Framework wurde zu großen Teilen mit KI erweitert \\
 	-grober Ablauf bei der Hilfe von KI in der Beweisführung \\
 	
