@@ -19,23 +19,51 @@
 
 \refsection{0}
   \datalist[entry]{none/global//global/global/global}
-    \entry{cve}{online}{}{}
+    \entry{WikipITU}{online}{}{}
       \field{sortinit}{1}
       \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labeltitlesource}{title}
-      \field{title}{CVE Statistics 2026}
+      \field{title}{Internationale Fernmeldeunion}
       \verb{urlraw}
-      \verb https://cvetodo.com/cve-statistics
+      \verb https://de.wikipedia.org/wiki/Internationale_Fernmeldeunion
       \endverb
       \verb{url}
-      \verb https://cvetodo.com/cve-statistics
+      \verb https://de.wikipedia.org/wiki/Internationale_Fernmeldeunion
       \endverb
-      \warn{\item online entry 'cve' (Bachelor.bib): Invalid format 'date' of date field 'date' - ignoring}
-      \warn{\item online entry 'cve' (Bachelor.bib): Invalid format '7.12.2026; 17:42' of date field 'urldate' - ignoring}
+      \warn{\item online entry 'WikipITU' (Bachelor.bib): Invalid format 'date' of date field 'date' - ignoring}
+      \warn{\item online entry 'WikipITU' (Bachelor.bib): Invalid format '12.12.2026; 15:37' of date field 'urldate' - ignoring}
     \endentry
-    \entry{WikipIOA}{online}{}{}
+    \entry{ITU}{online}{}{}
       \field{sortinit}{2}
       \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labeltitlesource}{title}
+      \field{title}{About the International Telecommunication Union (ITU)}
+      \verb{urlraw}
+      \verb https://www.itu.int/en/about/Pages/default.aspx
+      \endverb
+      \verb{url}
+      \verb https://www.itu.int/en/about/Pages/default.aspx
+      \endverb
+      \warn{\item online entry 'ITU' (Bachelor.bib): Invalid format 'date' of date field 'date' - ignoring}
+      \warn{\item online entry 'ITU' (Bachelor.bib): Invalid format '12.12.2026; 15:38' of date field 'urldate' - ignoring}
+    \endentry
+    \entry{Y3800}{online}{}{}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labeltitlesource}{title}
+      \field{title}{Overview on networks supporting quantum key distribution}
+      \verb{urlraw}
+      \verb https://www.itu.int/rec/T-REC-Y.3800-201910-I
+      \endverb
+      \verb{url}
+      \verb https://www.itu.int/rec/T-REC-Y.3800-201910-I
+      \endverb
+      \warn{\item online entry 'Y3800' (Bachelor.bib): Invalid format 'date' of date field 'date' - ignoring}
+      \warn{\item online entry 'Y3800' (Bachelor.bib): Invalid format '12.12.2026; 15:40' of date field 'urldate' - ignoring}
+    \endentry
+    \entry{WikipIOA}{online}{}{}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
       \field{labeltitlesource}{title}
       \field{title}{Input/output automaton}
       \verb{urlraw}
@@ -63,8 +91,8 @@
       \strng{authornamehash}{6613a6fcc0482e691a0e8d84039b9458}
       \strng{authorfullhash}{6613a6fcc0482e691a0e8d84039b9458}
       \strng{authorfullhashraw}{6613a6fcc0482e691a0e8d84039b9458}
-      \field{sortinit}{4}
-      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{title}{Distributed algorithms}

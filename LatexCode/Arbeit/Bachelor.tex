@@ -138,14 +138,30 @@
 	%Dafür wird zuerst ein QKD-Netzwerk, nach Vorbild der ITU, mithilfe von IO-Automaten in Isabelle modelliert. Anschließend wird das Protokoll zur Verteilung der Schlüssel in Isabelle übertragen. Zum Schluss folgt der Beweis der Schlüsselkonsistenz.
 	
 	\section{QKD-Netzwerke}
-		-Quantenkryptographie und qkd
-		-Schlüsselkonsistenz in QKD-Netzwerken
+	Netzwerke die dem Austausch quntenphysikalisch generierter Schlüssel dienen nennt man QKD-Netzwerke. Gängigerweise werden solche Schlüssel mittels Photonen über Glasfaserleitungen generiert. Dies hat jedoch die Einschränkung, das die Glasfaserkabel nur über eine begrenzte Reichweite verfügen. Um dennoch beliebige Strecken miteinander verbinden zu können, werden mehrere solcher Quantenkanäle miteinander verbunden. Verbindungsstellen werden dabei wie in klassischen Netzen als Knoten bezeichnet.\\
+	Der Austausch der Schlüssel findet also zwischen jeweils zwei dieser direkt verbundenen Knoten statt. Nur diese beiden beteiligten Knoten kennen dann einen gemeinsamen Schlüssel. Das alleine würde jedoch dazu führen, dass nur direkt verbundene Knoten miteinander kommunizieren können, da gemeinsame Schlüssel eine voraussetzung dafür sind. Um dennoch die Kommunikation zwischen nicht direkt verbundenen Knoten zu erlauben braucht das Netzwerk eine Art diese Schlüssel weiter zu verteilen. Wird diese Funktionalität nicht bereitgestellt, müssen die Schlüssel von den Netznutzern eigenständig außerhalb des Netzwerkes verteilt werden. In dieser Arbeit wird weiterhin nur die Verteilung der Schlüssel innerhalb des QKD-Netzwerkes betrachtet.\\
+	Der Nachteil der netzwerkinternen Schlüsselverteiliung besteht darin, dass nun die Komplexität der einzelnen Knoten anwächst. Sie müssen nun neben der Schlüsselgenerierung auch die Schlüsselweiterleitung unterstützen. Ein Schlüssel in einem solchen QKD-Netzwerk besteht üblicherweise aus zwei Komponenten eine Schlüssel-ID, welche zur Identifikation des eigentlichen Schlüssels verwendet wird und dem eigentlichen Schlüsselwert, welcher für die letztendliche sichere Kommunikation genutzt wird. Eine grundlegende Eigenschaft, die ein korrekt funktionierendes QKD-Netzwerk ist die der Schlüsselkonsistenz. Sie besagt, dass wenn zwei beliebige Netzwerknutzer jeweils einen Schlüssel mit gleicher Schlüssel-ID haben, dass sie sich dann drauf verlassen können, dass auch die Schlüsselwerte übereinstimmen.
 		
 	\section{ITU standardtisierte QKD-Netzwerke}
+	Die Internationale Fernmeldeunion (ITU) ist eine Organisation der Vereinten Nationen mit Sitz in Genf \cite{WikipITU}. Sie beschäftigt sich speziell mit Informations- und Kommunikationstechnologie. Dabei organisiert sie weltweit die Nutzung von Frequenzbändern. Zudem entwickeln sie technische Standards und Empfehlungen zur Nutzung verschiedenster Kommunikationstechnologien \cite{ITU}. Eine dieser Empfehlungen ist die ITU-T Y.3800. Sie gibt einen Überblick über QKD-Netzwerke. Dabei beschreibt sie deren schematischen Aufbau, sowie grundlegende zu unterstützende Funktionen \cite{Y3800}.
 		\subsection{ITU-T Y.3800}
+		Die Empfehlung ITU-T Y.3800 stammt aus dem Telekokommunikations Standardisierungsektor der ITU. Daher kommt das '-T' der Empfehlung. Das 'Y' gibt an, dass es um Aspekte der globalen Informationsinfrastruktur und internet
+		- Was beschreibt sie?
+		- Was beschreibt sie nicht?
+		- von wann?
+		- eventuelle aktuallisierungen?
+		- Y.380X Familie erwähnen?
 		\subsection{QKD-Netzwerke nach ITU-T Y.3800}
+		- Schichtweiser Aufbau
+		- Aufbau jeder Schicht
+		- Grundlegende Funktionalitäten
 		\subsection{Komponenten und deren Zusammenspiel}
+		- einzelne Aufgaben der jeweiligen Komponenten
+		- Beispielhafter Ablauf
 		\subsection{Einordnung des SQuIRRL-Stacks}
+		- Was ist SQuIRRL
+		- Einführung der Bridge
+		- ETSI 014?
 		
 	\section{Modellierung des QKD-Netzwerks}
 		\subsection{Abstraktion des SquIRRL-Stacks}
