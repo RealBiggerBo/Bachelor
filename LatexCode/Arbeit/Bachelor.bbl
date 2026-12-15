@@ -61,9 +61,39 @@
       \warn{\item online entry 'Y3800' (Bachelor.bib): Invalid format 'date' of date field 'date' - ignoring}
       \warn{\item online entry 'Y3800' (Bachelor.bib): Invalid format '12.12.2026; 15:40' of date field 'urldate' - ignoring}
     \endentry
+    \entry{Squirrl}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=9680feb7417597df53126059ba4b2efa}{%
+           family={Bundesministerium\bibnamedelimb für\bibnamedelima Forschung},
+           familyi={B\bibinitperiod\bibinitdelim f\bibinitperiod\bibinitdelim F\bibinitperiod},
+           given={Technologie\bibnamedelimb und\bibnamedelima Raumfahrt},
+           giveni={T\bibinitperiod\bibinitdelim u\bibinitperiod\bibinitdelim R\bibinitperiod}}}%
+      }
+      \strng{namehash}{9680feb7417597df53126059ba4b2efa}
+      \strng{fullhash}{9680feb7417597df53126059ba4b2efa}
+      \strng{fullhashraw}{9680feb7417597df53126059ba4b2efa}
+      \strng{bibnamehash}{9680feb7417597df53126059ba4b2efa}
+      \strng{authorbibnamehash}{9680feb7417597df53126059ba4b2efa}
+      \strng{authornamehash}{9680feb7417597df53126059ba4b2efa}
+      \strng{authorfullhash}{9680feb7417597df53126059ba4b2efa}
+      \strng{authorfullhashraw}{9680feb7417597df53126059ba4b2efa}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{SQuIRRL}
+      \verb{urlraw}
+      \verb https://www.forschung-it-sicherheit-kommunikationssysteme.de/projekte/squirrl
+      \endverb
+      \verb{url}
+      \verb https://www.forschung-it-sicherheit-kommunikationssysteme.de/projekte/squirrl
+      \endverb
+      \warn{\item online entry 'Squirrl' (Bachelor.bib): Invalid format 'date' of date field 'date' - ignoring}
+      \warn{\item online entry 'Squirrl' (Bachelor.bib): Invalid format '15.12.2026; 23:33' of date field 'urldate' - ignoring}
+    \endentry
     \entry{WikipIOA}{online}{}{}
-      \field{sortinit}{4}
-      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labeltitlesource}{title}
       \field{title}{Input/output automaton}
       \verb{urlraw}
@@ -91,8 +121,8 @@
       \strng{authornamehash}{6613a6fcc0482e691a0e8d84039b9458}
       \strng{authorfullhash}{6613a6fcc0482e691a0e8d84039b9458}
       \strng{authorfullhashraw}{6613a6fcc0482e691a0e8d84039b9458}
-      \field{sortinit}{6}
-      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{title}{Distributed algorithms}

@@ -145,23 +145,33 @@
 	\section{ITU standardtisierte QKD-Netzwerke}
 	Die Internationale Fernmeldeunion (ITU) ist eine Organisation der Vereinten Nationen mit Sitz in Genf \cite{WikipITU}. Sie beschäftigt sich speziell mit Informations- und Kommunikationstechnologie. Dabei organisiert sie weltweit die Nutzung von Frequenzbändern. Zudem entwickeln sie technische Standards und Empfehlungen zur Nutzung verschiedenster Kommunikationstechnologien \cite{ITU}. Eine dieser Empfehlungen ist die ITU-T Y.3800. Sie gibt einen Überblick über QKD-Netzwerke. Dabei beschreibt sie deren schematischen Aufbau, sowie grundlegende zu unterstützende Funktionen \cite{Y3800}.
 		\subsection{ITU-T Y.3800}
-		Die Empfehlung ITU-T Y.3800 stammt aus dem Telekokommunikations Standardisierungsektor der ITU. Daher kommt das '-T' der Empfehlung. Das 'Y' gibt an, dass es um Aspekte der globalen Informationsinfrastruktur und internet
-		- Was beschreibt sie?
-		- Was beschreibt sie nicht?
-		- von wann?
-		- eventuelle aktuallisierungen?
-		- Y.380X Familie erwähnen?
+		
+		Die Empfehlung ITU-T Y.3800 wurde 2019 erstmals veröffentlicht und stammt aus dem Telekokommunikationsstandardisierungsektor der ITU. Daher kommt das '-T' der Empfehlung. Das 'Y' gibt an, dass es um Aspekte der globalen Informationsinfrastruktur und Internetprotokolle geht \cite{WikipITU}. \\
+		Sie gibt einen Überblick über QKD-Netzwerke und unterstützt das Design, den Betrieb und die Wartung von solchen Netzwerken mittels standardisierter Technologie \cite{ITU}. Der schematische (Schicht-)Aufbau, sowie grundlegende Funktionen werden von der Empfehlung beschrieben. Details von Sicherheitsaspekten, sowie die technische Umsetzung der Empfehlung werden nicht beschrieben \cite{ITU}. \\
+		- eventuelle aktuallisierungen? (gab nur eine 2020, wurde nicht wirklich viel geändert)\\
+		- Y.380X Familie erwähnen? \\
 		\subsection{QKD-Netzwerke nach ITU-T Y.3800}
-		- Schichtweiser Aufbau
-		- Aufbau jeder Schicht
-		- Grundlegende Funktionalitäten
+		Netzwerke in der ITU-T Y.3800 bestehen aus vertrauten Knoten (trusted nodes, TNs). Diese Knoten sind per Annahme immun gegen unbefugtes Eindringen. Gleichzeitig werden innerhalb dieser Noten die Schlüssel gespeichert. Ein vertrauter Knoten besteht aus mindestens einem QKD-Modul und einem Schlüsselmanager (key manager, KM). Dabei werden jeweils zwei QKD-Module aus verschiedenen Knoten mittels QKD Verbindungen verbunden. Zwei Schlüsselmanager werden mittels KM Verbindungen verbunden, worüber die letztendliche Schlüsselweiterleitung geleistet wird. Diese Module und Verbindungen werden von einer QKD-Netzwerk-Steuereinheit (QKDN-Steuereinheit) kontrolliert. Dazu zählt auch die Festlegung der Route der Weiterleitung von Schlüsseln. Ein QKDN-Manager überwacht das gesamte Netz von außen \cite{ITU}. \\
+		Das Netzwerk der Benutzer, welche die Schlüssel brauchen liegt über den TNs. Es besteht aus einzelnen Anwendungen (Apps) welche die Schlüssel konsumieren. Verbunden sind diese Apps mittels App-Verbindungen \cite{ITU}.
 		\subsection{Komponenten und deren Zusammenspiel}
-		- einzelne Aufgaben der jeweiligen Komponenten
+		Generiert werden die Schlüssel in der untersten Schicht durch die QKD-Module. Jedes dort Verbundene Paar generiert einen symmetrischen Schlüssel, welcher dann in den jeweils darüber liegenden KM gesendet wird \cite{ITU}. \\
+		Schlüssel werden von den KM empfangen und abgespeichert. Sie erhalten Schlüsselanfragen von Apps aus dem Nutzernetzwerk und holen die nötige Anzahl an Schlüsseln aus ihrem Speicher und sendet sie an die jeweilige App. Dabei werden die Schlüsselspeicher jeweils über die KM-Verbindung synchron gehalten. Wenn Schlüssel von zwei nicht benachbarten KMs angefragt werden, so werden die Schlüssel zwischen KMs auf einem von der QKDN-Steuereinheit festgelegten Route weitergeleitet. Da die Schlüssel dann einen vertrauten Knoten verlassen, müssen sie mittels eines weiteren Schlüssels verschlüsselt werden, da sonst unbefugte Parteien den Schlüssel mitlesen könnten \cite{ITU}. \\
+		Die QKDN-Steuereinheit stellt die Pfade für Schlüsselweiterleitung. Gleichzeitig steuert sie QKD- und KM-Verbindungen und kümmert sich um Authentifizierung und Autorisierung im QKD-Netzwerk \cite{ITU}. \\
+		Der QKDN-Manager übernimmt verschiedenste Aufgaben wie Netzwerkkonfiguration, Leistungs- und Fehlermanagement \cite{ITU}. \\
+		Die Empfehlung nennt drei unterschiedliche Methoden für eine Schlüsselweiterleitung: eine netzwerkinterne, eine netwerkexterne und eine gemischte Weiterleitung. Bei der internen Weiterleitung wird Der Schlüssel innerhalb des QKD-Netzwerks an den Knoten weitergeleitet, an dem der Schlüssel benötigt wird. Dabei muss vom Benutzernetzwerk nur an den zwei Endknoten dieser Schlüssel angefordert werden. Bei der externen Weiterleitung handelt es sich eher um eine Datenweiterleitung, als um eine Schlüsselweiterleitung. Das Benutzernetzwerk fragt für jeden neuen Benutzer auf der Route einen neuen Schlüssel zum Verschlüsseln der Daten an. So erfolgt die Kommunikation der beiden Endknoten indirekt mittels mehrerer Schlüssel. Bei der gemischten Weiterleitung werden beide dieser Kombinationen kombiniert. Ein Teil der Weiterleitung wird vom QKD-Netzwerk übernommen, während der Rest der Weiterleitung vom Benutzernetzwerk übernommen wird \cite{ITU}. \\
 		- Beispielhafter Ablauf
 		\subsection{Einordnung des SQuIRRL-Stacks}
-		- Was ist SQuIRRL
+		Das Bundesministerium für Forschung, Technologie und Raumfahrt setzt sich mit dem Projekt SQuIRRL für 'Sichere Quanteninfrastruktur für Straßen-, Schienen- und Flugverkehr' ein \cite{Squirrl}. Ziel dieses Projekts ist die Untersuchung eines Softwarestacks für Quantenschlüsselverteilung im Rahmen von Straßen-, Bahn- und Luftverkehr. Dabei sollen unter anderem auch bestehende Normen berücksichtigt werden.
+		- Was macht das eigentliche Projekt?
+			- behauptet selbst mostly ITU conform zu sein
+			- ETSI 014
 		- Einführung der Bridge
-		- ETSI 014?
+		- Erklären wie sich der Rest in die ITU einpflegt
+			- QKDN Controller??
+			- QKDN Manager???
+			- Rolle der Simple App???
+			
+		- Beispielhafter Netzaufbau
 		
 	\section{Modellierung des QKD-Netzwerks}
 		\subsection{Abstraktion des SquIRRL-Stacks}
