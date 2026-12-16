@@ -169,8 +169,23 @@
 		- Beispielhafter Netzaufbau
 		
 	\section{Modellierung des QKD-Netzwerks}
-	In diesem Kapitel wird das SQuirrl Projekt abstrahiert und mittels Input/Output-Automaten (IOA) dargestellt. Zusätzlich wird mittels eines IOA das Netzwerk modelliert. Zum Schluss werden diese IOA zu einem Automaten kombiniert, woraufhin die getätigten Annahme begründet und diskutiert werden.
+	In diesem Kapitel wird das SQuirrl Projekt abstrahiert und mittels Input/Output-Automaten (IOA) dargestellt. Zusätzlich wird mittels eines IOA das Netzwerk modelliert. Dabei wird angegeben wie sie im Netzwerk später verhalten. Zum Schluss werden diese IOA zu einem Automaten kombiniert, woraufhin die getätigten Annahme begründet und diskutiert werden.
 		\subsection{Abstraktion des SquIRRL-Stacks}
+		-Was genau wird aus der App
+			-Sendet GetKey
+			-Sendet AppIDRelay
+			-Sendet GetKeyWithID
+			-Speichert Keys
+		-Was wird aus kme
+			-...
+		-was wird aus bridge
+			-sendet GetKey
+			-sendeet bridgeIDRelay
+			-sendet GetKeyWithID
+			-sendet kmPush?
+		-was wird aus qkd-m
+			-Abstrahierung zu einer schicht
+			-schicht kann etsi014, GetKey, GetKeyWithID
 		\subsection{Input/Output-Automaten}
 		\subsection{Modellierung der Netzwerkkomponenten}
 		\subsection{Komposition des Gesamtsystems}
