@@ -161,19 +161,15 @@
 		Die Empfehlung nennt drei unterschiedliche Methoden für eine Schlüsselweiterleitung: eine netzwerkinterne, eine netwerkexterne und eine gemischte Weiterleitung. Bei der internen Weiterleitung wird Der Schlüssel innerhalb des QKD-Netzwerks an den Knoten weitergeleitet, an dem der Schlüssel benötigt wird. Dabei muss vom Benutzernetzwerk nur an den zwei Endknoten dieser Schlüssel angefordert werden. Bei der externen Weiterleitung handelt es sich eher um eine Datenweiterleitung, als um eine Schlüsselweiterleitung. Das Benutzernetzwerk fragt für jeden neuen Benutzer auf der Route einen neuen Schlüssel zum Verschlüsseln der Daten an. So erfolgt die Kommunikation der beiden Endknoten indirekt mittels mehrerer Schlüssel. Bei der gemischten Weiterleitung werden beide dieser Kombinationen kombiniert. Ein Teil der Weiterleitung wird vom QKD-Netzwerk übernommen, während der Rest der Weiterleitung vom Benutzernetzwerk übernommen wird \cite{ITU}. \\
 		- Beispielhafter Ablauf
 		\subsection{Einordnung des SQuIRRL-Stacks}
-		Das Bundesministerium für Forschung, Technologie und Raumfahrt setzt sich mit dem Projekt SQuIRRL für 'Sichere Quanteninfrastruktur für Straßen-, Schienen- und Flugverkehr' ein \cite{Squirrl}. Ziel dieses Projekts ist die Untersuchung eines Softwarestacks für Quantenschlüsselverteilung im Rahmen von Straßen-, Bahn- und Luftverkehr. Dabei sollen unter anderem auch bestehende Normen berücksichtigt werden.
-		- Was macht das eigentliche Projekt?
-			- behauptet selbst mostly ITU conform zu sein
-			- ETSI 014
-		- Einführung der Bridge
-		- Erklären wie sich der Rest in die ITU einpflegt
-			- QKDN Controller??
-			- QKDN Manager???
-			- Rolle der Simple App???
-			
+		Das Bundesministerium für Forschung, Technologie und Raumfahrt setzt sich mit dem Projekt SQuIRRL für 'Sichere Quanteninfrastruktur für Straßen-, Schienen- und Flugverkehr' ein \cite{Squirrl}. Ziel dieses Projekts ist die Untersuchung eines Softwarestacks für Quantenschlüsselverteilung im Rahmen von Straßen-, Bahn- und Luftverkehr. Dabei sollen unter anderem auch bestehende Normen berücksichtigt werden \cite{Squirrl}. \\
+		Das Projekt, welches als Vorlage für die spätere Modellierung dient benutzt eine ähnliche Netzwerkstruktur wie von der ITU-T Y.3800 vorgegeben. Das Netzwerk besteht aus vertrauten Knoten, wie es die ITU beschreibt. In einem Knoten befindet sich ein KM, welcher die Schlüssel speichert und sich um die Schlüsselweiterleitung kümmert. Dabei übernimmt er sowohl die Rolle des KM als auch die der QKDN-Steuereinheit. Darunter im Knoten kommt für jedes QKD-Modul eine Brücke. In diesem Projekt sind sowohl die KMs als auch die QKD-Module passive Elemente. Um dennoch eine aktive Weiterleitung zwischen den beiden Ebenen zu haben wird diese Brücke dazwischen geschaltet. Ihre Aufgabe ist es lediglich die Schlüssel aus der QKD-Schicht in die KM-Schicht zu transportieren. Die Brücke ist eine neue Komponente im Vergleich zu den Vorgaben der ITU-T Y.3800. Ein QKD-Modul gibt das Projekt nicht explizit vor. Es kann jedes QKD-Modul benutzt werden, solange es mit der Brücke kommunizieren kann und eine Möglichkeit der Schlüsselgenerierung mit anderen QKD-Modulen unterstützt. Die oberste Ebene der Benutzer wird durch eine einfache App dargestellt. Ihre Aufgabe ist es Schlüssel aus den KMs abzufragen und einen Verbindungsaufbau mit einer anderen App mithilfe dieses Schlüssels zu demonstrieren \cite{GitLabSQuirrl?/DRSS2026?}. \\
+		Der QKDN-Manager wird von dem Projekt nicht weiter betrachtet. \\
+		Die Kommunikation zwischen den verschiedenen Ebenen wird hauptsächlich über das ETSI GS QKD 014 Protokoll geregelt. Es spezifiziert eine Rest-Api zum Abfragen und Anfordern von Schlüsseln, sowie die jeweilige Antwort mit den Schlüsseln.
+					
 		- Beispielhafter Netzaufbau
 		
 	\section{Modellierung des QKD-Netzwerks}
+	In diesem Kapitel wird das SQuirrl Projekt abstrahiert und mittels Input/Output-Automaten (IOA) dargestellt. Zusätzlich wird mittels eines IOA das Netzwerk modelliert. Zum Schluss werden diese IOA zu einem Automaten kombiniert, woraufhin die getätigten Annahme begründet und diskutiert werden.
 		\subsection{Abstraktion des SquIRRL-Stacks}
 		\subsection{Input/Output-Automaten}
 		\subsection{Modellierung der Netzwerkkomponenten}
