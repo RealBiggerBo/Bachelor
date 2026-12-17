@@ -7,7 +7,7 @@
 \contentsline {subsection}{\numberline {3.3}Komponenten und deren Zusammenspiel}{7}{subsection.3.3}%
 \contentsline {subsection}{\numberline {3.4}Einordnung des SQuIRRL-Stacks}{8}{subsection.3.4}%
 \contentsline {section}{\numberline {4}Modellierung des QKD-Netzwerks}{8}{section.4}%
-\contentsline {subsection}{\numberline {4.1}Abstraktion des SquIRRL-Stacks}{9}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.1}Abstraktion des SquIRRL-Stacks}{8}{subsection.4.1}%
 \contentsline {subsection}{\numberline {4.2}Input/Output-Automaten}{9}{subsection.4.2}%
 \contentsline {subsection}{\numberline {4.3}Modellierung der Netzwerkkomponenten}{9}{subsection.4.3}%
 \contentsline {subsection}{\numberline {4.4}Komposition des Gesamtsystems}{9}{subsection.4.4}%

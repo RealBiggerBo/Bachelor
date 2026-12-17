@@ -169,23 +169,13 @@
 		- Beispielhafter Netzaufbau
 		
 	\section{Modellierung des QKD-Netzwerks}
-	In diesem Kapitel wird das SQuirrl Projekt abstrahiert und mittels Input/Output-Automaten (IOA) dargestellt. Zusätzlich wird mittels eines IOA das Netzwerk modelliert. Dabei wird angegeben wie sie im Netzwerk später verhalten. Zum Schluss werden diese IOA zu einem Automaten kombiniert, woraufhin die getätigten Annahme begründet und diskutiert werden.
+	In diesem Kapitel wird das SQuIRRL Projekt abstrahiert und mittels Input/Output-Automaten (IOA) dargestellt. Zusätzlich wird mittels eines IOA das Netzwerk modelliert. Dabei wird angegeben wie sie im Netzwerk später verhalten. Zum Schluss werden diese IOA zu einem Automaten kombiniert, woraufhin die getätigten Annahme begründet und diskutiert werden.
 		\subsection{Abstraktion des SquIRRL-Stacks}
-		-Was genau wird aus der App
-			-Sendet GetKey
-			-Sendet AppIDRelay
-			-Sendet GetKeyWithID
-			-Speichert Keys
-		-Was wird aus kme
-			-...
-		-was wird aus bridge
-			-sendet GetKey
-			-sendeet bridgeIDRelay
-			-sendet GetKeyWithID
-			-sendet kmPush?
-		-was wird aus qkd-m
-			-Abstrahierung zu einer schicht
-			-schicht kann etsi014, GetKey, GetKeyWithID
+		Um die Modellierung und die anschließende Beweisführung so einfach wie möglich zu halten, wird so viel wie möglich von der konkreten Implementation abstrahiert. Dabei wird drauf geachtet, dass die zugrunde liegende Semantik nicht verändert wird. Ein vertrauter Knoten wird aus genau einer App, einem KM, und einer Brücke für jedes QKD-Modul in jenem Knoten bestehen. \\
+		Apps werden in Paaren betrachtet. Es gibt eine Master und eine Slave App. Der Master wird in diesem Modell nur dazu dienen, Schlüssel aus seinem KM zu holen und diesen abzuspeichern. Anschließend wird er der seine Slave App auffordern sich den gleichen Schlüssel zu holen und ebenfalls abzuspeichern. Die Slave App agiert nur auf Aufforderung des Masters. \\
+		KMs wissen über den gesamten Netzwerkaufbau Bescheid. Sie wissen über welchen KM sie zu einem anderen KM gelangen und welche App zu welchem KM gehört. Sie besitzen gleichzeitig einen Speicher zum Zwischenspeichern der Schlüssel und verfügen über die Fähigkeit untereinander eine Schlüsselweiterleitung durchzuführen. Ein KM bekommt seine Schlüssel von einem seine Brücken. \\
+		Die Brücken werden ebenfalls in Paaren betrachtet. Es gibt wieder eine Master und eine Slave Brücke. Der Master dient dazu sich einen Schlüssel aus seinem QKD-Modul zu holen und ihn zu seinem KM zu senden. Dabei gibt er seiner Slave-Brücke Bescheid, ebenfalls sich diesen Schlüssel zu holen und auch ihn dessen KM zu senden. \\
+		Das QKD-Modul wird nicht einzeln aus dem SQuiRRL Projekt übernommen. Da die genaue Funktionsweise der Schlüsselgenerierung für die spätere Beweisführung irrelevant ist, wird dieser Prozess als Black-Box behandelt. So kann die ganze QKD-Schicht aus der ITU-T Y.3800, anstatt jedes einzelne QKD-Modul einzeln betrachtet werden. Diese Schicht bietet die Funktionalität einen neuen zufälligen Schlüssel zu generieren und der jeweiligen Brücke zu senden. Gleichzeitig bietet kann sie aber auch einen bereits generierten Schlüssel bei Angabe der jeweiligen Schlüssel-ID versenden. Diese beiden Funktionalitäten ergeben sich aus dem ETSI GS QKD 014 Protokoll, welches das SQuiRRL-Projekt für die QKD-Module voraussetzt. Dabei wird auch die Annahme getroffen, das die Schlüsselkonsistenz für diese QKD-Schicht gilt. Würde sie nicht gelten, so hätten die darüber liegenden Schichten keine Möglichkeit sie im Allgemeinen gewährleisten zu können.
 		\subsection{Input/Output-Automaten}
 		\subsection{Modellierung der Netzwerkkomponenten}
 		\subsection{Komposition des Gesamtsystems}
