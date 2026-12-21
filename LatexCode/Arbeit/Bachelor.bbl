@@ -136,6 +136,48 @@
       \endverb
       \warn{\item book entry 'DS' (Bachelor.bib): Invalid format '8.12.2026; 21:45' of date field 'urldate' - ignoring}
     \endentry
+    \entry{WikipHTTPS}{online}{}{}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labeltitlesource}{title}
+      \field{title}{Hypertext Transfer Protocol Secure}
+      \verb{urlraw}
+      \verb https://de.wikipedia.org/wiki/Hypertext_Transfer_Protocol_Secure
+      \endverb
+      \verb{url}
+      \verb https://de.wikipedia.org/wiki/Hypertext_Transfer_Protocol_Secure
+      \endverb
+      \warn{\item online entry 'WikipHTTPS' (Bachelor.bib): Invalid format 'date' of date field 'date' - ignoring}
+      \warn{\item online entry 'WikipHTTPS' (Bachelor.bib): Invalid format '19.12.2026; 18:08' of date field 'urldate' - ignoring}
+    \endentry
+    \entry{WikipTLS}{online}{}{}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labeltitlesource}{title}
+      \field{title}{Transport Layer Security}
+      \verb{urlraw}
+      \verb https://de.wikipedia.org/wiki/Transport_Layer_Security
+      \endverb
+      \verb{url}
+      \verb https://de.wikipedia.org/wiki/Transport_Layer_Security
+      \endverb
+      \warn{\item online entry 'WikipTLS' (Bachelor.bib): Invalid format 'date' of date field 'date' - ignoring}
+      \warn{\item online entry 'WikipTLS' (Bachelor.bib): Invalid format '19.12.1026; 18:09' of date field 'urldate' - ignoring}
+    \endentry
+    \entry{WikipTCP}{online}{}{}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labeltitlesource}{title}
+      \field{title}{Transmission Control Protocol}
+      \verb{urlraw}
+      \verb https://de.wikipedia.org/wiki/Transmission_Control_Protocol
+      \endverb
+      \verb{url}
+      \verb https://de.wikipedia.org/wiki/Transmission_Control_Protocol
+      \endverb
+      \warn{\item online entry 'WikipTCP' (Bachelor.bib): Invalid format 'date' of date field 'date' - ignoring}
+      \warn{\item online entry 'WikipTCP' (Bachelor.bib): Invalid format '19.12.2026; 18:16' of date field 'urldate' - ignoring}
+    \endentry
   \enddatalist
 \endrefsection
 \endinput
