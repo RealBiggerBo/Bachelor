@@ -229,13 +229,35 @@
 		Eine Eigenheit in der Modellierung betrifft die arbeitsweise einer Komponente. Sollte ein IOA eine Nachricht empfängen, so werden potentiell mehrere Nachrichten generiert, die gesendet werden müssen. Diese Nachrichten werden in einer Menge zwischegespeichert, ehe die Komponente eine Send-Aktion erhält und eine Nachricht aus diesem Puffer sendet. Durch die Verwendung einer Menge kann keine Reihenfolge beim letzendlichen Senden gewährleistet werden. Gleichzeit werden Duplikate geschluckt, was in der Relität nicht vorkommen würde. Diese Art der Modellierung kommt von der Nutzung mehreren IOA als Komposition. Dadurch kann die Schnittstelle des Netzwerks auf das Senden und Empfangen einzelner Nachrichten reduziert werden.
 		
 	\section{Formale Verifikation der Schlüsselkonsistenz}
+	In diesem Kapitel soll die Schlüsselkonsistenz formalisiert werden. Anschließend wird die Beweisstrategie eingeführt und Schritt für Schritt der Beweis für die Schlüsselkonsistenz vorgestellt. \\
+	Ziel dieser Arbeit ist es die Schlüsselkonsistenz in einem Modell eines QKD-Netzwerks formal zu beweisen. Begrenzte Model checker wie TLA+ können ein Modell nur bis zu einer gewissen Simulationstiefe auf eine bestimmte Eigenschaft untersuchen \cite{WikipModelChecking}. Dabei ist kann fehlerhaftes Verhalten in einem Modell übersehen werden. Formale Verifikation hingegen benutzt mathematische Beweise um jegliches fehlerhaftes Verhalten auszuschließen. \\
+	Dabei hat formale Verifikation den Nachteil des größeren Aufwands. Selbst kleine Modelle führen zu sehr großem Beweisaufwand. Dieser Nachteil kann aber durch die Nutzung von künstlicher Intelligenz mittlerweile deutlich reduziert werden \cite{AlphaProofSignal}.
 		\subsection{Definition der Schlüsselkonsistenz}
+		Schlüssel in dem SQuIRRL Projekt bestehen hauptsächlich aus einer Schlüssel-ID und dem eigentlichen Schlüsselwert \cite{Squirrl}. Die ID dient dabei nur zur Identifikation des Schlüssels. Der Schlüsselwert stellt den eigentlich zu Schützenden Inhalt dar. Die Nutzer des Netzwerks werden im SQuIRRL Projekt über die Apps dargestellt. Sie einigen sich auf eine Schlüssel-ID und benutzen dann jeweils ihren dazugehörigen Schlüsselwert für die letzendliche gesicherte Komunikation. Wichtig dabei ist, dass diese Kommunikation nur genau dann funktioniert, wenn beide Schlüsselwerte übereinstimmen. Genau diese Eigenschaft wird durch die Schlüsselkonsistenz beschrieben. 
+		(Eigenschaft hier: forall keyID keyVal1 keyVal2 app1 app2. app1 has (keyID,keyVal1) and app2 has (keyID,keyVal2) ==> keyVal1 = keyVal2)
+		Sie besagt, dass für alle für alle Apps, wenn die Schlüsselwerte übereinstimmen, das dann auch die Schlüssel-IDs übereinstimmen müssen. \\
 		\subsection{Beweisstrategie}
+		-Invariante
+		-Induktion über Ausführungen (hält in allen Startzuständen, hält in allen erreichbaren Zuständen)
+		-Zwischenziele (basierend auf Weg eines Schlüssel im Verlauf seines Lebens)
+			-Schlüsselkonsistenz des QKD-Layers
+			-jeder Schlüssel im QKD-Brücken Netzwerk in QKD
+			-jeder Schlüssel im Brücken-KME Netzwerk in QKD
+			-jeder Schlüssel im KME store in QKD
+			-jeder Schlüssel im KME-App Netzwerk in QKD
+			-jeder Schlüssel in App in QKD
+		-induktion über ITU layers
 		\subsection{Hilfslemmata}
+		-Eigenschaft gilt, wenn sie in allen Startzustände gilt
+		-Eigenschaft gilt, wenns sie galt, und jetzt spezielle Übergänge gemacht werden
 		\subsection{Invarianten}
+		-Nenne aller Invarianten und wer wen braucht
 		\subsection{Nachweis der Schlüsselkonsistenz}
+		-durchgehen des Beweis
+			-schlüssel1\&2 in app ==> Schlüssel1\&2 in qkd ==> Schlüssel 1\&2 konsistent
 		
 	\section{Technische Umsetzung}
+		-warum isabelle?
 		\subsection{Isabelle und das IOA-Framework}
 		\subsection{Erweiterung der Mengenkomposition}
 		\subsection{Umsetzung der Modellierung in Isabelle}
@@ -245,13 +267,14 @@
 		\subsection{Bewertung des Modells}
 		-welche Abstraktionsebene wählen wir?
 		\subsection{Einschränkung und getroffene Annahmen}
+		-uuid v4
 		\subsection{Übertragbarkeit auf reale QKD-Netzwerke}
 		
 	\section{Fazit und Ausblick}
 	
 	\section{Einordnung früherer Arbeiten (Ab hier alt)}
 	-sel4 Kernel? \\
-	-dieses Telegram protokoll in Lean? \\
+	-dieses Signal protokoll in Lean? \\
 	
 	\section{Modell}
 	-- NEEDS REWORK --

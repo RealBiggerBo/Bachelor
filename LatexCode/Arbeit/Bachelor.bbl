@@ -178,6 +178,34 @@
       \warn{\item online entry 'WikipTCP' (Bachelor.bib): Invalid format 'date' of date field 'date' - ignoring}
       \warn{\item online entry 'WikipTCP' (Bachelor.bib): Invalid format '19.12.2026; 18:16' of date field 'urldate' - ignoring}
     \endentry
+    \entry{WikipModelChecking}{online}{}{}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labeltitlesource}{title}
+      \field{title}{Model checking}
+      \verb{urlraw}
+      \verb https://en.wikipedia.org/wiki/Model_checking
+      \endverb
+      \verb{url}
+      \verb https://en.wikipedia.org/wiki/Model_checking
+      \endverb
+      \warn{\item online entry 'WikipModelChecking' (Bachelor.bib): Invalid format 'date' of date field 'date' - ignoring}
+      \warn{\item online entry 'WikipModelChecking' (Bachelor.bib): Invalid format '22.12.2026; 18:05' of date field 'urldate' - ignoring}
+    \endentry
+    \entry{AlphaProofSignal}{online}{}{}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labeltitlesource}{title}
+      \field{title}{Introducing AlphaProof Code: a breakthrough in verifying complex software at depth}
+      \verb{urlraw}
+      \verb https://deepmind.google/blog/introducing-alphaproof-code/
+      \endverb
+      \verb{url}
+      \verb https://deepmind.google/blog/introducing-alphaproof-code/
+      \endverb
+      \warn{\item online entry 'AlphaProofSignal' (Bachelor.bib): Invalid format 'date' of date field 'date' - ignoring}
+      \warn{\item online entry 'AlphaProofSignal' (Bachelor.bib): Invalid format '22.12.2026; 18:18' of date field 'urldate' - ignoring}
+    \endentry
   \enddatalist
 \endrefsection
 \endinput

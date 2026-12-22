@@ -1,6 +1,5 @@
 theory QKD_inv_kme_buffer_msg_field_valid
   imports QKD_inv_def QKD_System_Def QKD_System_Helpers
-          QKD_inv_bridge_otherKme_field_valid
 begin
 
 context QKD_Network
