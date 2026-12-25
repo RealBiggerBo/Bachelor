@@ -16,38 +16,38 @@
 \contentsline {subsection}{\numberline {5.1}Definition der Schlüsselkonsistenz}{13}{subsection.5.1}%
 \contentsline {subsection}{\numberline {5.2}Beweisstrategie}{13}{subsection.5.2}%
 \contentsline {subsection}{\numberline {5.3}Hilfslemmata}{14}{subsection.5.3}%
-\contentsline {subsection}{\numberline {5.4}Invarianten}{14}{subsection.5.4}%
-\contentsline {subsection}{\numberline {5.5}Nachweis der Schlüsselkonsistenz}{14}{subsection.5.5}%
-\contentsline {section}{\numberline {6}Technische Umsetzung}{14}{section.6}%
-\contentsline {subsection}{\numberline {6.1}Isabelle und das IOA-Framework}{14}{subsection.6.1}%
-\contentsline {subsection}{\numberline {6.2}Erweiterung der Mengenkomposition}{14}{subsection.6.2}%
-\contentsline {subsection}{\numberline {6.3}Umsetzung der Modellierung in Isabelle}{14}{subsection.6.3}%
-\contentsline {subsection}{\numberline {6.4}Beweisführung mit Isabelle}{14}{subsection.6.4}%
-\contentsline {section}{\numberline {7}Diskussion}{14}{section.7}%
-\contentsline {subsection}{\numberline {7.1}Bewertung des Modells}{14}{subsection.7.1}%
-\contentsline {subsection}{\numberline {7.2}Einschränkung und getroffene Annahmen}{14}{subsection.7.2}%
-\contentsline {subsection}{\numberline {7.3}Übertragbarkeit auf reale QKD-Netzwerke}{15}{subsection.7.3}%
-\contentsline {section}{\numberline {8}Fazit und Ausblick}{15}{section.8}%
-\contentsline {section}{\numberline {9}Einordnung früherer Arbeiten (Ab hier alt)}{15}{section.9}%
-\contentsline {section}{\numberline {10}Modell}{15}{section.10}%
-\contentsline {subsection}{\numberline {10.1}Darstellung von IO-Automaten im Framework}{15}{subsection.10.1}%
-\contentsline {subsection}{\numberline {10.2}Komposition}{17}{subsection.10.2}%
-\contentsline {subsection}{\numberline {10.3}Locales}{19}{subsection.10.3}%
-\contentsline {section}{\numberline {11}Protokollmodellierung}{19}{section.11}%
-\contentsline {subsection}{\numberline {11.1}Teilnehmer}{19}{subsection.11.1}%
-\contentsline {subsection}{\numberline {11.2}Netzwerk IO-Automat}{19}{subsection.11.2}%
-\contentsline {subsection}{\numberline {11.3}Qkdm IO-Automat}{20}{subsection.11.3}%
-\contentsline {subsection}{\numberline {11.4}Bridge IO-Automat}{20}{subsection.11.4}%
-\contentsline {subsection}{\numberline {11.5}Kme IO-Automat}{20}{subsection.11.5}%
-\contentsline {subsection}{\numberline {11.6}App IO-Automat}{20}{subsection.11.6}%
-\contentsline {subsection}{\numberline {11.7}Komposition}{20}{subsection.11.7}%
-\contentsline {section}{\numberline {12}Beweis der Schlüsselkonsistenz}{20}{section.12}%
-\contentsline {subsection}{\numberline {12.1}Hilfslemmas}{20}{subsection.12.1}%
-\contentsline {subsection}{\numberline {12.2}Invarianten}{20}{subsection.12.2}%
-\contentsline {subsection}{\numberline {12.3}key-consistent}{21}{subsection.12.3}%
-\contentsline {section}{\numberline {13}Fazit}{21}{section.13}%
-\contentsline {section}{\numberline {14}Erweiterungsmöglichkeiten (Future Work)}{21}{section.14}%
-\contentsline {section}{\numberline {15}Selbstständigkeitserklärung}{21}{section.15}%
-\contentsline {section}{\numberline {16}Erklärung zur Nutzung von KI}{21}{section.16}%
-\contentsline {section}{\numberline {17}Quellen}{23}{section.17}%
+\contentsline {subsection}{\numberline {5.4}Invarianten}{15}{subsection.5.4}%
+\contentsline {subsection}{\numberline {5.5}Nachweis der Schlüsselkonsistenz}{16}{subsection.5.5}%
+\contentsline {section}{\numberline {6}Technische Umsetzung}{16}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Isabelle und das IOA-Framework}{17}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Erweiterung der Mengenkomposition}{17}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}Umsetzung der Modellierung in Isabelle}{17}{subsection.6.3}%
+\contentsline {subsection}{\numberline {6.4}Beweisführung mit Isabelle}{17}{subsection.6.4}%
+\contentsline {section}{\numberline {7}Diskussion}{17}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Bewertung des Modells}{17}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}Einschränkung und getroffene Annahmen}{17}{subsection.7.2}%
+\contentsline {subsection}{\numberline {7.3}Übertragbarkeit auf reale QKD-Netzwerke}{17}{subsection.7.3}%
+\contentsline {section}{\numberline {8}Fazit und Ausblick}{17}{section.8}%
+\contentsline {section}{\numberline {9}Einordnung früherer Arbeiten (Ab hier alt)}{17}{section.9}%
+\contentsline {section}{\numberline {10}Modell}{17}{section.10}%
+\contentsline {subsection}{\numberline {10.1}Darstellung von IO-Automaten im Framework}{18}{subsection.10.1}%
+\contentsline {subsection}{\numberline {10.2}Komposition}{19}{subsection.10.2}%
+\contentsline {subsection}{\numberline {10.3}Locales}{21}{subsection.10.3}%
+\contentsline {section}{\numberline {11}Protokollmodellierung}{22}{section.11}%
+\contentsline {subsection}{\numberline {11.1}Teilnehmer}{22}{subsection.11.1}%
+\contentsline {subsection}{\numberline {11.2}Netzwerk IO-Automat}{22}{subsection.11.2}%
+\contentsline {subsection}{\numberline {11.3}Qkdm IO-Automat}{22}{subsection.11.3}%
+\contentsline {subsection}{\numberline {11.4}Bridge IO-Automat}{22}{subsection.11.4}%
+\contentsline {subsection}{\numberline {11.5}Kme IO-Automat}{22}{subsection.11.5}%
+\contentsline {subsection}{\numberline {11.6}App IO-Automat}{22}{subsection.11.6}%
+\contentsline {subsection}{\numberline {11.7}Komposition}{22}{subsection.11.7}%
+\contentsline {section}{\numberline {12}Beweis der Schlüsselkonsistenz}{23}{section.12}%
+\contentsline {subsection}{\numberline {12.1}Hilfslemmas}{23}{subsection.12.1}%
+\contentsline {subsection}{\numberline {12.2}Invarianten}{23}{subsection.12.2}%
+\contentsline {subsection}{\numberline {12.3}key-consistent}{23}{subsection.12.3}%
+\contentsline {section}{\numberline {13}Fazit}{23}{section.13}%
+\contentsline {section}{\numberline {14}Erweiterungsmöglichkeiten (Future Work)}{24}{section.14}%
+\contentsline {section}{\numberline {15}Selbstständigkeitserklärung}{24}{section.15}%
+\contentsline {section}{\numberline {16}Erklärung zur Nutzung von KI}{24}{section.16}%
+\contentsline {section}{\numberline {17}Quellen}{25}{section.17}%
 \providecommand \tocbasic@end@toc@file {}\tocbasic@end@toc@file 

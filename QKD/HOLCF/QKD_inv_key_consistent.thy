@@ -32,6 +32,10 @@ qed
 
 thm_oracles inv_key_consistent
 
+thy_deps
+
+thm_deps QKD_Network.inv_key_consistent
+
 end
 
 end

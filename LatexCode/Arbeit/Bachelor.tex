@@ -101,7 +101,7 @@
 	\thy{#1}{#2}{IsabelleCode/Automata_Set_Ext.thy}
 }
 
-
+\newcommand{\temp}[1]{#1}
 
 \author{\\\\Sepp Stage (Matrikelnummer: 791122)\\Technische Universität Chemnitz\\Bachelorarbeit\\Wintersemester 2026/27\\Betreuer: Jonas Henschel\\Prüfer: Prof. Dr.-Ing. habil. Matthias Werner}
 
@@ -228,6 +228,8 @@
 		Gleichzeitig gibt es im Moment keinerlei Fehlerbehandlungen, sollte eine Komponente ausfallen oder eine Nachricht verspätet werden. Diese Annahme wurde getroffen um das System auf den essenziellen Teil des Protokolls zu beschränken. Protokollerweiterungen können später hinzugefügt werden.
 		Eine Eigenheit in der Modellierung betrifft die arbeitsweise einer Komponente. Sollte ein IOA eine Nachricht empfängen, so werden potentiell mehrere Nachrichten generiert, die gesendet werden müssen. Diese Nachrichten werden in einer Menge zwischegespeichert, ehe die Komponente eine Send-Aktion erhält und eine Nachricht aus diesem Puffer sendet. Durch die Verwendung einer Menge kann keine Reihenfolge beim letzendlichen Senden gewährleistet werden. Gleichzeit werden Duplikate geschluckt, was in der Relität nicht vorkommen würde. Diese Art der Modellierung kommt von der Nutzung mehreren IOA als Komposition. Dadurch kann die Schnittstelle des Netzwerks auf das Senden und Empfangen einzelner Nachrichten reduziert werden.
 		
+		-Abweichung vom Protokoll (KMKeyRepsonse, statt normale KeyRepsonse bei key relay)
+		
 	\section{Formale Verifikation der Schlüsselkonsistenz}
 	In diesem Kapitel soll die Schlüsselkonsistenz formalisiert werden. Anschließend wird die Beweisstrategie eingeführt und Schritt für Schritt der Beweis für die Schlüsselkonsistenz vorgestellt. \\
 	Ziel dieser Arbeit ist es die Schlüsselkonsistenz in einem Modell eines QKD-Netzwerks formal zu beweisen. Begrenzte Model checker wie TLA+ können ein Modell nur bis zu einer gewissen Simulationstiefe auf eine bestimmte Eigenschaft untersuchen \cite{WikipModelChecking}. Dabei ist kann fehlerhaftes Verhalten in einem Modell übersehen werden. Formale Verifikation hingegen benutzt mathematische Beweise um jegliches fehlerhaftes Verhalten auszuschließen. \\
@@ -237,25 +239,37 @@
 		(Eigenschaft hier: forall keyID keyVal1 keyVal2 app1 app2. app1 has (keyID,keyVal1) and app2 has (keyID,keyVal2) ==> keyVal1 = keyVal2)
 		Sie besagt, dass für alle für alle Apps, wenn die Schlüsselwerte übereinstimmen, das dann auch die Schlüssel-IDs übereinstimmen müssen. \\
 		\subsection{Beweisstrategie}
-		-Invariante
-		-Induktion über Ausführungen (hält in allen Startzuständen, hält in allen erreichbaren Zuständen)
-		-Zwischenziele (basierend auf Weg eines Schlüssel im Verlauf seines Lebens)
-			-Schlüsselkonsistenz des QKD-Layers
-			-jeder Schlüssel im QKD-Brücken Netzwerk in QKD
-			-jeder Schlüssel im Brücken-KME Netzwerk in QKD
-			-jeder Schlüssel im KME store in QKD
-			-jeder Schlüssel im KME-App Netzwerk in QKD
-			-jeder Schlüssel in App in QKD
-		-induktion über ITU layers
-		\subsection{Hilfslemmata}
-		-Eigenschaft gilt, wenn sie in allen Startzustände gilt
-		-Eigenschaft gilt, wenns sie galt, und jetzt spezielle Übergänge gemacht werden
-		\subsection{Invarianten}
-		-Nenne aller Invarianten und wer wen braucht
-		\subsection{Nachweis der Schlüsselkonsistenz}
-		-durchgehen des Beweis
-			-schlüssel1\&2 in app ==> Schlüssel1\&2 in qkd ==> Schlüssel 1\&2 konsistent
+		Die Schlüsselkonsistenz soll zu jedem Zeitpunkt gelten. Eine solche Eigenschaft wird auch Invariante genannt. Im Kontext der IOA heißt das, dass sie in jedem erreichbaren Zustand gelten muss. Erreichbar ist ein Zustand, wenn es eine gültige Ausführung mit ihm als letzten Zustand gibt.
+		Dabei ist eine Ausführung eine (unendliche) Folge von Zuständen und Aktionen, die die Übergangsrelation des IOA beachten \cite{DS}. \\
+		Die Invarianz einer Eigenschaft kann per Induktion gezeigt werden. Zuerst wird gezeigt, dass die Eigenschaft in allen Startzuständen eines IOA gilt. Als Induktionsschritt wird angenommen, dass die Eigenschaft in einem Zustand gilt. Nun wird gezeigt, dass jeder passende Übergang in der Übergangsrelation die Eigenschaft erhält. \\
+		Damit kann eine Invariante gezeigt werden. Um die Schlüsselinvarianz zu zeigen werden zusätzliche Invarianten benötigt. Dabei orientieren sich diese sehr an dem schichtartigen Aufbau des QKD-Netzwerks. Um die Schlüsselkonsistenz auf der obersten Schicht zu beweisen, wird zuerst die Schlüsselkonsistenz unterer Schichten gezeigt. Dadurch unterstützen sich die Invarianten induktiv wie bei einem Induktionsbeweis. \\
+		Zuerst wird die Schlüsselkonsistenz der QKD-Schicht gezeigt. Darauf aufbauend wird bewiesen, dass alle Schlüssel, die sich im Netzwerk zwischen der QKD- und Brücken-Schicht befinden auch in der QKD-Schicht befinden. Dadurch kann gezeigt werden, dass jeder Schlüssel, der sich zwischen einer Brücke und einem KME befindet auch in der QKD-Schicht sein muss. Daraus folgt, dass jeder Schlüssel, der in einem KME gespeichert ist, auch in der QKD-Schicht sein muss. Im Anschluss wird bewiesen, dass jeder Schlüssel, der sich zwischen einem KME und einer App befindet auch in der QKD-Schicht sein muss. Zuletzt wird gezeigt, dass jeder Schlüssel der in einer App gespeichert wird, auch in der QKD-Schicht vorhanden sein muss. Von dieser Eigenschaft und der Schlüsselkonsistenz der QKD-Schicht kann dann auf die Schlüsselkonsistenz der Apps geschlossen werden.
 		
+		(Bild)
+		\subsection{Hilfslemmata}
+		Hilslemmata sind vor allem dazu wichtig, um repetitive Arbeit beim Beweisen abzunehmen. Für jede Invariante müssen zwei grundlegende Fälle gezeigt werden. Einerseits der Induktionsanfang, dass die Invariante in allen Startzuständen gilt. Andererseits, dass die Invariante durch jeden Übergang erhalten bleibt. Für diese beiden Fälle eignen sich Hilfslemmata besonders. \\
+		Das erste Hilfslemma betrifft den Induktionsanfang. Es führt die Startzustände des Systems auf ihre konkreten Werte zurück. Dadurch lassen sich die Invarianten auf triviale Weise zeigen. \\
+		Das zweite Hilflemma betrifft den Induktionsschritt. Ausgehend von einem Zustand, in dem die Invariante gilt, muss gezeigt werden, dass ein gültiger Übergang die Invariante erhält. Das Hilfslemma konkretisiert genau diese gültigen Übergänge. Im Grunde reicht es zu zeigen, dass die Invariante bei jedem Element in der Übergangsrelation erhalten bleibt. Zusätzlich fasst es triviale Übergänge zusammen. Sollte sich bei manchen Übergängen der Zustand nicht ändern, so können diese zusammengefasst und müssen nicht einzeln betrachtet werden. Zusätzlich ist der System IOA so aufgebaut, dass immer nur maximal ein Teilnehmer (exklusive Netzwerk) einen Übergang macht. Auch das wird durch das zweite Hilfslemma explizit dargestellt. Letzendlich müssen für eine App, ein KME, eine Brücke, die QKD-Schicht und das Netzwerk jeweils nur ein Paar Übergänge gezeigt werden. Einerseits müssen Empfangs-Übergänge gezeigt werden. Dabei wird unterschieden den trivialen und den nicht trivialen Fall unterschieden. Anschließend muss nur noch der Send-Übergang gezeigt werden.
+		
+		\subsection{Invarianten}
+		Die Invarianten werden alle Induktiv wie zuvor beschrieben bewiesen. Dabei gestaltet sich der Induktionsanfang durch das Hilfslemma trivial. Er wird daher nicht weiter erläutert. \\
+		Es gibt zwei semantisch unterschiedliche Arten von Invarianten. Die einen sagen etwas über die Gültigkeit von bestimmten Variable in Zuständen oder Nachrichten aus. Sie sind aufgrund der Modellierung des Systems meistens trivial und werden ebenfalls nicht genauer erläutert. Die zweite Art an Invariante bildet den Rest zur ersten Art. \\
+		Die grundlegenste Invariante etabliert die Schlüsselkonsistenz für die QKD-Schicht. Falls die QKD-Schicht eine neue Schlüsselanfrage erhält, so generiert sie einen Schlüssel, dessen ID bisher noch nicht existierte. Sollte es keine solche ID geben, passiert nichts. Daher kann bei einer neuen Schlüsselanfrage die Schlüsselkonsistenz nicht verletzt werden. Sollte ein bereit vorhandener Schlüssel angefragt werden, so wird kein neuer Schlüssel generiert. Die Schlüsselkonsistenz bleibt erhalten. \\
+		Nun folgen die Invarianten, welche die Existenz eines Schlüssels in einer höheren Schicht, auf die Existenz des Schlüssels in der QKD-Schicht zurückführen. Dabei zählt das Netzwerk zwischen zwei Teilnehmerschichten ebenfalls als eigene Schicht. Es gibt also drei semantische Netzwerkschichten (QKD->Brücke, Brücke->KME und KME->App). Die Invarianten bauen aufeinander auf. \\
+		Die erste dieser Invarianten sagt, dass wenn es einen Schlüssel zwischen der QKD-Schicht und der Brücken-Schicht gibt, dass es dann diesen Schlüssel auch in der QKD-Schicht geben muss. Dies gilt, da ein Schlüsel nur von der QKD-Schicht versandt, wenn sie ihn auch besitzt. Zusätzlich kann eine Nachricht im Netzwerk nicht entstehen, noch geändert werden. Daraus folgt die Invariante. \\
+		Ein Schlüssel im Puffer einer Brücke ist auch in der QKD-Schicht. Eine Schlüsselnachricht im Puffer wurde als Reaktion auf eine Schlüsselnachricht im QKD-Brücken-Netzwerk generiert. Dabei wurde der Schlüssel laut Protokol nicht verändert. Zusätzlich überprüft die Brücke den Sender der ursprünglichen Schlüsselnachricht, ob es sich bei ihm um ein gültiges QKD-Modul handelt. Zusammen mit der vorherigen Invariante folgt die Gültigkeit. \\
+		Ein Schlüssel im Brücken-KME-Netzwerk ist auch in der QKD-Schicht vorhanden. Dies folgt aus der vorherigen Invariante und den bereits erwähnten Netzwerkeigenschaften. \\
+		Ein Schlüssel im Puffer eines KMEs kommt, bei Vernachlässigung von Schlüsselweiterleitungen, aus dem Netzwerk darunter. Mit der Invariante davor folgt die Gültigkeit wie gewohnt. Hier muss jedoch der Fall der Schlüsselweiterleitung explizit betrachtet werden. Dabei helfen weitere Invarianten. \\
+		Eine zentrale Invariante dafür führt die in einem KME gespeicherten Schlüssel auf Schlüssel in der QKD-Schicht zurück. Sie kann analog zu den Puffer/Netzwerk Invarianten bewiesen werden. \\
+		Durch diese Invariante ist es möglich den Fall für die Schlüsselweiterleitung zu beweisen. Bei dieser werden zwei Schlüssel ausgewählt. Einer dient zum Verschlüsseln, der andere ist der eigentlich zu versendende Schlüssel. Der Schlüsselwert des zu versendenden Schlüssels wird mit dem Schlüsselwert des Verschlüsselungsschlüssels verschlüsselt. Versendet werden beide Schlüssel-IDs, sowie der verschlüsselte Schlüsselwert. Ein empfangeder KME entschlüsselt zuerst das Verschlüsselte mit dem angegebenen Schlüssel und versendet anschließend das Entschlüsselt. Aufgrund der zuvor gezeigten Eigenschaft von gespeicherten Schlüsseln im KMEs folgt die Invarianz. (Bild von diesem Verschlüssel/Entschlüssel Ablauf??)\\
+		Ein Schlüssel im KME-Brücken-Netzwerk ist ebenfalls in der QKD-Schicht vorhanden. Dies folgt nun wieder klassisch aus der vorherigen Invariante. \\
+		Zum Schluss kann daraus gezeigt werden, dass jeder Schlüssel, den eine App erhält auch in der QKD-Schicht vorhanden sein muss. Dies bildet den letzten nötigen Schritt zum beweis der Schlüsselkonsistenz auf App-Ebene.
+		
+		\subsection{Nachweis der Schlüsselkonsistenz}
+		Aufgrund der vorher bewiesenen Invarianten ist der finale Beweis der Schlüsselkonsistenz sehr direkt möglich. Die Grundstruktur bleibt der bekannte Induktionsbeweis über die Zustände. \\
+		Der Induktionsanker gilt trivialer Weise. Da zum Startzeitpunkt keine App einen Schlüssel besitzt, gilt die Schlüsselkonsistenz. \\
+		Um die Implikation der Schlüsselkonsistenz im Induktionsschritt zu beweisen, wird zuerst der erste Teil der Eigenschaft angenommen. Man geht also von zwei Schlüsseln mit identischer ID aus. Beide Schlüssel befinden sich in jeweils einer App. Dadurch müssen sich laut \temp{app-key-sent} auch beide Schlüssel in der QKD-Schicht befinden. Da laut \temp{qkd-layer-consistent} die QKD-Schicht die Schlüsselkonsistenz erfüllt, müssen auch die beiden Schlüssel aus den Apps konsistent sein. Daraus folgt direkt die Schlüsselkonsistenz der App-Schicht.
+			
 	\section{Technische Umsetzung}
 		-warum isabelle?
 		\subsection{Isabelle und das IOA-Framework}
