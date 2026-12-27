@@ -28,11 +28,6 @@ sublocale IOA
    (channel_trans),
    {},
    {})"
-  (*rewrites asig_eq:"asig_of ioa = channel_asig"
-      and starts_eq:"starts_of ioa = {start}"
-      and trans_eq:"trans_of ioa = channel_trans"
-      and wfair_eq:"wfair_of ioa = {}"
-      and sfair_eq:"sfair_of ioa = {}"*)
   apply (unfold_locales)
 proof -
   let ?ioa = "(channel_asig, {start}, channel_trans, {}, {})"
@@ -45,16 +40,6 @@ proof -
     unfolding asig_projections actions_def asig_of_def by auto
   show "input_enabled ?ioa"
     unfolding input_enabled_def asig_projections asig_of_def trans_of_def by auto
-(*  show "asig_of ?ioa = channel_asig"
-    unfolding asig_of_def by simp
-  show "starts_of ?ioa = {start}"
-    unfolding starts_of_def by simp
-  show "trans_of ?ioa = channel_trans"
-    unfolding trans_of_def by simp
-  show "wfair_of ?ioa = {}"
-    unfolding wfair_of_def by simp
-  show "sfair_of ?ioa = {}"
-    unfolding sfair_of_def by simp*)
 qed
 
 end

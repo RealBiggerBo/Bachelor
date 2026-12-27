@@ -29,8 +29,11 @@ definition pairwise_compatible:: "'i set \<Rightarrow> ('i \<Rightarrow> ('a, 's
 definition finite_action_participation:: "'i set \<Rightarrow> ('i \<Rightarrow> ('a, 's) ioa) \<Rightarrow> bool" where
 "finite_action_participation I g \<longleftrightarrow> (\<forall>a. finite {i \<in> I. a \<in> actions (asig_of (g i))})"
 
+definition countable :: "'a set \<Rightarrow> bool" where
+  "countable S \<longleftrightarrow> (\<exists>f::'a \<Rightarrow> nat. inj_on f S)"
+
 definition lynch_compatible:: "'i set \<Rightarrow> ('i \<Rightarrow> ('a, 's) ioa) \<Rightarrow> bool" where
-"lynch_compatible I g \<longleftrightarrow> pairwise_compatible I g \<and> finite_action_participation I g"
+"lynch_compatible I g \<longleftrightarrow> pairwise_compatible I g \<and> finite_action_participation I g \<and> countable I"
 
 
 definition set_to_ioa:: "'i set \<Rightarrow> ('i \<Rightarrow> ('a, 's) ioa) \<Rightarrow> ('a, 'i \<Rightarrow> 's) ioa" where

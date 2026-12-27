@@ -10,21 +10,6 @@ locale IOA =
       and input_enabled: "input_enabled ioa'"
 begin
 
-(*abbreviation asig where
-  \<open>asig \<equiv> asig_of ioa'\<close>
-
-abbreviation starts where
-  \<open>starts \<equiv> starts_of ioa'\<close>
-
-abbreviation trans where
-  \<open>trans \<equiv> trans_of ioa'\<close>
-
-abbreviation wfair where
-  \<open>wfair \<equiv> wfair_of ioa'\<close>
-
-abbreviation sfair where
-  \<open>sfair \<equiv> sfair_of ioa'\<close>*)
-
 abbreviation ioa where
   \<open>ioa \<equiv> ioa'\<close>
 

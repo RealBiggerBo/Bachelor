@@ -271,10 +271,33 @@
 		Um die Implikation der Schlüsselkonsistenz im Induktionsschritt zu beweisen, wird zuerst der erste Teil der Eigenschaft angenommen. Man geht also von zwei Schlüsseln mit identischer ID aus. Beide Schlüssel befinden sich in jeweils einer App. Dadurch müssen sich laut \temp{app-key-sent} auch beide Schlüssel in der QKD-Schicht befinden. Da laut \temp{qkd-layer-consistent} die QKD-Schicht die Schlüsselkonsistenz erfüllt, müssen auch die beiden Schlüssel aus den Apps konsistent sein. Daraus folgt direkt die Schlüsselkonsistenz der App-Schicht.
 			
 	\section{Technische Umsetzung}
-		-warum isabelle?
+	Für die Formale Verifikation des QKD-Netzwerks ist die Wahl der Beweissoftware zweitrangig. Sie unterscheiden sich hauptsächlich in den bereits verfügbaren Materialien und Automatisierungsgrad für Beweise. Dabei stechen zwei Möglichkeiten heraus. Sowohl für Coq als auch Isabelle gibt es bereits vorgefertigte Bibliotheken, welche die IOA von Lynch implementieren \cite{CoqIOA, IsabelleIOA}. Um dieses Projekt umzusetzen wurde Isabelle gewählt.
 		\subsection{Isabelle und das IOA-Framework}
+		Isabelle ist ein generischer Beweisassistent. Es bietet viel Flexibilität bezüglich der Beweisführung. So können stark strukturierte als auch taktikorientierte Beweise geschrieben werden. Gleichzeitig bietet Isabelle mittels \isabelle{sledgehammer} ein mächtiges Werkzeug für automatische Beweisführung an \cite{CS}. \\
+		Das in dieser Arbeit verwendete Framework zur Modellierung des QKD-Netzwerks stammt von Olaf Müller, Konrad Slind und Tobias Nipkow und implementiert die von Nancy Lynch vorgestellten IO-Automaten in Isabelle \cite{IsabelleIOA}. Es stellt die nötigen Definitionen zur Modellierung von IOA zur Verfügung. Gleichzeitig beinhaltetet es einen Operator für binäre Komposition und Beweistaktiken für die Invarianz von Eigenschaften.
+		
+		-- vielleicht konkreter code?
+		
 		\subsection{Erweiterung der Mengenkomposition}
+		Das Framework besitzt nur einen Operator für die binäre Komposition.
+		Dies erfordert eine extra Operation für die Darstellung unendlicher Netzwerke. Um jedoch das Modell nicht bezüglich der darstellbaren Netzwerke einzuschränken, wird das Framework erweitert. Damit ebenfalls unendliche Netzwerke dargestellt werden können wird die Kompostion über eine (unendliche) Menge eingeführt. \\
+		Dabei wird die (Mengen-)Komposition der Definition von Lynch nachempfunden. Automaten können nur Teil einer Mengenkomposition, wenn sie paarweise kompatibel sind. Dabei wird auf die Definition des binären Falls zurückgegriffen. \\
+		Die Operation vernachlässigt zwei Bedingungnen, welche Lynch für eine solche Komposition vordert. Zum Einen kann die Menge der Teilautomaten überabzählbar unendlich sein. Lynch vordert hingegen maximal abzählbar unendliche Mengen \cite{DS}. Zum Anderen erfordert Lynch, dass maximal endlich viele Teilautomaten eine Aktion gemeinsam ausführen dürfen \cite{DS}. Für die Mengenoperation in Isabelle ist das nicht zwingend nötig. Auch mit diesen Einschränkungen erfüllt ein mengenkomponierter Automat die IOA Eigenschaften des ursprünglichen Frameworks und ist somit im Sinne dessen ebenfalls ein IOA.
+		
+		-- vielleicht konkreter code?
 		\subsection{Umsetzung der Modellierung in Isabelle}
+		- Framework bietet nur eine Grundlage
+		- Um Modellierung so flexibel zu gestalten -> locales (IOA, Set\_IOA...)
+			- was sind locales?
+			- können miteinander verbunden werden -> perfekt für komposition
+		- konkretere locales darüber
+		- system locale
+			- beinhaltet alle nötigen annahmen
+			- instanz eines solchen systems
+		- locale hierachie??
+		
+		-- locales -> bessere codequalität (z.b. flexibilität)
+		-- locale hierachie
 		\subsection{Beweisführung mit Isabelle}
 		
 	\section{Diskussion}
@@ -289,11 +312,12 @@
 	\section{Einordnung früherer Arbeiten (Ab hier alt)}
 	-sel4 Kernel? \\
 	-dieses Signal protokoll in Lean? \\
+	-https://wwwbroy.in.tum.de/publ/papers/NipkowSlind\_PoTf1995.pdf?utm\_source=chatgpt.com#page=1 (Seite 8, oben, Indexfamily of ioa??)
 	
 	\section{Modell}
 	-- NEEDS REWORK --
 	
-	Das in dieser Arbeit verwendete Framework zur Modellierung des QKD-Netzwerks stammt von Olaf Müller, Konrad Slind und Tobias Nipkow und implementiert die von Nancy Lynch vorgestellten IO-Automaten in Isabelle. \\
+	
 	In diesem Kapitel werden zuerst die wichtigsten Konzepte des Framework eingeführt, wobei gleichzeitig die grobe Funktionsweise von IO-Automaten vermittelt wird. Anschließend wird eine eigene Erweiterung dessen vorgestellt, die es erlaubt eine Menge an IO-Automaten miteinander zu verknüpfen. Zum Schluss werden Locales eingeführt, um einfacher mit den IO-Automaten aus dem Framework arbeiten zu können. Locales stellen dabei Möglichkeiten zur Kapselung und Vererbung bereit, womit der Isabelle Code wiederverwendbarer und modularer gestaltet werden kann.
 	
 		\subsection{Darstellung von IO-Automaten im Framework}

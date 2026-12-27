@@ -19,7 +19,7 @@
 \contentsline {subsection}{\numberline {5.4}Invarianten}{15}{subsection.5.4}%
 \contentsline {subsection}{\numberline {5.5}Nachweis der Schlüsselkonsistenz}{16}{subsection.5.5}%
 \contentsline {section}{\numberline {6}Technische Umsetzung}{16}{section.6}%
-\contentsline {subsection}{\numberline {6.1}Isabelle und das IOA-Framework}{17}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.1}Isabelle und das IOA-Framework}{16}{subsection.6.1}%
 \contentsline {subsection}{\numberline {6.2}Erweiterung der Mengenkomposition}{17}{subsection.6.2}%
 \contentsline {subsection}{\numberline {6.3}Umsetzung der Modellierung in Isabelle}{17}{subsection.6.3}%
 \contentsline {subsection}{\numberline {6.4}Beweisführung mit Isabelle}{17}{subsection.6.4}%

@@ -1,38 +1,44 @@
 [0] Config.pm:328> INFO - This is Biber 2.21
 [0] Config.pm:331> INFO - Logfile is 'Bachelor.blg'
-[169] biber-MSWIN64:342> INFO - === 
-[247] Biber.pm:421> INFO - Reading 'Bachelor.bcf'
-[423] Biber.pm:1002> INFO - Found 11 citekeys in bib section 0
-[444] Biber.pm:4487> INFO - Processing section 0
-[459] Biber.pm:4678> INFO - Looking for bibtex file 'Bachelor.bib' for section 0
-[557] bibtex.pm:1713> INFO - LaTeX decoding ...
-[576] bibtex.pm:1519> INFO - Found BibTeX data source 'Bachelor.bib'
-[643] UCollate.pm:68> INFO - Overriding locale 'de-DE' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[643] UCollate.pm:68> INFO - Overriding locale 'de-DE' defaults 'variable = shifted' with 'variable = non-ignorable'
-[643] Biber.pm:4307> INFO - Sorting list 'none/global//global/global/global' of type 'entry' with template 'none' and locale 'de-DE'
-[643] Biber.pm:4313> INFO - No sort tailoring available for locale 'de-DE'
-[658] bbl.pm:676> INFO - Writing 'Bachelor.bbl' with encoding 'UTF-8'
-[661] bbl.pm:779> INFO - Output to Bachelor.bbl
-[661] Biber.pm:132> WARN - Duplicate entry key: 'Squirrl' in file 'Bachelor.bib', skipping ...
-[662] Biber.pm:132> WARN - online entry 'WikipITU' (Bachelor.bib): Invalid format 'date' of date field 'date' - ignoring
-[662] Biber.pm:132> WARN - online entry 'WikipITU' (Bachelor.bib): Invalid format '12.12.2026; 15:37' of date field 'urldate' - ignoring
-[662] Biber.pm:132> WARN - online entry 'ITU' (Bachelor.bib): Invalid format 'date' of date field 'date' - ignoring
-[662] Biber.pm:132> WARN - online entry 'ITU' (Bachelor.bib): Invalid format '12.12.2026; 15:38' of date field 'urldate' - ignoring
-[662] Biber.pm:132> WARN - online entry 'Y3800' (Bachelor.bib): Invalid format 'date' of date field 'date' - ignoring
-[662] Biber.pm:132> WARN - online entry 'Y3800' (Bachelor.bib): Invalid format '12.12.2026; 15:40' of date field 'urldate' - ignoring
-[662] Biber.pm:132> WARN - online entry 'Squirrl' (Bachelor.bib): Invalid format 'date' of date field 'date' - ignoring
-[662] Biber.pm:132> WARN - online entry 'Squirrl' (Bachelor.bib): Invalid format '15.12.2026; 23:33' of date field 'urldate' - ignoring
-[662] Biber.pm:132> WARN - online entry 'WikipIOA' (Bachelor.bib): Invalid format 'date' of date field 'date' - ignoring
-[662] Biber.pm:132> WARN - online entry 'WikipIOA' (Bachelor.bib): Invalid format '8.12.2026; 21:20' of date field 'urldate' - ignoring
-[662] Biber.pm:132> WARN - book entry 'DS' (Bachelor.bib): Invalid format '8.12.2026; 21:45' of date field 'urldate' - ignoring
-[662] Biber.pm:132> WARN - online entry 'WikipHTTPS' (Bachelor.bib): Invalid format 'date' of date field 'date' - ignoring
-[662] Biber.pm:132> WARN - online entry 'WikipHTTPS' (Bachelor.bib): Invalid format '19.12.2026; 18:08' of date field 'urldate' - ignoring
-[662] Biber.pm:132> WARN - online entry 'WikipTLS' (Bachelor.bib): Invalid format 'date' of date field 'date' - ignoring
-[662] Biber.pm:132> WARN - online entry 'WikipTLS' (Bachelor.bib): Invalid format '19.12.1026; 18:09' of date field 'urldate' - ignoring
-[662] Biber.pm:132> WARN - online entry 'WikipTCP' (Bachelor.bib): Invalid format 'date' of date field 'date' - ignoring
-[663] Biber.pm:132> WARN - online entry 'WikipTCP' (Bachelor.bib): Invalid format '19.12.2026; 18:16' of date field 'urldate' - ignoring
-[663] Biber.pm:132> WARN - online entry 'WikipModelChecking' (Bachelor.bib): Invalid format 'date' of date field 'date' - ignoring
-[663] Biber.pm:132> WARN - online entry 'WikipModelChecking' (Bachelor.bib): Invalid format '22.12.2026; 18:05' of date field 'urldate' - ignoring
-[663] Biber.pm:132> WARN - online entry 'AlphaProofSignal' (Bachelor.bib): Invalid format 'date' of date field 'date' - ignoring
-[663] Biber.pm:132> WARN - online entry 'AlphaProofSignal' (Bachelor.bib): Invalid format '22.12.2026; 18:18' of date field 'urldate' - ignoring
-[663] Biber.pm:134> INFO - WARNINGS: 22
+[132] biber-MSWIN64:342> INFO - === 
+[185] Biber.pm:421> INFO - Reading 'Bachelor.bcf'
+[331] Biber.pm:1002> INFO - Found 14 citekeys in bib section 0
+[349] Biber.pm:4487> INFO - Processing section 0
+[361] Biber.pm:4678> INFO - Looking for bibtex file 'Bachelor.bib' for section 0
+[430] bibtex.pm:1713> INFO - LaTeX decoding ...
+[449] bibtex.pm:1519> INFO - Found BibTeX data source 'Bachelor.bib'
+[521] UCollate.pm:68> INFO - Overriding locale 'de-DE' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[521] UCollate.pm:68> INFO - Overriding locale 'de-DE' defaults 'variable = shifted' with 'variable = non-ignorable'
+[522] Biber.pm:4307> INFO - Sorting list 'none/global//global/global/global' of type 'entry' with template 'none' and locale 'de-DE'
+[522] Biber.pm:4313> INFO - No sort tailoring available for locale 'de-DE'
+[537] bbl.pm:676> INFO - Writing 'Bachelor.bbl' with encoding 'UTF-8'
+[541] bbl.pm:779> INFO - Output to Bachelor.bbl
+[542] Biber.pm:132> WARN - Duplicate entry key: 'Squirrl' in file 'Bachelor.bib', skipping ...
+[542] Biber.pm:132> WARN - online entry 'WikipITU' (Bachelor.bib): Invalid format 'date' of date field 'date' - ignoring
+[542] Biber.pm:132> WARN - online entry 'WikipITU' (Bachelor.bib): Invalid format '12.12.2026; 15:37' of date field 'urldate' - ignoring
+[542] Biber.pm:132> WARN - online entry 'ITU' (Bachelor.bib): Invalid format 'date' of date field 'date' - ignoring
+[542] Biber.pm:132> WARN - online entry 'ITU' (Bachelor.bib): Invalid format '12.12.2026; 15:38' of date field 'urldate' - ignoring
+[542] Biber.pm:132> WARN - online entry 'Y3800' (Bachelor.bib): Invalid format 'date' of date field 'date' - ignoring
+[542] Biber.pm:132> WARN - online entry 'Y3800' (Bachelor.bib): Invalid format '12.12.2026; 15:40' of date field 'urldate' - ignoring
+[542] Biber.pm:132> WARN - online entry 'Squirrl' (Bachelor.bib): Invalid format 'date' of date field 'date' - ignoring
+[542] Biber.pm:132> WARN - online entry 'Squirrl' (Bachelor.bib): Invalid format '15.12.2026; 23:33' of date field 'urldate' - ignoring
+[542] Biber.pm:132> WARN - online entry 'WikipIOA' (Bachelor.bib): Invalid format 'date' of date field 'date' - ignoring
+[542] Biber.pm:132> WARN - online entry 'WikipIOA' (Bachelor.bib): Invalid format '8.12.2026; 21:20' of date field 'urldate' - ignoring
+[542] Biber.pm:132> WARN - book entry 'DS' (Bachelor.bib): Invalid format '8.12.2026; 21:45' of date field 'urldate' - ignoring
+[542] Biber.pm:132> WARN - online entry 'WikipHTTPS' (Bachelor.bib): Invalid format 'date' of date field 'date' - ignoring
+[542] Biber.pm:132> WARN - online entry 'WikipHTTPS' (Bachelor.bib): Invalid format '19.12.2026; 18:08' of date field 'urldate' - ignoring
+[542] Biber.pm:132> WARN - online entry 'WikipTLS' (Bachelor.bib): Invalid format 'date' of date field 'date' - ignoring
+[542] Biber.pm:132> WARN - online entry 'WikipTLS' (Bachelor.bib): Invalid format '19.12.1026; 18:09' of date field 'urldate' - ignoring
+[542] Biber.pm:132> WARN - online entry 'WikipTCP' (Bachelor.bib): Invalid format 'date' of date field 'date' - ignoring
+[543] Biber.pm:132> WARN - online entry 'WikipTCP' (Bachelor.bib): Invalid format '19.12.2026; 18:16' of date field 'urldate' - ignoring
+[543] Biber.pm:132> WARN - online entry 'WikipModelChecking' (Bachelor.bib): Invalid format 'date' of date field 'date' - ignoring
+[543] Biber.pm:132> WARN - online entry 'WikipModelChecking' (Bachelor.bib): Invalid format '22.12.2026; 18:05' of date field 'urldate' - ignoring
+[543] Biber.pm:132> WARN - online entry 'AlphaProofSignal' (Bachelor.bib): Invalid format 'date' of date field 'date' - ignoring
+[543] Biber.pm:132> WARN - online entry 'AlphaProofSignal' (Bachelor.bib): Invalid format '22.12.2026; 18:18' of date field 'urldate' - ignoring
+[543] Biber.pm:132> WARN - online entry 'CoqIOA' (Bachelor.bib): Invalid format '06.2017' of date field 'date' - ignoring
+[543] Biber.pm:132> WARN - online entry 'CoqIOA' (Bachelor.bib): Invalid format '26.12.2026; 17:15' of date field 'urldate' - ignoring
+[543] Biber.pm:132> WARN - online entry 'IsabelleIOA' (Bachelor.bib): Invalid format 'date' of date field 'date' - ignoring
+[543] Biber.pm:132> WARN - online entry 'IsabelleIOA' (Bachelor.bib): Invalid format '26.12.2026; 17:21' of date field 'urldate' - ignoring
+[543] Biber.pm:132> WARN - online entry 'CS' (Bachelor.bib): Invalid format '21.01.2026' of date field 'date' - ignoring
+[543] Biber.pm:132> WARN - online entry 'CS' (Bachelor.bib): Invalid format '26.12.2026; 17:35' of date field 'urldate' - ignoring
+[543] Biber.pm:134> INFO - WARNINGS: 28

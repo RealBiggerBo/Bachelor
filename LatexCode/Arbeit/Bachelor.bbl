@@ -206,6 +206,98 @@
       \warn{\item online entry 'AlphaProofSignal' (Bachelor.bib): Invalid format 'date' of date field 'date' - ignoring}
       \warn{\item online entry 'AlphaProofSignal' (Bachelor.bib): Invalid format '22.12.2026; 18:18' of date field 'urldate' - ignoring}
     \endentry
+    \entry{CoqIOA}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=01cd80ecd0db93c3b85a0893e67b9d6c}{%
+           family={Athalye},
+           familyi={A\bibinitperiod},
+           given={Anish},
+           giveni={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{01cd80ecd0db93c3b85a0893e67b9d6c}
+      \strng{fullhash}{01cd80ecd0db93c3b85a0893e67b9d6c}
+      \strng{fullhashraw}{01cd80ecd0db93c3b85a0893e67b9d6c}
+      \strng{bibnamehash}{01cd80ecd0db93c3b85a0893e67b9d6c}
+      \strng{authorbibnamehash}{01cd80ecd0db93c3b85a0893e67b9d6c}
+      \strng{authornamehash}{01cd80ecd0db93c3b85a0893e67b9d6c}
+      \strng{authorfullhash}{01cd80ecd0db93c3b85a0893e67b9d6c}
+      \strng{authorfullhashraw}{01cd80ecd0db93c3b85a0893e67b9d6c}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{CoqIOA: A Formalization of IO Automata in the Coq Proof Assistant}
+      \verb{urlraw}
+      \verb https://pdos.csail.mit.edu/papers/aathalye-meng.pdf
+      \endverb
+      \verb{url}
+      \verb https://pdos.csail.mit.edu/papers/aathalye-meng.pdf
+      \endverb
+      \warn{\item online entry 'CoqIOA' (Bachelor.bib): Invalid format '06.2017' of date field 'date' - ignoring}
+      \warn{\item online entry 'CoqIOA' (Bachelor.bib): Invalid format '26.12.2026; 17:15' of date field 'urldate' - ignoring}
+    \endentry
+    \entry{IsabelleIOA}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=27974adad1626d8c52ddda63c7ab4d84}{%
+           family={Olaf\bibnamedelima Müller},
+           familyi={O\bibinitperiod\bibinitdelim M\bibinitperiod},
+           given={Tobias\bibnamedelima Nipkow},
+           giveni={T\bibinitperiod\bibinitdelim N\bibinitperiod},
+           suffix={Konrad\bibnamedelima Slind},
+           suffixi={K\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+      }
+      \strng{namehash}{27974adad1626d8c52ddda63c7ab4d84}
+      \strng{fullhash}{27974adad1626d8c52ddda63c7ab4d84}
+      \strng{fullhashraw}{27974adad1626d8c52ddda63c7ab4d84}
+      \strng{bibnamehash}{27974adad1626d8c52ddda63c7ab4d84}
+      \strng{authorbibnamehash}{27974adad1626d8c52ddda63c7ab4d84}
+      \strng{authornamehash}{27974adad1626d8c52ddda63c7ab4d84}
+      \strng{authorfullhash}{27974adad1626d8c52ddda63c7ab4d84}
+      \strng{authorfullhashraw}{27974adad1626d8c52ddda63c7ab4d84}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Theory Automata}
+      \verb{urlraw}
+      \verb https://isabelle.in.tum.de/library/HOL/IOA/Automata.html
+      \endverb
+      \verb{url}
+      \verb https://isabelle.in.tum.de/library/HOL/IOA/Automata.html
+      \endverb
+      \warn{\item online entry 'IsabelleIOA' (Bachelor.bib): Invalid format 'date' of date field 'date' - ignoring}
+      \warn{\item online entry 'IsabelleIOA' (Bachelor.bib): Invalid format '26.12.2026; 17:21' of date field 'urldate' - ignoring}
+    \endentry
+    \entry{CS}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=ff339313f0e93ebd99f17ae3309c33f8}{%
+           family={Tobias\bibnamedelima Nipkow},
+           familyi={T\bibinitperiod\bibinitdelim N\bibinitperiod},
+           given={Gerwin\bibnamedelima Klein},
+           giveni={G\bibinitperiod\bibinitdelim K\bibinitperiod}}}%
+      }
+      \strng{namehash}{ff339313f0e93ebd99f17ae3309c33f8}
+      \strng{fullhash}{ff339313f0e93ebd99f17ae3309c33f8}
+      \strng{fullhashraw}{ff339313f0e93ebd99f17ae3309c33f8}
+      \strng{bibnamehash}{ff339313f0e93ebd99f17ae3309c33f8}
+      \strng{authorbibnamehash}{ff339313f0e93ebd99f17ae3309c33f8}
+      \strng{authornamehash}{ff339313f0e93ebd99f17ae3309c33f8}
+      \strng{authorfullhash}{ff339313f0e93ebd99f17ae3309c33f8}
+      \strng{authorfullhashraw}{ff339313f0e93ebd99f17ae3309c33f8}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Concrete Semantics}
+      \verb{urlraw}
+      \verb https://concrete-semantics.org/concrete-semantics.pdf
+      \endverb
+      \verb{url}
+      \verb https://concrete-semantics.org/concrete-semantics.pdf
+      \endverb
+      \warn{\item online entry 'CS' (Bachelor.bib): Invalid format '21.01.2026' of date field 'date' - ignoring}
+      \warn{\item online entry 'CS' (Bachelor.bib): Invalid format '26.12.2026; 17:35' of date field 'urldate' - ignoring}
+    \endentry
   \enddatalist
 \endrefsection
 \endinput
