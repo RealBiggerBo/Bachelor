@@ -286,23 +286,38 @@
 		
 		-- vielleicht konkreter code?
 		\subsection{Umsetzung der Modellierung in Isabelle}
-		- Framework bietet nur eine Grundlage
-		- Um Modellierung so flexibel zu gestalten -> locales (IOA, Set\_IOA...)
-			- was sind locales?
-			- können miteinander verbunden werden -> perfekt für komposition
-		- konkretere locales darüber
-		- system locale
-			- beinhaltet alle nötigen annahmen
-			- instanz eines solchen systems
-		- locale hierachie??
-		
-		-- locales -> bessere codequalität (z.b. flexibilität)
-		-- locale hierachie
+		Um die Modellierung möglichst modular zu halten, werden die einzelnen IOA nicht direkt über das Framework modelliert. Zuerst werden \isabelle{locale}s benutzt um einen möglichst wiederverwendbaren und modularen Aufbau zu erhalten. \\
+		Ein \isabelle{locale} ist dabei eine Methode um parametrisierte Theorien in Isabelle umzusetzen \cite{locales}. Mithilfe dieser kann ein IOA abstrakt dargestellt und später mit konkreten Werten, wie einer Übergangsrelation ausgestattet werden. Gleichzeitig können \isabelle{locale}s, ähnlich der Vererbung aufeinander aufbauen. \\
+		Dies erlaubt es eine IOA-\isabelle{locale}-Hierachie zu erstellen. Ganz unten steht der allgemeine IOA mit seinen grundlegenden Eigenschaften. Darüber stehen die Beiden Kompositionsautomaten. Einmal für die binäre Komposition, einmal für die Mengenkomposition. Auf gleicher Ebene steht ein Automat, welche einen allgemeinen Teilnehmer in dem QKD-Netzwerk darstellt (z.B. eine App, ein KME). Dabei ist der Automate für die QKD-Schicht ein eigenes \isabelle{locale}, da dort die einzelnen Teilnehmer wegabstrahiert wurden. Zuletzt steht ein Netwerks-\isabelle{locale} auf dieser Ebene. Dies erlaubt die allgemeine Schnittstelle des Netzwerks getrennt von den eigentlichen Netzwerksannahmen zu beschreiben. Diese werden eine Ebene höher in dem eigentlichen Netzwerk-\isabelle{locale} erfasst. Auf dieser Ebene, über dem allgemeinen Netzwerksteilnehmer stehen die eigentliche IOA-\isabelle{locale}s für App, KME und Brücke. \\
+		Die Systemmodellierung ergibt sich nun aus einer schrittweisen Komposition der einzelnen \isabelle{locale}s. Zuerst werden die einzelnen Komponenten zu ihren jeweiligen Ebenen zusammen komponiert. Anschließend werden sie untereinander und mit dem Netzwerk binär Komponiert. Das Ergebnis ist ein einzelnes System-\isabelle{locale}. Es enthält alle nötigen Annahmen für die Erstellung eines solchen QKD-Netzwerks. \\
+		Später können konkrete Werte für die Netzwerktopologie angegeben werden. Einmal für das System-\isabelle{locale} bewiesene Fakten werden automatisch auf das konkrete Netzwerk übernommen.
+
 		\subsection{Beweisführung mit Isabelle}
+		Die Beweisführung in Isabelle gestaltet sich sehr geradlinig. Zuerst werden die Hilfslemmas für die einfachere Beweisführung gezeigt. Anschließend werden die Invarianten formuliert und anschließend bewiesen. \\
+		Das Hilfslemma für den Induktionsanfang kann mittels den Definitionen von Startzuständen und Komposition bewiesen werden. Dazu kann ein Systemzustand in die Zustände der einzelnen Teilautomaten zerlegt werden. \\
+		Bevor das Hilfslemma für den Induktionsschritt gezeigt wird, werden semantisch analoge fünf kleinere Hilfslemmas für die einzelnen Teilautomaten gezeigt. Dabei kann der Beweis jeweils mittels Fallunterscheidungen über den jeweiligen Zustand und die jeweilige Aktion geführt werden. Anschließend wird das eigentliche Hilfslemma mithilfe dieser kleineren Lemmas gezeigt. \\
+		Die Invariantendefinition erfolgt in mathematisch normaler Syntax mittels Quantoren und Implikationen. Um die Lesbarkeit zu erhöhen werden wichtige Konzepte in extra Definitionen ausgelagert. \\
+		Der Beweis der Invarianten erfolgt mittels der zuvor gezeigten Hilfsvarianten reibungslos. Gleichzeitig helfen vom Framework bereitgestellte Lemmas, den Invariantenbeweis per Induktion aufzuspannen.
+		
+		-evtl konkrete Beweisstellen besprechen?
+			-allgemeine Beweistaktiken besprechen?
+				-Definitionen entfalten
+				-sledgehammer probieren
+				-ki probieren
+		-konkrete Code?
+		-konkrete Invarianten Definition als Beweis?		
 		
 	\section{Diskussion}
+	Die Aussagekraft eines Modells ist ein wesentlicher Faktor bei der formalen Verifikation. Eine zu geringe Aussagekraft macht das Modell nutzlos. Eine maximal große Aussagekraft ist zwar wünschenswert, kommt aber oft mit einem enormen Modellierungsaufwand einher. Gleichzeitig muss man genau wissen welche Aspekte ein Modell erfasst und welche nicht. \\
+	In diesem Kapitel werden getroffene Entscheidungen zum Modell, sowie daraus resultierende Einschränkungen bezüglich der realitätsnähe zusammengefasst und abgewogen.
 		\subsection{Bewertung des Modells}
-		-welche Abstraktionsebene wählen wir?
+		Das Modell basiert auf dem SQuIRRL Projekt. Mit ihm soll gezeigt werden, dass das Projekt und das daraus resultierende QKD-Netzwerk die Schlüsselkonsistenz erfüllen. Dafür wurde der Projektcode abstrahiert und die zu Grunde liegende Prokolllogik modelliert. \\
+		Das Projekt stellt dabei Code für die einzelnen Netzwerkkomponenten (App, KME, Brücke) bereit. Es kann dabei ein beliebiges QKD-Modul verwendet werden, solange es die ETSI014 Schnittstelle bereitstellt. Das Modell abstrahiert genau diese Ebene. \\
+		Die einzelnen Netzwerkkomponenten (App, KME, Brücke) werden basierend auf dem Code modelliert. Dabei werden sie als kleinste Ebene, als elementarer IOA modelliert. Mittels Komposition werden sie dann jeweils in Schichten verpackt, was die Struktur aus der ITU verdeutlicht. \\
+		Ein einzelnes QKD-Modul wird nicht explizit als IOA modelliert. Statdessen wird die QKD-Schicht als ganzes als elementarer IOA dargestellt. Die Modellierung basiert dabei auf der zugrundeliegenden Funktionalität, welche durch die ETSI014 garantiert wird. \\
+		Die einzelnen Komponenten wurde ohne Abstürze und Fehler modelliert. Echter Code kann aus verschiedenen Gründen Ausnahmen produzieren. Das Modell garantiert hier einen Reibungsfreien Ablauf aller Operationen. Fehlgeschlagene Operationen kann das Modell dementsprechend nicht darstellen. \\
+		Zur Kommunikation benutzt das Projekt das HTTPS-Protokoll \cite{Squirrl}. Dieses baut auf TCP auf, welches unter normalen Bedingungen Reihenfolge, Korrektheit und keine Duplikate garantiert \cite{WikipTCP}. Basierend darauf wurde das Netzwerk modelliert. Es garantiert verlustfreie FIFO Kanäle. \\
+		Diese Annahmen können jedoch in der Realität unter extremen Bedingungen brechen. Nachrichten können verloren gehen, umgeordnet oder verändert werden. Solche Fälle kann das Modell nicht darstellen.
 		\subsection{Einschränkung und getroffene Annahmen}
 		-uuid v4
 		\subsection{Übertragbarkeit auf reale QKD-Netzwerke}
@@ -312,7 +327,7 @@
 	\section{Einordnung früherer Arbeiten (Ab hier alt)}
 	-sel4 Kernel? \\
 	-dieses Signal protokoll in Lean? \\
-	-https://wwwbroy.in.tum.de/publ/papers/NipkowSlind\_PoTf1995.pdf?utm\_source=chatgpt.com#page=1 (Seite 8, oben, Indexfamily of ioa??)
+	#https://wwwbroy.in.tum.de/publ/papers/NipkowSlind\_PoTf1995.pdf?utm\_source=chatgpt.com#page=1 (Seite 8, oben, Indexfamily of ioa??)
 	
 	\section{Modell}
 	-- NEEDS REWORK --

@@ -2407,13 +2407,18 @@
     <bcf:citekey order="31" intorder="2">IsabelleIOA</bcf:citekey>
     <bcf:citekey order="32" intorder="1">CS</bcf:citekey>
     <bcf:citekey order="33" intorder="1">IsabelleIOA</bcf:citekey>
-    <bcf:citekey order="34" intorder="1">WikipIOA</bcf:citekey>
-    <bcf:citekey order="35" intorder="1">WikipIOA</bcf:citekey>
-    <bcf:citekey order="36" intorder="1">DS</bcf:citekey>
-    <bcf:citekey order="37" intorder="1">DS</bcf:citekey>
-    <bcf:citekey order="38" intorder="1">DS</bcf:citekey>
-    <bcf:citekey order="39" intorder="1">DS</bcf:citekey>
-    <bcf:citekey order="40" intorder="1">DS</bcf:citekey>
+    <bcf:citekey order="34" intorder="1">DS</bcf:citekey>
+    <bcf:citekey order="35" intorder="1">DS</bcf:citekey>
+    <bcf:citekey order="36" intorder="1">locales</bcf:citekey>
+    <bcf:citekey order="37" intorder="1">Squirrl</bcf:citekey>
+    <bcf:citekey order="38" intorder="1">WikipTCP</bcf:citekey>
+    <bcf:citekey order="39" intorder="1">WikipIOA</bcf:citekey>
+    <bcf:citekey order="40" intorder="1">WikipIOA</bcf:citekey>
+    <bcf:citekey order="41" intorder="1">DS</bcf:citekey>
+    <bcf:citekey order="42" intorder="1">DS</bcf:citekey>
+    <bcf:citekey order="43" intorder="1">DS</bcf:citekey>
+    <bcf:citekey order="44" intorder="1">DS</bcf:citekey>
+    <bcf:citekey order="45" intorder="1">DS</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="none">
